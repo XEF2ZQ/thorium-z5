@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1473" viewBox="0 0 960 1473">
+<rect width="960" height="1473" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="1472" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >PGO training coverage by subsystem</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Functions with non-zero execution count in each profile (thousands)</text>
+<line x1="190.0" y1="84" x2="190.0" y2="1327" stroke="#dcdcdc"/>
+<text x="190.0" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.0</text>
+<line x1="293.3" y1="84" x2="293.3" y2="1327" stroke="#dcdcdc"/>
+<text x="293.3" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >4.0</text>
+<line x1="396.7" y1="84" x2="396.7" y2="1327" stroke="#dcdcdc"/>
+<text x="396.7" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >8.0</text>
+<line x1="500.0" y1="84" x2="500.0" y2="1327" stroke="#dcdcdc"/>
+<text x="500.0" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >12</text>
+<line x1="603.3" y1="84" x2="603.3" y2="1327" stroke="#dcdcdc"/>
+<text x="603.3" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >16</text>
+<line x1="706.7" y1="84" x2="706.7" y2="1327" stroke="#dcdcdc"/>
+<text x="706.7" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >20</text>
+<line x1="810.0" y1="84" x2="810.0" y2="1327" stroke="#dcdcdc"/>
+<text x="810.0" y="1343.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >24</text>
+<text x="500.0" y="1361.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >thousand executed functions</text>
+<text x="178.0" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Blink layout</text>
+<rect x="190" y="92" width="157.7" height="15" fill="#C0504D"/>
+<text x="352.7" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >6.1</text>
+<rect x="190" y="109" width="113.7" height="15" fill="#4F81BD"/>
+<text x="308.7" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >4.4</text>
+<rect x="190" y="126" width="51.4" height="15" fill="#a6a6a6"/>
+<text x="246.4" y="137.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >2.0</text>
+<text x="178.0" y="185.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Blink paint</text>
+<rect x="190" y="157" width="65.9" height="15" fill="#C0504D"/>
+<text x="260.9" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >2.6</text>
+<rect x="190" y="174" width="58.1" height="15" fill="#4F81BD"/>
+<text x="253.1" y="185.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >2.2</text>
+<rect x="190" y="191" width="26.5" height="15" fill="#a6a6a6"/>
+<text x="221.5" y="202.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.0</text>
+<text x="178.0" y="250.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Blink style</text>
+<rect x="190" y="222" width="263.0" height="15" fill="#C0504D"/>
+<text x="458.0" y="233.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >10</text>
+<rect x="190" y="239" width="177.1" height="15" fill="#4F81BD"/>
+<text x="372.1" y="250.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >6.9</text>
+<rect x="190" y="256" width="108.7" height="15" fill="#a6a6a6"/>
+<text x="303.7" y="267.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >4.2</text>
+<text x="178.0" y="315.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Blink DOM + events</text>
+<rect x="190" y="287" width="343.3" height="15" fill="#C0504D"/>
+<text x="538.3" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >13</text>
+<rect x="190" y="304" width="264.9" height="15" fill="#4F81BD"/>
+<text x="459.9" y="315.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >10</text>
+<rect x="190" y="321" width="115.2" height="15" fill="#a6a6a6"/>
+<text x="310.2" y="332.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >4.5</text>
+<text x="178.0" y="380.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >V8 runtime</text>
+<rect x="190" y="352" width="239.3" height="15" fill="#C0504D"/>
+<text x="434.3" y="363.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >9.3</text>
+<rect x="190" y="369" width="227.6" height="15" fill="#4F81BD"/>
+<text x="422.6" y="380.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >8.8</text>
+<rect x="190" y="386" width="117.6" height="15" fill="#a6a6a6"/>
+<text x="312.6" y="397.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >4.6</text>
+<text x="178.0" y="445.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >V8 GC</text>
+<rect x="190" y="417" width="314.1" height="15" fill="#C0504D"/>
+<text x="509.1" y="428.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >12</text>
+<rect x="190" y="434" width="248.4" height="15" fill="#4F81BD"/>
+<text x="443.4" y="445.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >9.6</text>
+<rect x="190" y="451" width="133.3" height="15" fill="#a6a6a6"/>
+<text x="328.3" y="462.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >5.2</text>
+<text x="178.0" y="510.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >V8 parser + compiler</text>
+<rect x="190" y="482" width="263.4" height="15" fill="#C0504D"/>
+<text x="458.4" y="493.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >10</text>
+<rect x="190" y="499" width="329.8" height="15" fill="#4F81BD"/>
+<text x="524.8" y="510.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >13</text>
+<rect x="190" y="516" width="150.7" height="15" fill="#a6a6a6"/>
+<text x="345.7" y="527.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >5.8</text>
+<text x="178.0" y="575.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Skia</text>
+<rect x="190" y="547" width="193.1" height="15" fill="#C0504D"/>
+<text x="388.1" y="558.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >7.5</text>
+<rect x="190" y="564" width="166.6" height="15" fill="#4F81BD"/>
+<text x="361.6" y="575.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >6.4</text>
+<rect x="190" y="581" width="114.7" height="15" fill="#a6a6a6"/>
+<text x="309.7" y="592.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >4.4</text>
+<text x="178.0" y="640.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >cc compositor</text>
+<rect x="190" y="612" width="162.6" height="15" fill="#C0504D"/>
+<text x="357.6" y="623.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >6.3</text>
+<rect x="190" y="629" width="157.4" height="15" fill="#4F81BD"/>
+<text x="352.4" y="640.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >6.1</text>
+<rect x="190" y="646" width="101.9" height="15" fill="#a6a6a6"/>
+<text x="296.9" y="657.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >3.9</text>
+<text x="178.0" y="705.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Viz</text>
+<rect x="190" y="677" width="113.0" height="15" fill="#C0504D"/>
+<text x="308.0" y="688.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >4.4</text>
+<rect x="190" y="694" width="115.5" height="15" fill="#4F81BD"/>
+<text x="310.5" y="705.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >4.5</text>
+<rect x="190" y="711" width="78.7" height="15" fill="#a6a6a6"/>
+<text x="273.7" y="722.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >3.0</text>
+<text x="178.0" y="770.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >GPU service</text>
+<rect x="190" y="742" width="299.3" height="15" fill="#C0504D"/>
+<text x="494.3" y="753.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >12</text>
+<rect x="190" y="759" width="272.2" height="15" fill="#4F81BD"/>
+<text x="467.2" y="770.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >11</text>
+<rect x="190" y="776" width="172.2" height="15" fill="#a6a6a6"/>
+<text x="367.2" y="787.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >6.7</text>
+<text x="178.0" y="835.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Network</text>
+<rect x="190" y="807" width="309.9" height="15" fill="#C0504D"/>
+<text x="504.9" y="818.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >12</text>
+<rect x="190" y="824" width="275.0" height="15" fill="#4F81BD"/>
+<text x="470.0" y="835.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >11</text>
+<rect x="190" y="841" width="202.8" height="15" fill="#a6a6a6"/>
+<text x="397.8" y="852.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >7.9</text>
+<text x="178.0" y="900.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Image decode</text>
+<rect x="190" y="872" width="15.0" height="15" fill="#C0504D"/>
+<text x="210.0" y="883.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.6</text>
+<rect x="190" y="889" width="9.0" height="15" fill="#4F81BD"/>
+<text x="204.0" y="900.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.3</text>
+<rect x="190" y="906" width="3.2" height="15" fill="#a6a6a6"/>
+<text x="198.2" y="917.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.1</text>
+<text x="178.0" y="965.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Media</text>
+<rect x="190" y="937" width="178.9" height="15" fill="#C0504D"/>
+<text x="373.9" y="948.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >6.9</text>
+<rect x="190" y="954" width="134.0" height="15" fill="#4F81BD"/>
+<text x="329.0" y="965.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >5.2</text>
+<rect x="190" y="971" width="14.5" height="15" fill="#a6a6a6"/>
+<text x="209.5" y="982.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.6</text>
+<text x="178.0" y="1030.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Software codecs</text>
+<rect x="190" y="1002" width="17.1" height="15" fill="#C0504D"/>
+<text x="212.1" y="1013.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.7</text>
+<rect x="190" y="1019" width="8.5" height="15" fill="#4F81BD"/>
+<text x="203.5" y="1030.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.3</text>
+<rect x="190" y="1036" width="0.2" height="15" fill="#a6a6a6"/>
+<text x="195.2" y="1047.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.0</text>
+<text x="178.0" y="1095.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >PDF</text>
+<rect x="190" y="1067" width="52.7" height="15" fill="#C0504D"/>
+<text x="247.7" y="1078.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >2.0</text>
+<rect x="190" y="1084" width="0.1" height="15" fill="#4F81BD"/>
+<text x="195.1" y="1095.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.0</text>
+<rect x="190" y="1101" width="0.1" height="15" fill="#a6a6a6"/>
+<text x="195.1" y="1112.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.0</text>
+<text x="178.0" y="1160.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Mojo IPC</text>
+<rect x="190" y="1132" width="570.0" height="15" fill="#C0504D"/>
+<text x="765.0" y="1143.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >22</text>
+<rect x="190" y="1149" width="471.9" height="15" fill="#4F81BD"/>
+<text x="666.9" y="1160.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >18</text>
+<rect x="190" y="1166" width="311.2" height="15" fill="#a6a6a6"/>
+<text x="506.2" y="1177.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >12</text>
+<text x="178.0" y="1225.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >PartitionAlloc</text>
+<rect x="190" y="1197" width="6.9" height="15" fill="#C0504D"/>
+<text x="201.9" y="1208.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.3</text>
+<rect x="190" y="1214" width="6.6" height="15" fill="#4F81BD"/>
+<text x="201.6" y="1225.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.3</text>
+<rect x="190" y="1231" width="5.9" height="15" fill="#a6a6a6"/>
+<text x="200.9" y="1242.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.2</text>
+<text x="178.0" y="1290.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >DevTools (automation)</text>
+<rect x="190" y="1262" width="61.6" height="15" fill="#C0504D"/>
+<text x="256.6" y="1273.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >2.4</text>
+<rect x="190" y="1279" width="74.0" height="15" fill="#4F81BD"/>
+<text x="269.0" y="1290.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >2.9</text>
+<rect x="190" y="1296" width="34.3" height="15" fill="#a6a6a6"/>
+<text x="229.3" y="1307.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.3</text>
+<line x1="190" y1="84" x2="190" y2="1327" stroke="#8a8a8a"/>
+<rect x="190" y="1369" width="12" height="12" fill="#C0504D"/>
+<text x="210.0" y="1379.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Custom-trained profile (this project)</text>
+<rect x="190" y="1391" width="12" height="12" fill="#4F81BD"/>
+<text x="210.0" y="1401.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Google's PGO profile for 159.0.8154.74</text>
+<rect x="190" y="1413" width="12" height="12" fill="#a6a6a6"/>
+<text x="210.0" y="1423.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >18-second startup-only control</text>
+<text x="480.0" y="1459.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Whole profile: custom 312,517 · Google 260,302 · startup control 166,577 executed functions</text>
+</svg>

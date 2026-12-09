@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504">
+<rect width="960" height="504" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="503" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >PGO training mix: 6 scenarios, 20 sessions, 124 minutes</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >llvm-profdata --weighted-input, integer weights chosen to hit the target shares</text>
+<line x1="210.0" y1="84" x2="210.0" y2="380" stroke="#dcdcdc"/>
+<text x="210.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.0 %</text>
+<line x1="285.0" y1="84" x2="285.0" y2="380" stroke="#dcdcdc"/>
+<text x="285.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >5.0 %</text>
+<line x1="360.0" y1="84" x2="360.0" y2="380" stroke="#dcdcdc"/>
+<text x="360.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >10.0 %</text>
+<line x1="435.0" y1="84" x2="435.0" y2="380" stroke="#dcdcdc"/>
+<text x="435.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >15.0 %</text>
+<line x1="510.0" y1="84" x2="510.0" y2="380" stroke="#dcdcdc"/>
+<text x="510.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >20.0 %</text>
+<line x1="585.0" y1="84" x2="585.0" y2="380" stroke="#dcdcdc"/>
+<text x="585.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >25.0 %</text>
+<line x1="660.0" y1="84" x2="660.0" y2="380" stroke="#dcdcdc"/>
+<text x="660.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >30.0 %</text>
+<line x1="735.0" y1="84" x2="735.0" y2="380" stroke="#dcdcdc"/>
+<text x="735.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >35.0 %</text>
+<line x1="810.0" y1="84" x2="810.0" y2="380" stroke="#dcdcdc"/>
+<text x="810.0" y="396.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >40.0 %</text>
+<text x="510.0" y="414.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >share of profile counter volume (%)</text>
+<text x="198.0" y="108.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >S1 Everyday browsing</text>
+<text x="198.0" y="122.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >42.9 min · weight ×8</text>
+<rect x="210" y="92" width="539.9" height="15" fill="#C0504D"/>
+<text x="754.9" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >36.0 %</text>
+<rect x="210" y="109" width="525.0" height="15" fill="#4F81BD"/>
+<text x="740.0" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >35.0 %</text>
+<text x="198.0" y="156.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >S2 Web apps</text>
+<text x="198.0" y="170.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >25.4 min · weight ×7</text>
+<rect x="210" y="140" width="298.5" height="15" fill="#C0504D"/>
+<text x="513.5" y="151.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >19.9 %</text>
+<rect x="210" y="157" width="300.0" height="15" fill="#4F81BD"/>
+<text x="515.0" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >20.0 %</text>
+<text x="198.0" y="204.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >S3 Benchmarks</text>
+<text x="198.0" y="218.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >18.0 min · weight ×1</text>
+<rect x="210" y="188" width="220.8" height="15" fill="#C0504D"/>
+<text x="435.8" y="199.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >14.7 %</text>
+<rect x="210" y="205" width="225.0" height="15" fill="#4F81BD"/>
+<text x="440.0" y="216.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >15.0 %</text>
+<text x="198.0" y="252.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >S4 Media</text>
+<text x="198.0" y="266.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >18.8 min · weight ×11</text>
+<rect x="210" y="236" width="226.4" height="15" fill="#C0504D"/>
+<text x="441.4" y="247.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >15.1 %</text>
+<rect x="210" y="253" width="225.0" height="15" fill="#4F81BD"/>
+<text x="440.0" y="264.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >15.0 %</text>
+<text x="198.0" y="300.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >S5 Multitasking</text>
+<text x="198.0" y="314.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >12.7 min · weight ×8</text>
+<rect x="210" y="284" width="141.4" height="15" fill="#C0504D"/>
+<text x="356.4" y="295.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >9.4 %</text>
+<rect x="210" y="301" width="150.0" height="15" fill="#4F81BD"/>
+<text x="365.0" y="312.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >10.0 %</text>
+<text x="198.0" y="348.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >S6 Startup + idle</text>
+<text x="198.0" y="362.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >6.3 min · weight ×8</text>
+<rect x="210" y="332" width="73.1" height="15" fill="#C0504D"/>
+<text x="288.1" y="343.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >4.9 %</text>
+<rect x="210" y="349" width="75.0" height="15" fill="#4F81BD"/>
+<text x="290.0" y="360.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >5.0 %</text>
+<line x1="210" y1="84" x2="210" y2="380" stroke="#8a8a8a"/>
+<rect x="210" y="422" width="12" height="12" fill="#C0504D"/>
+<text x="230.0" y="432.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Effective share after weighted merge</text>
+<rect x="210" y="444" width="12" height="12" fill="#4F81BD"/>
+<text x="230.0" y="454.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Target share (set before training)</text>
+<text x="480.0" y="490.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Weights = target share / scenario counter volume, rounded to integers · 21 quality gates · profile sha256 ae49c3b8…</text>
+</svg>

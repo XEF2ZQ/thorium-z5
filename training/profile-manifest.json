@@ -1,0 +1,199 @@
+{
+  "time": "2026-12-08T18:08:06+01:00",
+  "profdata_tool": "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe",
+  "scenarios": {
+    "S1": {
+      "sessions": [
+        "S1-0",
+        "S1-1",
+        "S1-2",
+        "S1-3"
+      ],
+      "summary": {
+        "functions": 1336434,
+        "max_function": 3274620236,
+        "max_block": 1390825400,
+        "total": 197393625402,
+        "blocks": 7203684,
+        "functions_shown": null
+      },
+      "warnings": [],
+      "executed_functions": 279706,
+      "sha256": "abb5a97d6558c34b234effecc273c89808077772ede6f065eea56976f0eb4ac0"
+    },
+    "S2": {
+      "sessions": [
+        "S2-0",
+        "S2-1",
+        "S2-2"
+      ],
+      "summary": {
+        "functions": 1336434,
+        "max_function": 2774259284,
+        "max_block": 1006954114,
+        "total": 124749658018,
+        "blocks": 7203684,
+        "functions_shown": null
+      },
+      "warnings": [],
+      "executed_functions": 228391,
+      "sha256": "9fdafa4991849d54e98e70dfffb2d9d499d760f628ae2b4a26365d23aaefc072"
+    },
+    "S3": {
+      "sessions": [
+        "S3-0",
+        "S3-1"
+      ],
+      "summary": {
+        "functions": 1336434,
+        "max_function": 6673199356,
+        "max_block": 3789841708,
+        "total": 645794704572,
+        "blocks": 7203684,
+        "functions_shown": null
+      },
+      "warnings": [],
+      "executed_functions": 224380,
+      "sha256": "69a9b4748b6ca8eb4c5f1fdb8d051de63a50942d23a0addec17ad6e74e7f3935"
+    },
+    "S4": {
+      "sessions": [
+        "S4-0",
+        "S4-1"
+      ],
+      "summary": {
+        "functions": 1336434,
+        "max_function": 749885275,
+        "max_block": 669013036,
+        "total": 60175602170,
+        "blocks": 7203684,
+        "functions_shown": null
+      },
+      "warnings": [],
+      "executed_functions": 249930,
+      "sha256": "eb817cade36c8f77d743f8d7088e39f52c7792e0ee56c490393ac4f3a45072d0"
+    },
+    "S5": {
+      "sessions": [
+        "S5-0",
+        "S5-1"
+      ],
+      "summary": {
+        "functions": 1336434,
+        "max_function": 1350537264,
+        "max_block": 900000000,
+        "total": 51693101873,
+        "blocks": 7203684,
+        "functions_shown": null
+      },
+      "warnings": [],
+      "executed_functions": 249813,
+      "sha256": "ae82c514834efd31eee2fc30ab0a3da47345f32b11aec9d1122ea8b200011bcd"
+    },
+    "S6": {
+      "sessions": [
+        "S6-cold-0",
+        "S6-cold-1",
+        "S6-idle",
+        "S6-warm-0",
+        "S6-warm-1",
+        "S6-warm-2",
+        "S6-warm-3"
+      ],
+      "summary": {
+        "functions": 1336434,
+        "max_function": 2587140404,
+        "max_block": 488604638,
+        "total": 26685264899,
+        "blocks": 7203684,
+        "functions_shown": null
+      },
+      "warnings": [],
+      "executed_functions": 202186,
+      "sha256": "92c8245ff2f127ed646e254ff2f1c6e562a48b82ae621648bdb27948b695cc16"
+    }
+  },
+  "commands": [
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\S1.profdata C:\\z5-artifacts\\train2\\sessions\\S1\\S1-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S1\\S1-1\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S1\\S1-2\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S1\\S1-3\\session.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\S2.profdata C:\\z5-artifacts\\train2\\sessions\\S2\\S2-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S2\\S2-1\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S2\\S2-2\\session.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\S3.profdata C:\\z5-artifacts\\train2\\sessions\\S3\\S3-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S3\\S3-1\\session.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\S4.profdata C:\\z5-artifacts\\train2\\sessions\\S4\\S4-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S4\\S4-1\\session.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\S5.profdata C:\\z5-artifacts\\train2\\sessions\\S5\\S5-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S5\\S5-1\\session.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\S6.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-cold-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-cold-1\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-idle\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-warm-0\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-warm-1\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-warm-2\\session.profdata C:\\z5-artifacts\\train2\\sessions\\S6\\S6-warm-3\\session.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\combined-unweighted.profdata C:\\z5-artifacts\\train2\\final\\S1.profdata C:\\z5-artifacts\\train2\\final\\S2.profdata C:\\z5-artifacts\\train2\\final\\S3.profdata C:\\z5-artifacts\\train2\\final\\S4.profdata C:\\z5-artifacts\\train2\\final\\S5.profdata C:\\z5-artifacts\\train2\\final\\S6.profdata",
+    "C:\\src\\chromium\\src\\third_party\\llvm-build\\Release+Asserts\\bin\\llvm-profdata.exe merge -o C:\\z5-artifacts\\train2\\final\\z5-custom.profdata --weighted-input=8,C:\\z5-artifacts\\train2\\final\\S1.profdata --weighted-input=7,C:\\z5-artifacts\\train2\\final\\S2.profdata --weighted-input=1,C:\\z5-artifacts\\train2\\final\\S3.profdata --weighted-input=11,C:\\z5-artifacts\\train2\\final\\S4.profdata --weighted-input=8,C:\\z5-artifacts\\train2\\final\\S5.profdata --weighted-input=8,C:\\z5-artifacts\\train2\\final\\S6.profdata"
+  ],
+  "normalization": {
+    "strategy": "w_s proportional to target_share_s / TotalBlockCount_s (llvm-profdata 'Total count'), rounded to integers with min weight 1, cap 1000. Total block count is a proxy for instrumented-code execution volume, not CPU time or energy.",
+    "totals": {
+      "S1": 197393625402,
+      "S2": 124749658018,
+      "S3": 645794704572,
+      "S4": 60175602170,
+      "S5": 51693101873,
+      "S6": 26685264899
+    },
+    "weights": {
+      "S1": 8,
+      "S2": 7,
+      "S3": 1,
+      "S4": 11,
+      "S5": 8,
+      "S6": 8
+    },
+    "effective_share": {
+      "S1": 0.3599,
+      "S2": 0.199,
+      "S3": 0.1472,
+      "S4": 0.1509,
+      "S5": 0.0943,
+      "S6": 0.0487
+    },
+    "target_share": {
+      "S1": 0.35,
+      "S2": 0.2,
+      "S3": 0.15,
+      "S4": 0.15,
+      "S5": 0.1,
+      "S6": 0.05
+    }
+  },
+  "weighted_merge_output": "",
+  "remerge_test": {
+    "rc": 0,
+    "invalid": false
+  },
+  "final": {
+    "path": "C:\\z5-artifacts\\train2\\final\\z5-custom.profdata",
+    "summary": {
+      "functions": 1336434,
+      "max_function": 78408946285,
+      "max_block": 14520496282,
+      "total": 4387149871960,
+      "blocks": 7203684,
+      "functions_shown": null
+    },
+    "sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+    "bytes": 489592392
+  },
+  "unweighted": {
+    "path": "C:\\z5-artifacts\\train2\\final\\combined-unweighted.profdata",
+    "summary": {
+      "functions": 1336434,
+      "max_function": 11135340536,
+      "max_block": 4112830476,
+      "total": 1106491956934,
+      "blocks": 7203684,
+      "functions_shown": null
+    },
+    "sha256": "530fdd2216cc0caf82a1051cf198996fdb54cf9e201441dbe480200f37f0cee5"
+  },
+  "control": {
+    "path": "C:\\z5-artifacts\\train2\\control\\control.profdata",
+    "sha256": "341a6d4955f7a75c588b7bafd777ab9aebc2c95a1010ccfed6db2a61d482cd6f"
+  },
+  "pilot": {
+    "path": "C:\\z5-artifacts\\train2\\pilot\\pilot.profdata",
+    "sha256": "9a81ace766b8607643b7214d59c3a7c06fb2b48c45dc6ee473f3d314b94e9640"
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "time": "2026-12-08T15:18:12+01:00",
+  "identity": {
+    "files": {
+      "thorium.exe": {
+        "bytes": 20100608,
+        "sha256": "25d2bb8dcd83e507f2bed369c9b7a3dc9d2a089675bcc5156bc70910562cdd90",
+        "mtime": 1796739490.528261
+      },
+      "chrome.dll": {
+        "bytes": 773384192,
+        "sha256": "7d0ee30f21c1b42c58bc4043b08dfcb5c62e3f8f72a7e11d469397d921e50e1a",
+        "mtime": 1796739484.5416043
+      },
+      "chrome_elf.dll": {
+        "bytes": 16276992,
+        "sha256": "35189700fb3277d578a32d1782479a7e851ce004f71e1a0fc25aa97531ffa350",
+        "mtime": 1796738769.5552812
+      }
+    },
+    "args_sha256": "492bddb992753bb1765edf326559f5228bcf49feb93bd2b21139cd6fbc18636e",
+    "chrome_pgo_phase_1": true
+  },
+  "first_launch_timeline": [
+    {
+      "t": 0.5,
+      "launcher_exit": null,
+      "port": null,
+      "browsers": []
+    },
+    {
+      "t": 1.0,
+      "launcher_exit": null,
+      "port": null,
+      "browsers": []
+    },
+    {
+      "t": 1.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 2.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 2.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 3.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 3.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 4.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 4.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 5.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 5.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 6.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 6.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 7.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 7.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 8.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 8.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 9.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 9.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 10.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 10.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 11.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 11.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 12.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 12.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 13.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 13.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 14.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 14.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 15.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 15.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 16.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 16.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 17.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 17.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 18.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    },
+    {
+      "t": 18.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 19.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 19.5,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": []
+    },
+    {
+      "t": 20.0,
+      "launcher_exit": null,
+      "port": [
+        65399,
+        "/devtools/browser/fba54da7-24ce-4ba8-a00b-a9475179a483",
+        1796739494.2754865
+      ],
+      "browsers": [
+        {
+          "pid": 22384,
+          "ppid": 17828
+        }
+      ]
+    }
+  ],
+  "second_launch_same_udd_exit": 2147483651,
+  "process_info": [
+    {
+      "type": "browser",
+      "id": 22384,
+      "cpuTime": 6.610361
+    },
+    {
+      "type": "renderer",
+      "id": 17032,
+      "cpuTime": 0.054077
+    },
+    {
+      "type": "renderer",
+      "id": 16952,
+      "cpuTime": 0.085353
+    },
+    {
+      "type": "renderer",
+      "id": 12960,
+      "cpuTime": 18.264022
+    },
+    {
+      "type": "renderer",
+      "id": 14024,
+      "cpuTime": 0.060832
+    },
+    {
+      "type": "renderer",
+      "id": 21268,
+      "cpuTime": 0.425634
+    },
+    {
+      "type": "renderer",
+      "id": 20892,
+      "cpuTime": 0.255579
+    },
+    {
+      "type": "GPU",
+      "id": 23228,
+      "cpuTime": 1.192972
+    },
+    {
+      "type": "network.mojom.NetworkService",
+      "id": 11072,
+      "cpuTime": 0.474708
+    },
+    {
+      "type": "storage.mojom.StorageService",
+      "id": 3252,
+      "cpuTime": 0.039042
+    }
+  ],
+  "native_profiling": {
+    "ok": true,
+    "seconds": 6.7
+  },
+  "files_after_dump": [
+    "child_pool-0.profraw:210523128",
+    "child_pool-1.profraw:210394168",
+    "child_pool-2.profraw:210210776",
+    "child_pool-3.profraw:210472760",
+    "default-13058494070698132484_0.profraw:3750912",
+    "default-1665819623550984375_0.profraw:4831888"
+  ],
+  "exit": {
+    "browser:22384": 0,
+    "renderer:17032": 0,
+    "renderer:16952": 0,
+    "renderer:12960": 0,
+    "renderer:14024": 0,
+    "renderer:21268": 0,
+    "renderer:20892": 0,
+    "GPU:23228": 0,
+    "network.mojom.NetworkService:11072": 0,
+    "storage.mojom.StorageService:3252": 0
+  },
+  "all_exited_s": 0.5,
+  "files_after_exit": [
+    "child_pool-0.profraw:210523128",
+    "child_pool-1.profraw:210394168",
+    "child_pool-2.profraw:210210776",
+    "child_pool-3.profraw:210472760",
+    "default-13058494070698132484_0.profraw:3754096",
+    "default-1665819623550984375_0.profraw:4833664",
+    "default-43707343164531964_0.profraw:210853224"
+  ],
+  "files_in_cwd": [],
+  "files_in_exe_dir_new": [
+    "default_1050870918664726711_0.profraw",
+    "default_10584602688867502429_0.profraw",
+    "default_13851391754953674882_0.profraw",
+    "default_14134248499826597508_0.profraw",
+    "default_14872289590429917951_0.profraw",
+    "default_15887356406706101382_0.profraw",
+    "default_15906380582507159686_0.profraw",
+    "default_16246396514648157318_0.profraw",
+    "default_16264486648936771718_0.profraw",
+    "default_16264935417196169350_0.profraw",
+    "default_16286542673638796422_0.profraw",
+    "default_16503428701493028435_0.profraw",
+    "default_16580161939985609862_0.profraw",
+    "default_16652041912760587398_0.profraw",
+    "default_16653555268220812422_0.profraw",
+    "default_16745865831377123462_0.profraw",
+    "default_17202017498722129030_0.profraw",
+    "default_17241272449409645735_0.profraw",
+    "default_364406408761772349_0.profraw",
+    "default_4565105045043039259_0.profraw",
+    "default_4565752188452424544_0.profraw",
+    "default_5289809980843205263_0.profraw",
+    "default_8618153696028256743_0.profraw"
+  ]
+}

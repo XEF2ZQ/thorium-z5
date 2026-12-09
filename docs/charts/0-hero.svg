@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset="0.62" stop-color="#161b2e"/><stop offset="1" stop-color="#4a1414"/></linearGradient><linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#C0504D"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient></defs>
+<rect width="1200" height="430" rx="18" fill="url(#bg)"/>
+<rect x="56" y="58" width="6" height="96" rx="3" fill="url(#bar)"/>
+<text x="80.0" y="74.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#8b98b5" text-anchor="start" font-weight="600" letter-spacing="1.5">CHROMIUM 159.0.8154.74  ·  AMD RYZEN AI 9 HX 370 (ZEN 5 + ZEN 5c)  ·  WINDOWS 11</text>
+<text x="78" y="124" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="50"><tspan fill="#ffffff" font-weight="800">Thorium Z5</tspan><tspan fill="#c9d1e3" font-weight="300" dx="14">rebuilt for Zen 5</tspan></text>
+<text x="80.0" y="154.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#c9d1e3" text-anchor="start" font-weight="normal" >-march=znver5  ·  ThinLTO  ·  PGO trained on 124 minutes of scripted real-world browsing</text>
+<rect x="56" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="76.0" y="248.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#5ee08a" text-anchor="start" font-weight="800" >−2.2%</text>
+<text x="76.0" y="276.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="start" font-weight="600" >instructions per</text>
+<text x="76.0" y="297.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" text-anchor="start" font-weight="normal" >rendering task</text>
+<text x="76.0" y="323.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" text-anchor="start" font-weight="normal" >vs Google PGO · 5/5 rounds</text>
+<rect x="332" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="352.0" y="248.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#5ee08a" text-anchor="start" font-weight="800" >+20%</text>
+<text x="352.0" y="276.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="start" font-weight="600" >structuredClone</text>
+<text x="352.0" y="297.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" text-anchor="start" font-weight="normal" >+14% WebP decode</text>
+<text x="352.0" y="323.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" text-anchor="start" font-weight="normal" >vs Google PGO · 5/5 rounds</text>
+<rect x="608" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="628.0" y="248.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#7fb2ff" text-anchor="start" font-weight="800" >+30%</text>
+<text x="628.0" y="276.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="start" font-weight="600" >rendering throughput</text>
+<text x="628.0" y="297.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" text-anchor="start" font-weight="normal" >vs official Thorium 138</text>
+<text x="628.0" y="323.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" text-anchor="start" font-weight="normal" >release-to-release · not attributable</text>
+<rect x="884" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="904.0" y="248.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#ff7b72" text-anchor="start" font-weight="800" >−4.9%</text>
+<text x="904.0" y="276.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="start" font-weight="600" >gzip round trip</text>
+<text x="904.0" y="297.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" text-anchor="start" font-weight="normal" >(zlib, CompressionStream)</text>
+<text x="904.0" y="323.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" text-anchor="start" font-weight="normal" >the measured loss · 0/5 rounds</text>
+<text x="56" y="384" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14.5"><tspan fill="#ffffff" font-weight="700">Pre-registered verdict:</tspan><tspan fill="#c9d1e3" dx="8">1.57% fewer cycles on held-out rendering, 95% CI [+0.13, +3.38] %, better in 5 of 5 rounds, below the 2% minimum effect → rated “within noise”.</tspan></text>
+<text x="56.0" y="408.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#8b98b5" text-anchor="start" font-weight="normal" >5 rotated rounds × 3 builds · 15/15 valid · ETW hardware counters · zero network traffic during measurement</text>
+</svg>

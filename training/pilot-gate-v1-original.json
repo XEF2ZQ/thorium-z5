@@ -1,0 +1,194 @@
+{
+  "time": "2026-12-08T15:23:47+01:00",
+  "pass": false,
+  "fails": [
+    "pilot executed only 234080 functions vs control 166577"
+  ],
+  "rows": {
+    "blink_layout": {
+      "functions": [
+        1990,
+        4286
+      ],
+      "entry_sum": [
+        433289,
+        832184270
+      ],
+      "fn_ratio": 2.15,
+      "count_ratio": 1920.6
+    },
+    "blink_paint": {
+      "functions": [
+        1025,
+        2075
+      ],
+      "entry_sum": [
+        109934,
+        402102268
+      ],
+      "fn_ratio": 2.02,
+      "count_ratio": 3657.7
+    },
+    "blink_style": {
+      "functions": [
+        4206,
+        6487
+      ],
+      "entry_sum": [
+        10624614,
+        644421404
+      ],
+      "fn_ratio": 1.54,
+      "count_ratio": 60.7
+    },
+    "v8_runtime": {
+      "functions": [
+        4553,
+        6839
+      ],
+      "entry_sum": [
+        655461058,
+        1613173784
+      ],
+      "fn_ratio": 1.5,
+      "count_ratio": 2.5
+    },
+    "v8_gc": {
+      "functions": [
+        5161,
+        9029
+      ],
+      "entry_sum": [
+        330283111,
+        1049733252
+      ],
+      "fn_ratio": 1.75,
+      "count_ratio": 3.2
+    },
+    "skia": {
+      "functions": [
+        4440,
+        6479
+      ],
+      "entry_sum": [
+        9573252,
+        677486709
+      ],
+      "fn_ratio": 1.46,
+      "count_ratio": 70.8
+    },
+    "cc_compositor": {
+      "functions": [
+        3943,
+        5580
+      ],
+      "entry_sum": [
+        9168313,
+        285088890
+      ],
+      "fn_ratio": 1.42,
+      "count_ratio": 31.1
+    },
+    "viz": {
+      "functions": [
+        3048,
+        4176
+      ],
+      "entry_sum": [
+        575160,
+        89355256
+      ],
+      "fn_ratio": 1.37,
+      "count_ratio": 155.4
+    },
+    "gpu_service": {
+      "functions": [
+        6667,
+        8669
+      ],
+      "entry_sum": [
+        22089456,
+        247830063
+      ],
+      "fn_ratio": 1.3,
+      "count_ratio": 11.2
+    },
+    "net": {
+      "functions": [
+        7851,
+        9602
+      ],
+      "entry_sum": [
+        5737380,
+        40817740
+      ],
+      "fn_ratio": 1.22,
+      "count_ratio": 7.1
+    },
+    "image_decode": {
+      "functions": [
+        124,
+        488
+      ],
+      "entry_sum": [
+        7040,
+        64308923
+      ],
+      "fn_ratio": 3.94,
+      "count_ratio": 9134.8
+    },
+    "media": {
+      "functions": [
+        562,
+        4319
+      ],
+      "entry_sum": [
+        9259,
+        3684723
+      ],
+      "fn_ratio": 7.69,
+      "count_ratio": 398.0
+    }
+  },
+  "control_executed": 166577,
+  "pilot_executed": 234080,
+  "pilot_profile": {
+    "functions": 1336434,
+    "max_function": 653924443,
+    "max_block": 119003621,
+    "total": 13869080137,
+    "blocks": 7203684,
+    "functions_shown": null
+  },
+  "control_profile": {
+    "functions": 1336434,
+    "max_function": 272665295,
+    "max_block": 51393785,
+    "total": 2488255448,
+    "blocks": 7203684,
+    "functions_shown": null
+  },
+  "pilot_media": {
+    "kVideoDecoderName": [
+      "D3D11VideoDecoder",
+      "Dav1dVideoDecoder"
+    ],
+    "kResolution": [
+      "1280x720",
+      "320x240"
+    ],
+    "kAudioDecoderName": [
+      "FFmpegAudioDecoder"
+    ],
+    "kVideoTracks": [
+      "[{\"alpha mode\":\"is_opaque\",\"codec\":\"h264\",\"coded size\":\"1280x720\",\"color space\":{\"matrix\":\"BT709\",\"primaries\":\"BT709\",\"range\":\"LIMITED\",\"transfer\":\"BT709\"},\"encryption scheme\":\"Unencrypted\",\"has extra data\":true,\"hdr metadata\":{},\"natural size\":\"1280x720\",\"orientation\":\"0\u00b0\",\"profile\":\"h264 high\",\"visible rect\":\"0,0 1280x720\"}]",
+      "[{\"alpha mode\":\"is_opaque\",\"codec\":\"av1\",\"coded size\":\"320x240\",\"color space\":{\"matrix\":\"UNSPECIFIED\",\"primaries\":\"UNSPECIFIED\",\"range\":\"LIMITED\",\"transfer\":\"UNSPECIFIED\"},\"encryption scheme\":\"Unencrypted\",\"has extra data\":true,\"hdr metadata\":{},\"natural size\":\"320x240\",\"orientation\":\"0\u00b0\",\"profile\":\"av1 profile main\",\"visible rect\":\"0,0 320x240\"}]"
+    ],
+    "kIsPlatformVideoDecoder": [
+      "true",
+      "false"
+    ],
+    "pilot_frames": 362
+  },
+  "pilot_handoffs": []
+}

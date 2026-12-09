@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="563" viewBox="0 0 960 563">
+<rect width="960" height="563" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="562" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >Energy and idle behaviour</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Windows Energy Meter 'APU power' (SoC, not the whole laptop) · inverted: longer = less</text>
+<line x1="220.0" y1="84" x2="220.0" y2="417" stroke="#dcdcdc"/>
+<text x="220.0" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.00</text>
+<line x1="293.8" y1="84" x2="293.8" y2="417" stroke="#dcdcdc"/>
+<text x="293.8" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.20</text>
+<line x1="367.5" y1="84" x2="367.5" y2="417" stroke="#dcdcdc"/>
+<text x="367.5" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.40</text>
+<line x1="441.2" y1="84" x2="441.2" y2="417" stroke="#dcdcdc"/>
+<text x="441.2" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.60</text>
+<line x1="515.0" y1="84" x2="515.0" y2="417" stroke="#dcdcdc"/>
+<text x="515.0" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.80</text>
+<line x1="588.8" y1="84" x2="588.8" y2="417" stroke="#dcdcdc"/>
+<text x="588.8" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.00</text>
+<line x1="662.5" y1="84" x2="662.5" y2="417" stroke="#dcdcdc"/>
+<text x="662.5" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.20</text>
+<line x1="736.2" y1="84" x2="736.2" y2="417" stroke="#dcdcdc"/>
+<text x="736.2" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.40</text>
+<line x1="810.0" y1="84" x2="810.0" y2="417" stroke="#dcdcdc"/>
+<text x="810.0" y="433.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.60</text>
+<text x="208.0" y="116.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Energy / rendering task</text>
+<text x="208.0" y="130.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >held-out</text>
+<rect x="220" y="92" width="372.8" height="15" fill="#C0504D"/>
+<text x="597.8" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.01</text>
+<text x="634.6" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="109" width="368.8" height="15" fill="#4F81BD"/>
+<text x="593.8" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="126" width="331.4" height="15" fill="#1a1a1a"/>
+<text x="556.4" y="137.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.90</text>
+<text x="208.0" y="181.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Energy / Speedometer iteration</text>
+<text x="208.0" y="195.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >trained-on</text>
+<rect x="220" y="157" width="359.8" height="15" fill="#C0504D"/>
+<text x="584.8" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.98</text>
+<text x="621.6" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="174" width="368.8" height="15" fill="#4F81BD"/>
+<text x="593.8" y="185.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="191" width="372.3" height="15" fill="#1a1a1a"/>
+<text x="597.3" y="202.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.01</text>
+<text x="208.0" y="246.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Average power, video</text>
+<text x="208.0" y="260.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >1080p + 2160p</text>
+<rect x="220" y="222" width="369.4" height="15" fill="#C0504D"/>
+<text x="594.4" y="233.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.00</text>
+<text x="631.2" y="233.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="239" width="368.8" height="15" fill="#4F81BD"/>
+<text x="593.8" y="250.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="256" width="372.2" height="15" fill="#1a1a1a"/>
+<text x="597.2" y="267.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.01</text>
+<text x="208.0" y="311.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Idle power</text>
+<text x="208.0" y="325.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >steady state, window visible</text>
+<rect x="220" y="287" width="361.0" height="15" fill="#C0504D"/>
+<text x="586.0" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.98</text>
+<text x="622.8" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="304" width="368.8" height="15" fill="#4F81BD"/>
+<text x="593.8" y="315.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="321" width="370.7" height="15" fill="#1a1a1a"/>
+<text x="595.7" y="332.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.01</text>
+<text x="208.0" y="376.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Idle wake-ups</text>
+<text x="208.0" y="390.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >switch-ins / s, browser tree</text>
+<rect x="220" y="352" width="336.1" height="15" fill="#C0504D"/>
+<text x="561.1" y="363.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.91</text>
+<text x="597.9" y="363.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="369" width="368.8" height="15" fill="#4F81BD"/>
+<text x="593.8" y="380.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="386" width="464.0" height="15" fill="#1a1a1a"/>
+<text x="689.0" y="397.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.26</text>
+<line x1="220" y1="84" x2="220" y2="417" stroke="#8a8a8a"/>
+<line x1="588.8" y1="84" x2="588.8" y2="417" stroke="#4d4d4d" stroke-dasharray="4 3"/>
+<rect x="220" y="447" width="12" height="12" fill="#C0504D"/>
+<text x="240.0" y="457.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Thorium Z5 159.0.8154.74 · znver5 + ThinLTO + custom-trained PGO</text>
+<rect x="220" y="469" width="12" height="12" fill="#4F81BD"/>
+<text x="240.0" y="479.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Thorium Z5 159.0.8154.74 · znver5 + ThinLTO + Google PGO</text>
+<rect x="220" y="491" width="12" height="12" fill="#1a1a1a"/>
+<text x="240.0" y="501.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Official Thorium 138.0.7204.303 · AVX2 (installed release)</text>
+<text x="480.0" y="549.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Median of per-round ratios over 5 rotated rounds · Google-PGO build = 1.00 · longer is better · marker = pre-registered paired verdict, custom vs Google PGO</text>
+</svg>

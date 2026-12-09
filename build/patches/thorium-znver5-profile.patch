@@ -1,0 +1,95 @@
+diff --git a/check_simd.py b/check_simd.py
+index 722c541..13dc81d 100755
+--- a/check_simd.py
++++ b/check_simd.py
+@@ -18,6 +18,7 @@ MINIMUM_PYTHON = (3, 11)
+ DEFAULT_PROFILE = "sse3"
+ 
+ FEATURE_NAMES = {
++    "amd_family_1a": "AMD CPUID family 0x1A",
+     "sse2": "SSE2",
+     "sse3": "SSE3",
+     "ssse3": "SSSE3",
+@@ -60,6 +61,9 @@ PROFILE_REQUIREMENTS = {
+         "avx512dq",
+     ),
+ }
++PROFILE_REQUIREMENTS["znver5"] = (
++    "amd_family_1a", *PROFILE_REQUIREMENTS["avx512_skx"],
++)
+ 
+ 
+ class CpuDetectionError(RuntimeError):
+@@ -223,12 +227,18 @@ def detect_x86_features() -> set[str]:
+         return registers[0], registers[1], registers[2], registers[3]
+ 
+     try:
+-        maximum_leaf = cpuid(0)[0]
++        maximum_leaf, vendor_ebx, vendor_ecx, vendor_edx = cpuid(0)
+         if maximum_leaf < 1:
+             raise CpuDetectionError("the processor does not expose CPUID leaf 1")
+ 
+-        _, _, leaf1_ecx, leaf1_edx = cpuid(1)
++        leaf1_eax, _, leaf1_ecx, leaf1_edx = cpuid(1)
+         features: set[str] = set()
++        family = (leaf1_eax >> 8) & 0xF
++        if family == 0xF:
++            family += (leaf1_eax >> 20) & 0xFF
++        amd_vendor = (0x68747541, 0x444D4163, 0x69746E65)
++        if (vendor_ebx, vendor_ecx, vendor_edx) == amd_vendor and family == 0x1A:
++            features.add("amd_family_1a")
+         leaf1_bits = {
+             "sse2": (leaf1_edx, 26),
+             "sse3": (leaf1_ecx, 0),
+diff --git a/other/thorium-build-config-and-simd.patch b/other/thorium-build-config-and-simd.patch
+index ea67879..83d2bb9 100644
+--- a/other/thorium-build-config-and-simd.patch
++++ b/other/thorium-build-config-and-simd.patch
+@@ -265,7 +265,7 @@ index 8c3aaebd9cfbf..f5d84e60dc0c2 100644
+  # Optimization -----------------------------------------------------------------
+  #
+  # The BUILDCONFIG file sets the "default_optimization" config on targets by
+-@@ -2671,11 +2789,16 @@ config("default_stack_frames") {
++@@ -2671,11 +2789,15 @@ config("default_stack_frames") {
+  config("optimize") {
+    if (is_win) {
+      # clang-cl's /O2 corresponds to clang's -O3, and really want -O2 for
+@@ -277,8 +277,7 @@ index 8c3aaebd9cfbf..f5d84e60dc0c2 100644
+ +    # consistency with the other platforms. A full optimization build is the
+ +    # request to give that up and take clang's -O3.
+ +    cflags = [ "/O2" ]
+-+    if (is_full_optimization_build &&
+-+        (current_cpu == "x86" || current_cpu == "x64")) {
+++    if (is_full_optimization_build && current_cpu == "x86") {
+ +      cflags += [ "/clang:-O3" ]
+ +    } else {
+ +      cflags += [ "/clang:-O2" ]
+@@ -287,7 +286,7 @@ index 8c3aaebd9cfbf..f5d84e60dc0c2 100644
+  
+      # The `-O3` for clang turns on extra optimizations compared to the standard
+      # `-O2`. But for rust, `-Copt-level=3` is the default and is thus reliable
+-@@ -2705,6 +2828,9 @@ config("optimize") {
++@@ -2705,6 +2827,9 @@ config("optimize") {
+      # Similar to clang, we optimize with `-Copt-level=s` to keep loop
+      # vectorization while otherwise optimizing for size.
+      rustflags = [ "-Copt-level=s" ]
+@@ -297,15 +296,16 @@ index 8c3aaebd9cfbf..f5d84e60dc0c2 100644
+    } else {
+      cflags = [ "-O2" ] + common_optimize_on_cflags
+  
+-@@ -2757,9 +2883,18 @@ config("optimize_max") {
++@@ -2757,9 +2882,19 @@ config("optimize_max") {
+    if (is_win) {
+      # Favor speed over size, /O2 must be before the common flags.
+      # /O2 implies /Ot, /Oi, and /GF.
+ -    cflags = [ "/O2" ] + common_optimize_on_cflags
+ +    cflags = [ "/O2" ]
+-+    if (is_full_optimization_build &&
+-+        (current_cpu == "x86" || current_cpu == "x64")) {
+++    if (is_full_optimization_build && current_cpu == "x86") {
+ +      cflags += [ "/clang:-O3" ]
+++    } else if (is_full_optimization_build && current_cpu == "x64") {
+++      cflags += [ "/clang:-O2" ]
+ +    }
+ +    cflags += common_optimize_on_cflags
+    } else if (optimize_for_fuzzing) {

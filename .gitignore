@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.profdata
+*.profraw
+*.etl
+/benchmark/udd/
+/benchmark/raw/
+/benchmark/runs/
+/benchmark/assets/
+/benchmark/deps/

@@ -1,0 +1,20 @@
+subsystem,control_functions,custom_functions,google_functions
+Blink layout,1990,6105,4402
+Blink paint,1025,2551,2248
+Blink style,4206,10180,6857
+Blink DOM + events,4460,13290,10255
+V8 runtime,4553,9263,8810
+V8 GC,5161,12157,9615
+V8 parser + compiler,5833,10196,12768
+Skia,4440,7474,6448
+cc compositor,3943,6293,6094
+Viz,3048,4376,4472
+GPU service,6667,11586,10537
+Network,7851,11997,10645
+Image decode,124,579,348
+Media,562,6926,5189
+Software codecs,6,662,329
+PDF,2,2041,2
+Mojo IPC,12045,22066,18266
+PartitionAlloc,230,269,255
+DevTools (automation),1329,2384,2865

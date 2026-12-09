@@ -1,0 +1,247 @@
+{
+  "time": "2026-12-08T18:09:43+01:00",
+  "all_pass": false,
+  "gates": [
+    {
+      "n": 1,
+      "gate": "pilot validation",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "n": 2,
+      "gate": "native profile collection (dump acked, child pools + browser file in every session)",
+      "pass": true,
+      "detail": "20/20 sessions validated"
+    },
+    {
+      "n": 3,
+      "gate": "instrumented binary identity unchanged",
+      "pass": true,
+      "detail": "7d0ee30f21c1b42c58bc4043b08dfcb5c62e3f8f72a7e11d469397d921e50e1a"
+    },
+    {
+      "n": 4,
+      "gate": "matching source/toolchain",
+      "pass": true,
+      "detail": "492bddb992753bb1765edf326559f5228bcf49feb93bd2b21139cd6fbc18636e"
+    },
+    {
+      "n": 5,
+      "gate": "renderer + browser + GPU processes in sessions",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "n": 6,
+      "gate": "all six workload classes present",
+      "pass": true,
+      "detail": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "n": 7,
+      "gate": "coverage well beyond startup",
+      "pass": false,
+      "detail": "166577 -> 312517"
+    },
+    {
+      "n": 8,
+      "gate": "Blink layout/paint/compositor activity",
+      "pass": true,
+      "detail": {
+        "blink_layout": {
+          "functions": [
+            1990,
+            6105
+          ],
+          "entry_sum": [
+            433289,
+            370996458543
+          ],
+          "fn_ratio": 3.07,
+          "count_ratio": 856233.3
+        },
+        "blink_paint": {
+          "functions": [
+            1025,
+            2551
+          ],
+          "entry_sum": [
+            109934,
+            310340640542
+          ],
+          "fn_ratio": 2.49,
+          "count_ratio": 2822972.3
+        },
+        "cc_compositor": {
+          "functions": [
+            3943,
+            6293
+          ],
+          "entry_sum": [
+            9168313,
+            204001545313
+          ],
+          "fn_ratio": 1.6,
+          "count_ratio": 22250.7
+        }
+      }
+    },
+    {
+      "n": 9,
+      "gate": "V8 native runtime + GC activity",
+      "pass": true,
+      "detail": {
+        "v8_runtime": {
+          "functions": [
+            4553,
+            9263
+          ],
+          "entry_sum": [
+            655461058,
+            431989219175
+          ],
+          "fn_ratio": 2.03,
+          "count_ratio": 659.1
+        },
+        "v8_gc": {
+          "functions": [
+            5161,
+            12157
+          ],
+          "entry_sum": [
+            330283111,
+            364934297396
+          ],
+          "fn_ratio": 2.36,
+          "count_ratio": 1104.9
+        }
+      }
+    },
+    {
+      "n": 10,
+      "gate": "networking + image processing",
+      "pass": true,
+      "detail": {
+        "net": {
+          "functions": [
+            7851,
+            11997
+          ],
+          "entry_sum": [
+            5737380,
+            20772697662
+          ],
+          "fn_ratio": 1.53,
+          "count_ratio": 3620.6
+        },
+        "image_decode": {
+          "functions": [
+            124,
+            579
+          ],
+          "entry_sum": [
+            7040,
+            2436646052
+          ],
+          "fn_ratio": 4.67,
+          "count_ratio": 346114.5
+        }
+      }
+    },
+    {
+      "n": 11,
+      "gate": "media playback activity",
+      "pass": true,
+      "detail": {
+        "functions": [
+          562,
+          6926
+        ],
+        "entry_sum": [
+          9259,
+          5554381425
+        ],
+        "fn_ratio": 12.32,
+        "count_ratio": 599890.0
+      }
+    },
+    {
+      "n": "11b",
+      "gate": "automation (DevTools) share small",
+      "pass": true,
+      "detail": "0.0005 of classified entry counts"
+    },
+    {
+      "n": 12,
+      "gate": "profile parses (show + test re-merge)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "n": 13,
+      "gate": "no hash/instrumentation mismatch warnings in merges",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "n": 14,
+      "gate": "no unexplained missing-profile warnings",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "n": 15,
+      "gate": "no stale profile contamination (fresh per-session dirs, identity checked)",
+      "pass": true,
+      "detail": "every session used its own new raw dir; progress identity keyed to chrome.dll sha256"
+    },
+    {
+      "n": 16,
+      "gate": "no benchmark dominance",
+      "pass": true,
+      "detail": {
+        "S1": 0.3599,
+        "S2": 0.199,
+        "S3": 0.1472,
+        "S4": 0.1509,
+        "S5": 0.0943,
+        "S6": 0.0487
+      }
+    },
+    {
+      "n": 17,
+      "gate": "no duplicate counter accumulation (write-once runtime, one dump per process)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "n": 18,
+      "gate": "merge succeeded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "n": 19,
+      "gate": "weighting documented",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "n": 20,
+      "gate": "final profile SHA-256 recorded",
+      "pass": true,
+      "detail": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57"
+    }
+  ],
+  "diagnostics": {
+    "overlap_vs_google": "Profile overlap information for base_profile: C:\\src\\chromium\\src\\chrome\\build\\pgo_profiles\\chrome-win64-8154-1796147335-21258a673bf6320c31258fa20ebaa393fea7762c-06186ececb27a2430d9b32af44c714cec5b3ccd6.profdata and test_profile: C:\\z5-artifacts\\train2\\final\\z5-custom.profdata\n  # of functions overlap: 1329547\n  # of functions mismatch: 1708\n  # of functions only in test_profile: 5179\n  Edge profile overlap: 37.004%\n  Mismatched count percentage (Edge): 1.785%\n  IndirectCall profile overlap: 50.450%\n  Mismatched count percentage (IndirectCall): 1.373%\n  MemOP profile overlap: 35.703%\n  Mismatched count percentage (MemOP): 0.114%"
+  }
+}

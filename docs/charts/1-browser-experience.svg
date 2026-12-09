@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="693" viewBox="0 0 960 693">
+<rect width="960" height="693" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="692" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >Browser experience</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >What you feel: page throughput, responsiveness, startup and CPU cost</text>
+<line x1="220.0" y1="84" x2="220.0" y2="547" stroke="#dcdcdc"/>
+<text x="220.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.00</text>
+<line x1="279.0" y1="84" x2="279.0" y2="547" stroke="#dcdcdc"/>
+<text x="279.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.20</text>
+<line x1="338.0" y1="84" x2="338.0" y2="547" stroke="#dcdcdc"/>
+<text x="338.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.40</text>
+<line x1="397.0" y1="84" x2="397.0" y2="547" stroke="#dcdcdc"/>
+<text x="397.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.60</text>
+<line x1="456.0" y1="84" x2="456.0" y2="547" stroke="#dcdcdc"/>
+<text x="456.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.80</text>
+<line x1="515.0" y1="84" x2="515.0" y2="547" stroke="#dcdcdc"/>
+<text x="515.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.00</text>
+<line x1="574.0" y1="84" x2="574.0" y2="547" stroke="#dcdcdc"/>
+<text x="574.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.20</text>
+<line x1="633.0" y1="84" x2="633.0" y2="547" stroke="#dcdcdc"/>
+<text x="633.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.40</text>
+<line x1="692.0" y1="84" x2="692.0" y2="547" stroke="#dcdcdc"/>
+<text x="692.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.60</text>
+<line x1="751.0" y1="84" x2="751.0" y2="547" stroke="#dcdcdc"/>
+<text x="751.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.80</text>
+<line x1="810.0" y1="84" x2="810.0" y2="547" stroke="#dcdcdc"/>
+<text x="810.0" y="563.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >2.00</text>
+<text x="208.0" y="116.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Rendering throughput</text>
+<text x="208.0" y="130.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >held-out pages</text>
+<rect x="220" y="92" width="298.8" height="15" fill="#C0504D"/>
+<text x="523.8" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.01</text>
+<text x="560.6" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1e7b34" text-anchor="start" font-weight="600" >▲ measured</text>
+<rect x="220" y="109" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="126" width="231.1" height="15" fill="#1a1a1a"/>
+<text x="456.1" y="137.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.78</text>
+<text x="208.0" y="181.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Speedometer 3.1</text>
+<text x="208.0" y="195.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >trained-on</text>
+<rect x="220" y="157" width="296.6" height="15" fill="#C0504D"/>
+<text x="521.6" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.01</text>
+<text x="558.4" y="168.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="174" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="185.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="191" width="276.4" height="15" fill="#1a1a1a"/>
+<text x="501.4" y="202.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.94</text>
+<text x="208.0" y="246.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Input → next paint</text>
+<text x="208.0" y="260.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >P95 latency</text>
+<rect x="220" y="222" width="309.3" height="15" fill="#C0504D"/>
+<text x="534.3" y="233.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.05</text>
+<text x="571.1" y="233.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="239" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="250.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="256" width="231.9" height="15" fill="#1a1a1a"/>
+<text x="456.9" y="267.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.79</text>
+<text x="208.0" y="311.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Startup, fresh profile</text>
+<text x="208.0" y="325.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >launch → first paint</text>
+<rect x="220" y="287" width="294.8" height="15" fill="#C0504D"/>
+<text x="519.8" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.00</text>
+<text x="556.6" y="298.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="304" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="315.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="321" width="394.5" height="15" fill="#1a1a1a"/>
+<text x="619.5" y="332.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.34</text>
+<text x="208.0" y="376.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Startup, warm</text>
+<text x="208.0" y="390.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >launch → first paint</text>
+<rect x="220" y="352" width="303.3" height="15" fill="#C0504D"/>
+<text x="528.3" y="363.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.03</text>
+<text x="565.1" y="363.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="start" font-weight="600" >≈ within noise</text>
+<rect x="220" y="369" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="380.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="386" width="509.8" height="15" fill="#1a1a1a"/>
+<text x="734.8" y="397.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.73</text>
+<text x="208.0" y="441.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >CPU time / rendering task</text>
+<text x="208.0" y="455.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >browser process tree</text>
+<rect x="220" y="417" width="301.8" height="15" fill="#C0504D"/>
+<text x="526.8" y="428.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.02</text>
+<text x="563.6" y="428.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1e7b34" text-anchor="start" font-weight="600" >▲ measured</text>
+<rect x="220" y="434" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="445.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="451" width="264.3" height="15" fill="#1a1a1a"/>
+<text x="489.3" y="462.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.90</text>
+<text x="208.0" y="506.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >CPU time / video second</text>
+<text x="208.0" y="520.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >1080p + 2160p, HW decode</text>
+<rect x="220" y="482" width="302.9" height="15" fill="#C0504D"/>
+<text x="527.9" y="493.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.03</text>
+<text x="564.7" y="493.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1e7b34" text-anchor="start" font-weight="600" >▲ measured</text>
+<rect x="220" y="499" width="295.0" height="15" fill="#4F81BD"/>
+<text x="520.0" y="510.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="220" y="516" width="316.8" height="15" fill="#1a1a1a"/>
+<text x="541.8" y="527.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.07</text>
+<line x1="220" y1="84" x2="220" y2="547" stroke="#8a8a8a"/>
+<line x1="515.0" y1="84" x2="515.0" y2="547" stroke="#4d4d4d" stroke-dasharray="4 3"/>
+<rect x="220" y="577" width="12" height="12" fill="#C0504D"/>
+<text x="240.0" y="587.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Thorium Z5 159.0.8154.74 · znver5 + ThinLTO + custom-trained PGO</text>
+<rect x="220" y="599" width="12" height="12" fill="#4F81BD"/>
+<text x="240.0" y="609.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Thorium Z5 159.0.8154.74 · znver5 + ThinLTO + Google PGO</text>
+<rect x="220" y="621" width="12" height="12" fill="#1a1a1a"/>
+<text x="240.0" y="631.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Official Thorium 138.0.7204.303 · AVX2 (installed release)</text>
+<text x="480.0" y="679.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Median of per-round ratios over 5 rotated rounds · Google-PGO build = 1.00 · longer is better · marker = pre-registered paired verdict, custom vs Google PGO</text>
+</svg>

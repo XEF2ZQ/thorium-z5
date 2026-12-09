@@ -1,0 +1,47 @@
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index 34e46876e7..2848f21e34 100644
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -1292,6 +1292,9 @@ config("disallow_unstable_features") {
+ # policy. Linux AVX-512 disables faulty SLP vectorization, while Linux i386
+ # omits experimental GVN hoist/sink passes that can crash LLVM 23. Other
+ # platforms retain Chromium's default link-time behavior.
++# Intel Jcc-erratum padding (SKX102). AMD Zen 5 is not affected, and the
++# padding only grows hot code (L1I / op-cache / BTB pressure), so the znver5
++# profile omits it.
+ config("thinlto_optimize_default") {
+   if (!is_debug && use_thin_lto && is_a_target_toolchain) {
+     lto_opt_level = 0
+@@ -1308,9 +1311,13 @@ config("thinlto_optimize_default") {
+         ldflags += [ "-opt:lldltocgo=3" ]
+         ldflags += [
+           "-mllvm:-adce-remove-loops=true",
+-          "-mllvm:-x86-align-branch-boundary=32",
+-          "-mllvm:-x86-align-branch=jcc+jmp+indirect",
+         ]
++        if (thorium_x86_profile != "znver5") {
++          ldflags += [
++            "-mllvm:-x86-align-branch-boundary=32",
++            "-mllvm:-x86-align-branch=jcc+jmp+indirect",
++          ]
++        }
+       }
+     } else if (is_linux) {
+       ldflags = [ "-Wl,--lto-O" + lto_opt_level ]
+@@ -1379,10 +1386,14 @@ config("thinlto_optimize_max") {
+           "-mllvm:-phi-node-folding-threshold=4",
+           "-mllvm:-sink-insts-to-avoid-spills",
+           "-mllvm:-spec-exec-max-speculation-cost=15",
+-          "-mllvm:-x86-align-branch-boundary=32",
+-          "-mllvm:-x86-align-branch=jcc+jmp+indirect",
+           "-mllvm:-x86-cmov-converter",
+         ]
++        if (thorium_x86_profile != "znver5") {
++          ldflags += [
++            "-mllvm:-x86-align-branch-boundary=32",
++            "-mllvm:-x86-align-branch=jcc+jmp+indirect",
++          ]
++        }
+       }
+     } else if (is_linux) {
+       _thorium_x86_thinlto =
