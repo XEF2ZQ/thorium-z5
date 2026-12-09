@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 pdf source</title>
+<style>body{font:11pt/1.45 Georgia,serif}h2{page-break-before:always}table{border-collapse:collapse}td{border:1px solid #888;padding:2px 5px}</style></head>
+<body><div id="c"></div>
+<script>
+const c = document.getElementById("c");
+for (let p = 0; p < 12; p++) {
+  const h = document.createElement("h2"); h.textContent = "Section " + (p + 1); c.appendChild(h);
+  for (let k = 0; k < 4; k++) { const para = document.createElement("p"); para.textContent = ("Deterministic PDF text " + p + "." + k + ". ").repeat(18); c.appendChild(para); }
+  let svg = '<svg width="640" height="200" xmlns="http://www.w3.org/2000/svg">';
+  for (let i = 0; i < 60; i++) svg += `<circle cx="${(i * 37 + p * 11) % 640}" cy="${(i * 53) % 200}" r="${5 + i % 20}" fill="hsl(${(i * 29 + p * 40) % 360},60%,55%)" fill-opacity="0.6"/>`;
+  c.insertAdjacentHTML("beforeend", svg + "</svg>");
+  let t = "<table>"; for (let r = 0; r < 10; r++) { t += "<tr>"; for (let q = 0; q < 8; q++) t += `<td>${(r * 8 + q) * (p + 1)}</td>`; t += "</tr>"; }
+  c.insertAdjacentHTML("beforeend", t + "</table>");
+}
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 media</title><script src="common.js"></script>
+<style>html,body{margin:0;background:#000;height:100%}video{width:100%;height:100%;object-fit:contain;display:block}</style></head>
+<body><video id="v" muted loop playsinline preload="auto"></video>
+<script>
+const v = document.getElementById("v");
+v.src = "/assets/" + new URLSearchParams(location.search).get("clip");
+window.z5play = async () => { await v.play(); return { w: v.videoWidth, h: v.videoHeight }; };
+window.z5quality = () => { const q = v.getVideoPlaybackQuality();
+  return { t: z5.epoch(), total: q.totalVideoFrames, dropped: q.droppedVideoFrames, corrupted: q.corruptedVideoFrames || 0,
+           ct: v.currentTime, paused: v.paused, w: v.videoWidth, h: v.videoHeight, ...z5.state() }; };
+</script></body></html>

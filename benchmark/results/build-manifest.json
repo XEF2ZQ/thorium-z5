@@ -1,0 +1,262 @@
+{
+ "A": {
+  "hashes": {
+   "thorium.exe": "10e3105018215b99251d38c019dd7c8b588a429482d2970cb6cb0c5a52f5aad1",
+   "chrome.dll": "89f2d403c22488b7e45c9df2cc0e368deb4a8952b1afbcb6b5260080bc6bb670",
+   "chrome_elf.dll": "986bbe4905184af53f790c2d265045ddc1b5ac31c272d6b280a6ebb83d891cad"
+  },
+  "cdp_version": {
+   "protocolVersion": "1.3",
+   "product": "Chrome/159.0.8154.74",
+   "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+   "jsVersion": "15.9.128.52"
+  },
+  "flags": [
+   "--user-data-dir=<udd>",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-background-networking",
+   "--proxy-server=127.0.0.1:9",
+   "--window-size=1600,1000",
+   "--window-position=0,0"
+  ],
+  "conditions": {
+   "start": {
+    "power": {
+     "ac_online": true,
+     "battery_percent": 75,
+     "energy_saver": false
+    },
+    "battery": {
+     "PowerOnline": true,
+     "Discharging": false,
+     "DischargeRate": 0,
+     "RemainingCapacity": 55946,
+     "Voltage": 16119
+    },
+    "thermal": [
+     {
+      "zone": "THRM_0",
+      "celsius": 34.1
+     },
+     {
+      "zone": "TZ01_0",
+      "celsius": 20.1
+     }
+    ],
+    "time": "2026-12-09T16:55:38+01:00"
+   },
+   "end": {
+    "power": {
+     "ac_online": true,
+     "battery_percent": 75,
+     "energy_saver": false
+    },
+    "battery": {
+     "PowerOnline": true,
+     "Discharging": false,
+     "DischargeRate": 0,
+     "RemainingCapacity": 55946,
+     "Voltage": 16119
+    },
+    "thermal": [
+     {
+      "zone": "THRM_0",
+      "celsius": 34.1
+     },
+     {
+      "zone": "TZ01_0",
+      "celsius": 20.1
+     }
+    ],
+    "time": "2026-12-09T16:58:45+01:00"
+   }
+  },
+  "build": {
+   "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+   "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+   "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+   "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+   "pgo_profile": "Google's chrome-win64-8154-1796147335-21258a673bf6320c31258fa20ebaa393fea7762c-06186ececb27a2430d9b32af44c714cec5b3ccd6.profdata",
+   "pgo_profile_sha256": "d3c28ea10a2c2c0d1eaf40f7edc5083397deb6e50b1a36c594bd48c2e0a743fe",
+   "args_gn": null,
+   "args_gn_note": "out/z5_final was rebuilt for arm B, so A's args.gn was not preserved. Per REPORT-googlePGO-fallback.md it is B's args.gn with pgo_data_path pointing at Google's profile."
+  },
+  "path": "C:\\z5-artifacts\\Thorium-Z5-googlePGO-fallback\\thorium.exe"
+ },
+ "B": {
+  "hashes": {
+   "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+   "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+   "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+  },
+  "cdp_version": {
+   "protocolVersion": "1.3",
+   "product": "Chrome/159.0.8154.74",
+   "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+   "jsVersion": "15.9.128.52"
+  },
+  "flags": [
+   "--user-data-dir=<udd>",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-background-networking",
+   "--proxy-server=127.0.0.1:9",
+   "--window-size=1600,1000",
+   "--window-position=0,0"
+  ],
+  "conditions": {
+   "start": {
+    "power": {
+     "ac_online": true,
+     "battery_percent": 75,
+     "energy_saver": false
+    },
+    "battery": {
+     "PowerOnline": true,
+     "Discharging": false,
+     "DischargeRate": 0,
+     "RemainingCapacity": 55946,
+     "Voltage": 16121
+    },
+    "thermal": [
+     {
+      "zone": "THRM_0",
+      "celsius": 34.1
+     },
+     {
+      "zone": "TZ01_0",
+      "celsius": 20.1
+     }
+    ],
+    "time": "2026-12-09T16:45:15+01:00"
+   },
+   "end": {
+    "power": {
+     "ac_online": true,
+     "battery_percent": 75,
+     "energy_saver": false
+    },
+    "battery": {
+     "PowerOnline": true,
+     "Discharging": false,
+     "DischargeRate": 0,
+     "RemainingCapacity": 55946,
+     "Voltage": 16124
+    },
+    "thermal": [
+     {
+      "zone": "THRM_0",
+      "celsius": 34.1
+     },
+     {
+      "zone": "TZ01_0",
+      "celsius": 20.1
+     }
+    ],
+    "time": "2026-12-09T16:48:21+01:00"
+   }
+  },
+  "build": {
+   "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+   "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+   "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+   "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+   "pgo_profile": "custom training v2 (z5-custom.profdata)",
+   "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+   "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+  },
+  "path": "C:\\z5-artifacts\\Thorium-Z5\\thorium.exe",
+  "args_gn_text": "thorium_x86_profile = \"znver5\"\ntarget_os = \"win\"\ntarget_cpu = \"x64\"\nis_official_build = true\nis_debug = false\nenable_stripping = true\nthin_lto_enable_cache = false\ndcheck_always_on = false\nexclude_unwind_tables = true\nenable_iterator_debugging = false\ndisable_fieldtrial_testing_config = true\nenable_reporting = false\nenable_resource_allowlist_generation = false\nenable_profiling = false\nis_component_build = false\nsymbol_level = 0\noptimize_webui = true\nis_clang = true\ntreat_warnings_as_errors = false\nwin_enable_cfg_guards = true\nuse_lld = true\nv8_symbol_level = 0\nv8_enable_fast_torque = true\nv8_enable_builtins_optimization = true\nv8_enable_maglev = true\nv8_enable_turbofan = true\nv8_enable_wasm_simd256_revec = true\nuse_v8_context_snapshot = true\nblink_symbol_level = 0\nenable_precompiled_headers = false\nmedia_use_ffmpeg = true\nmedia_use_libvpx = true\nenable_hls_demuxer = true\nproprietary_codecs = true\nffmpeg_branding = \"Chrome\"\nclang_use_chrome_plugins = true\nenable_ffmpeg_video_decoders = true\nis_component_ffmpeg = false\nenable_library_cdms = true\nenable_widevine = true\nbundle_widevine_cdm = true\nenable_cdm_storage_id = true\nenable_rlz = true\nignore_missing_widevine_signing_cert = true\nenable_media_drm_storage = true\nenable_hangout_services_extension = false\nrtc_use_h264 = true\nrtc_use_h265 = true\nrtc_build_examples = false\nrtc_enable_avx2 = true\nenable_vr = true\nenable_platform_hevc = true\nenable_hevc_parser_and_hw_decoder = true\nplatform_has_optional_hevc_decode_support = true\nplatform_has_optional_hevc_encode_support = true\nenable_platform_ac3_eac3_audio = true\nenable_platform_ac4_audio = false\nenable_platform_dolby_vision = true\nenable_platform_encrypted_dolby_vision = true\nenable_platform_mpeg_h_audio = true\nenable_platform_dts_audio = true\nenable_mse_mpeg2ts_stream_parser = true\nuse_text_section_splitting = true\nuse_thin_lto = true\nthin_lto_enable_optimizations = true\nenable_rust = true\nchrome_pgo_phase = 2\npgo_data_path = \"C:/z5-artifacts/z5.profdata\"\n"
+ },
+ "C": {
+  "hashes": {
+   "thorium.exe": "923769aa49139b722c80f73d2ac316ba1a087c725b85bb14ff643afd6701654a",
+   "chrome.dll": "1daba5598ceaa2ca6291ba3f82ac3b169cea77f1d72cb84b1c659b84ed89c912",
+   "chrome_elf.dll": "f6a2972a0ae597d7383274508d4ae9c56037956100a48bde903c852f7fea5dd0"
+  },
+  "cdp_version": {
+   "protocolVersion": "1.3",
+   "product": "Chrome/138.0.7204.303",
+   "revision": "@536d2fef30d3315d25495afac6fc0320396827d1",
+   "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+   "jsVersion": "13.8.258.44"
+  },
+  "flags": [
+   "--user-data-dir=<udd>",
+   "--remote-debugging-port=0",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-background-networking",
+   "--proxy-server=127.0.0.1:9",
+   "--window-size=1600,1000",
+   "--window-position=0,0"
+  ],
+  "conditions": {
+   "start": {
+    "power": {
+     "ac_online": true,
+     "battery_percent": 75,
+     "energy_saver": false
+    },
+    "battery": {
+     "PowerOnline": true,
+     "Discharging": false,
+     "DischargeRate": 0,
+     "RemainingCapacity": 55946,
+     "Voltage": 16120
+    },
+    "thermal": [
+     {
+      "zone": "THRM_0",
+      "celsius": 34.1
+     },
+     {
+      "zone": "TZ01_0",
+      "celsius": 20.1
+     }
+    ],
+    "time": "2026-12-09T16:50:22+01:00"
+   },
+   "end": {
+    "power": {
+     "ac_online": true,
+     "battery_percent": 75,
+     "energy_saver": false
+    },
+    "battery": {
+     "PowerOnline": true,
+     "Discharging": false,
+     "DischargeRate": 0,
+     "RemainingCapacity": 55946,
+     "Voltage": 16120
+    },
+    "thermal": [
+     {
+      "zone": "THRM_0",
+      "celsius": 34.1
+     },
+     {
+      "zone": "TZ01_0",
+      "celsius": 20.1
+     }
+    ],
+    "time": "2026-12-09T16:53:37+01:00"
+   }
+  },
+  "build": {
+   "chromium": "138.0.7204.303",
+   "thorium": "official AVX2 release",
+   "compiler": "not recorded by the release (not verified here)",
+   "flags": "AVX2 release build (exact flags not verified here)",
+   "pgo_profile": "unknown (official release)",
+   "pgo_profile_sha256": null,
+   "args_gn": null
+  },
+  "path": "%LOCALAPPDATA%\\Thorium\\Application\\thorium.exe"
+ }
+}

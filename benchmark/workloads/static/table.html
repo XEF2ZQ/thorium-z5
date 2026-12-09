@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 table</title><script src="common.js"></script>
+<style>
+body{font:13px/1.3 system-ui,sans-serif;margin:8px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:2px 6px;text-align:right}
+table.alt td{padding:3px 9px;background:#f3f7ff;color:#123}table.alt tr:nth-child(3n) td{background:#fff3e0}
+table.wide{width:140%}tr.hide{display:none}
+#bar{position:sticky;top:0;background:#fff;padding:6px;z-index:2;border-bottom:1px solid #999}
+button,input{font-size:14px;padding:4px 10px}
+</style></head>
+<body><div id="bar"><button id="sort">sort</button> <input id="filter" placeholder="filter" autocomplete="off"></div>
+<table id="t"><thead><tr><th>id</th><th>key</th><th>name</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr></thead><tbody id="tb"></tbody></table>
+<script>
+const N = 10000, tb = document.getElementById("tb"), table = document.getElementById("t");
+const rows = [];
+for (let i = 0; i < N; i++) {
+  const tr = document.createElement("tr"); const key = (i * 7919) % 10007;
+  tr.dataset.id = i; tr.dataset.key = key; tr.dataset.name = "row-" + String(i).padStart(5, "0");
+  const cells = [i, key, tr.dataset.name, (i * 13) % 997, (i * 31) % 1009, (i * 7) % 101, (key ^ i) & 1023, (i * i) % 9973];
+  for (const v of cells) { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); }
+  rows.push(tr); tb.appendChild(tr);
+}
+window.z5last = {};
+let asc = true, seq = 0;
+async function timed(name, fn) {
+  const t0 = performance.now(); const r = fn(); void document.body.offsetHeight;
+  await z5.frames(2); const ms = performance.now() - t0; seq++;
+  z5last[name] = { ms, seq, result: r, t0: performance.timeOrigin + t0, t1: z5.epoch() };
+  return z5last[name];
+}
+window.z5style = () => timed("style", () => { table.classList.toggle("alt"); return table.className; });
+window.z5layout = () => timed("layout", () => { table.classList.toggle("wide"); return table.offsetWidth; });
+document.getElementById("sort").addEventListener("click", () => timed("sort", () => {
+  const dir = asc ? 1 : -1; asc = !asc;
+  rows.sort((a, b) => dir * (a.dataset.key - b.dataset.key) || (a.dataset.id - b.dataset.id));
+  const f = document.createDocumentFragment(); for (const r of rows) f.appendChild(r); tb.appendChild(f);
+  return { dir, first20: rows.slice(0, 20).map((r) => +r.dataset.id) };
+}));
+document.getElementById("filter").addEventListener("input", (e) => timed("filter", () => {
+  const q = e.target.value; let shown = 0;
+  for (const r of rows) { const on = !q || r.dataset.name.includes(q); r.classList.toggle("hide", !on); if (on) shown++; }
+  return { q, shown };
+}));
+window.z5seq = () => seq;
+</script></body></html>

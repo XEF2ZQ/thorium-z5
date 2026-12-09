@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 startup</title>
+<style>body{font:16px/1.4 system-ui,sans-serif;margin:24px;background:#fff;color:#111}
+.box{display:inline-block;width:120px;height:80px;margin:6px;border-radius:6px}</style></head>
+<body><h1>z5-bench startup page</h1>
+<p>Static local page. The harness reads first-contentful-paint from the Paint Timing API.</p>
+<div id="boxes"></div>
+<script>
+const c = ["#264653","#2a9d8f","#e9c46a","#f4a261","#e76f51","#457b9d"];
+const b = document.getElementById("boxes");
+for (let i = 0; i < 24; i++) { const d = document.createElement("div"); d.className = "box"; d.style.background = c[i % 6]; b.appendChild(d); }
+</script></body></html>

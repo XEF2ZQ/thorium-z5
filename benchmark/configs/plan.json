@@ -1,0 +1,158 @@
+{
+  "plan_version": 1,
+  "status": "PRE-REGISTERED. Do not edit after the first real run. A rule found to be wrong is kept; a clearly labeled second analysis is added instead.",
+  "primary_question": "Does the custom PGO profile (arm B) do the same held-out work with fewer cycles than Google's profile (arm A), at the same commit, compiler and flags?",
+  "primary_comparison": {
+    "arms": ["A", "B"],
+    "workloads": "held-out (phases C and D, excluding the negative controls)",
+    "primary_endpoint": "cycles_per_task_C",
+    "verdict_rule": "Custom PGO is called 'measured improvement on held-out work' only if the primary endpoint improves with quality 'measured' AND no negative control shows a measured difference larger than the primary endpoint's. Every other metric is a secondary endpoint and is reported as measured / within noise / N/A, never as the verdict."
+  },
+  "secondary_comparison": {
+    "arms": ["C", "B"],
+    "label": "overall upgrade delta (21 Chromium majors, compiler, ISA target and profile all differ); never attributed to PGO or znver5"
+  },
+  "not_measurable": "The effect of znver5 alone: no generic (AVX2) build of commit 159 exists. Not built unless requested.",
+  "phases": {
+    "A": {"name": "startup", "budget_s": 20, "training_overlap": "trained-on (training scenario S6 had cold and warm launch cycles)", "task": "one launch: thorium.exe process creation -> first-contentful-paint of /static/startup.html"},
+    "B": {"name": "app suite", "budget_s": 90, "training_overlap": "trained-on (Speedometer 3.1 was in training scenario S3)", "task": "one Speedometer 3.1 iteration"},
+    "C": {"name": "rendering", "budget_s": 70, "training_overlap": "held-out (own deterministic pages)", "task": "one round: table style recalc + relayout + 2 sorts + focus click + 4 filter keystrokes, layout thrash, scripted scroll, 4 tab activations, PDF open"},
+    "D": {"name": "native probes", "budget_s": 55, "training_overlap": "held-out (own probes; negative controls labeled)", "task": "one probe iteration (fixed work, checksummed)"},
+    "E": {"name": "media", "budget_s": 50, "training_overlap": "held-out content (own clips; training used other clips, so the decode code path itself was trained)", "task": "one second of playback"},
+    "F": {"name": "idle", "budget_s": 40, "training_overlap": "trained-on (training scenario S6 had an idle session)", "task": "one second of steady idle"}
+  },
+  "work": {
+    "speedometer_iterations": 12,
+    "speedometer_timeout_s": 240,
+    "render_rounds": 5,
+    "scroll_px": 6000,
+    "wheel_delta": 100,
+    "wheel_interval_s": 0.04,
+    "scroll_tolerance_px": 2,
+    "pdf_dwell_s": 1.5,
+    "probe_iterations": {
+      "json": 60, "clone": 55, "textdecoder": 45,
+      "decode_png": 90, "decode_jpg": 140, "decode_webp": 90, "decode_avif": 100,
+      "canvas_blur": 90, "gzip": 16,
+      "ctl_js_int": 7, "ctl_wasm_simd": 55, "ctl_sha256": 33
+    },
+    "media_clips": ["h264_1080p60.mp4", "av1_2160p60.webm"],
+    "media_warmup_s": 1,
+    "media_seconds": 24,
+    "idle_settle_s": 3,
+    "idle_seconds": 30,
+    "burst_seconds": 10
+  },
+  "smoke_overrides": {
+    "speedometer_iterations": 2,
+    "render_rounds": 2,
+    "probe_iterations": {
+      "json": 2, "clone": 2, "textdecoder": 2, "decode_png": 2, "decode_jpg": 2, "decode_webp": 2, "decode_avif": 2,
+      "canvas_blur": 2, "gzip": 2, "ctl_js_int": 2, "ctl_wasm_simd": 2, "ctl_sha256": 2
+    },
+    "media_seconds": 4,
+    "idle_seconds": 4,
+    "burst_seconds": 2
+  },
+  "deps": {
+    "speedometer_3_1_commit": "1386415be8fef2f6b6bbdbe1828872471c5d802a",
+    "speedometer_3_1_repo": "https://github.com/WebKit/Speedometer.git"
+  },
+  "between_arms": {"min_wait_s": 120, "quiet_s": 30, "cpu_busy_below": 0.05, "max_wait_s": 900, "default_order": ["A", "B", "C"]},
+  "counters": {
+    "sources": ["TotalCycles", "InstructionRetired", "FRRetiredBranches", "FRRetiredBranchesMispredicted", "ICMiss", "ICFetch"],
+    "attached_to": "CSwitch (Windows kernel logger, WPR)",
+    "icache_source_used": "ICMiss (Windows PMC source name; no Zen 5 event semantics are claimed)",
+    "scope": "browser process tree (all processes whose command line carries the arm's disposable --user-data-dir), unless a metric says 'system'"
+  },
+  "calibration": {
+    "loop_n": 3000000000, "random_n": 300000000, "icache_n": 10000,
+    "repetitions": 3, "judged_on": "median over repetitions of each mode (added before any arm ran; DECISIONS D25)",
+    "instr_tolerance": 0.02, "branch_tolerance": 0.02,
+    "loop_max_mispredict_per_iter": 0.001,
+    "random_mispredict_per_iter": [0.35, 0.65],
+    "icache_min_ratio": 5.0,
+    "ipc_min": 0.5, "ipc_max": 6.0,
+    "browser_tree_cpu_time_vs_job_accounting_tolerance": 0.10
+  },
+  "validity": {
+    "gpu": {"vendor_id": 4098, "device_substring": "890M"},
+    "max_lost_event_fraction": 0.001,
+    "max_no_pmc_fraction": 0.01,
+    "arm_invalid_if": ["binary sha256 mismatch", "version mismatch", "wrong GPU", "software video decoder", "failed or missing checksum in any phase", "lost ETW events above max_lost_event_fraction", "counter calibration failed"],
+    "phase_invalid_if": ["phase error", "page not visible", "local request failed (HTTP >= 400)"],
+    "arm_invalid_if_non_loopback_tcp_when_flag": "--proxy-server=127.0.0.1:9"
+  },
+  "amendments": [
+    {"id": 1, "date": "2026-12-09", "after_run": "20261209-144302", "approved_by": "owner",
+     "change": "Add --proxy-server=127.0.0.1:9 to every arm (blocks the browsers' own internet traffic; loopback stays direct). Any non-loopback TCP connection of the browser tree then invalidates the arm. Next run: publication mode, --repeat 5. Metrics, units of work, noise rules and the primary endpoint are unchanged.",
+     "reason": "Run 20261209-144302 recorded ~9 background connections per arm (DECISIONS D28, D30)."}
+  ],
+  "statistics": {
+    "screening": {
+      "samples": "within-run per-task values (Speedometer iterations, render rounds, probe iterations, media seconds, idle seconds, launches)",
+      "statistic": "per metric as defined below; ratio metrics are ratio of sums",
+      "ci": "percentile bootstrap, 10000 resamples of tasks within each arm independently, seed 20261209, 95%",
+      "measured_if": "95% CI of the direction-aware % difference excludes 0 AND |difference| >= the metric's minimum effect",
+      "small_n": "n < 3 in either arm -> 'indicative only (n<3)', never 'measured'",
+      "control_drift": "if a negative control (ctl_*) is 'measured', every time / throughput / energy / latency metric whose |difference| is not larger than the largest control |difference| is reported 'within noise (control drift)'. Counter-count metrics (instructions, branches, I-cache misses per task) are exempt."
+    },
+    "publication": {
+      "trigger": "--repeat N with N >= 5",
+      "order": "rotated each round (A,B,C / B,C,A / C,A,B ...)",
+      "statistic": "per-round arm value; paired per-round difference; median and percentile-bootstrap 95% CI over rounds (10000 resamples, seed 20261209)",
+      "measured_if": "CI excludes 0 AND |median difference| >= minimum effect"
+    },
+    "percent_sign": "direction-aware: positive always means better"
+  },
+  "metrics": [
+    {"id": "speedometer_score", "n": 1, "phase": "B", "unit": "score", "better": "higher", "min_effect_pct": 1.0, "stat": "mean of per-iteration scores", "label": "trained-on"},
+    {"id": "render_throughput", "n": 2, "phase": "C", "unit": "tasks/s", "better": "higher", "min_effect_pct": 1.0, "stat": "1000 / median of per-round work-limited time (style + layout + sorts + filters + thrash + tab activations; scroll and PDF are fixed-time steps and excluded)", "label": "held-out"},
+    {"id": "startup_fresh_ms", "n": 3, "phase": "A", "unit": "ms", "better": "lower", "min_effect_pct": 5.0, "stat": "single fresh launch", "label": "trained-on"},
+    {"id": "startup_warm_ms", "n": 3, "phase": "A", "unit": "ms", "better": "lower", "min_effect_pct": 5.0, "stat": "median of 2 warm launches", "label": "trained-on"},
+    {"id": "scroll_p95_frame_ms", "n": 4, "phase": "C", "unit": "ms", "better": "lower", "min_effect_pct": 5.0, "stat": "P95 of pooled rAF deltas during scripted scroll (cluster bootstrap by round)", "label": "held-out"},
+    {"id": "scroll_missed_frames_pct", "n": 4, "phase": "C", "unit": "% of frames", "better": "lower", "min_effect_abs": 0.5, "stat": "share of rAF deltas > 1.5 x the arm's median delta", "label": "held-out"},
+    {"id": "inp_p95_ms", "n": 5, "phase": "C", "unit": "ms", "better": "lower", "min_effect_pct": 5.0, "stat": "P95 over all dispatched interactions (7 per round); per interaction the longest Event Timing entry of its interactionId; interactions without an entry (< 16 ms) count as 16 ms (upper bound)", "label": "held-out"},
+    {"id": "video_dropped_pct_1080p", "n": 6, "phase": "E", "unit": "% frames", "better": "lower", "min_effect_abs": 0.5, "stat": "sum dropped / sum total over 1-s samples", "label": "held-out content"},
+    {"id": "video_dropped_pct_2160p", "n": 6, "phase": "E", "unit": "% frames", "better": "lower", "min_effect_abs": 0.5, "stat": "sum dropped / sum total over 1-s samples", "label": "held-out content"},
+    {"id": "cpu_ms_per_task_B", "n": 7, "phase": "B", "unit": "ms", "better": "lower", "min_effect_pct": 2.0, "stat": "browser-tree CPU time per iteration (ETW CSwitch running time)", "label": "trained-on"},
+    {"id": "cpu_ms_per_task_C", "n": 7, "phase": "C", "unit": "ms", "better": "lower", "min_effect_pct": 2.0, "stat": "per round", "label": "held-out"},
+    {"id": "cpu_ms_per_task_D", "n": 7, "phase": "D", "unit": "ms", "better": "lower", "min_effect_pct": 2.0, "stat": "per probe iteration, controls excluded", "label": "held-out"},
+    {"id": "cpu_ms_per_task_E", "n": 7, "phase": "E", "unit": "ms", "better": "lower", "min_effect_pct": 2.0, "stat": "per second of playback", "label": "held-out content"},
+    {"id": "energy_j_per_task_B", "n": 8, "phase": "B", "unit": "J", "better": "lower", "min_effect_pct": 3.0, "stat": "EMI 'Apu Power' channel energy per iteration (SoC, not laptop)", "label": "trained-on"},
+    {"id": "energy_j_per_task_C", "n": 8, "phase": "C", "unit": "J", "better": "lower", "min_effect_pct": 3.0, "stat": "EMI 'Apu Power' per round", "label": "held-out"},
+    {"id": "energy_j_per_s_E", "n": 8, "phase": "E", "unit": "W", "better": "lower", "min_effect_pct": 3.0, "stat": "EMI 'Apu Power' average power during playback", "label": "held-out content"},
+    {"id": "idle_power_w", "n": 9, "phase": "F", "unit": "W", "better": "lower", "min_effect_pct": 5.0, "stat": "EMI 'Apu Power' over 5-s blocks of steady idle", "label": "trained-on"},
+    {"id": "idle_wakeups_per_s", "n": 9, "phase": "F", "unit": "switch-ins/s", "better": "lower", "min_effect_pct": 5.0, "stat": "context switches INTO browser-tree threads per second (wake-up proxy)", "label": "trained-on"},
+    {"id": "instructions_per_task_B", "n": 10, "phase": "B", "unit": "instructions", "better": "lower", "min_effect_pct": 1.0, "label": "trained-on"},
+    {"id": "instructions_per_task_C", "n": 10, "phase": "C", "unit": "instructions", "better": "lower", "min_effect_pct": 1.0, "label": "held-out"},
+    {"id": "instructions_per_task_D", "n": 10, "phase": "D", "unit": "instructions", "better": "lower", "min_effect_pct": 1.0, "stat": "sum over non-control probe iterations / iterations", "label": "held-out"},
+    {"id": "cycles_per_task_B", "n": 11, "phase": "B", "unit": "cycles", "better": "lower", "min_effect_pct": 2.0, "label": "trained-on"},
+    {"id": "cycles_per_task_C", "n": 11, "phase": "C", "unit": "cycles", "better": "lower", "min_effect_pct": 2.0, "label": "held-out", "primary": true},
+    {"id": "cycles_per_task_D", "n": 11, "phase": "D", "unit": "cycles", "better": "lower", "min_effect_pct": 2.0, "label": "held-out"},
+    {"id": "ipc_C", "n": 11, "phase": "C", "unit": "instr/cycle", "better": "info", "stat": "sum instructions / sum cycles (informational: higher IPC is not a goal in itself)", "label": "held-out"},
+    {"id": "branch_mpki_C", "n": 12, "phase": "C", "unit": "mispredicts / 1k instr", "better": "lower", "min_effect_pct": 2.0, "label": "held-out"},
+    {"id": "branch_mpki_D", "n": 12, "phase": "D", "unit": "mispredicts / 1k instr", "better": "lower", "min_effect_pct": 2.0, "label": "held-out"},
+    {"id": "mispredict_pct_C", "n": 12, "phase": "C", "unit": "% of branches", "better": "lower", "min_effect_pct": 2.0, "label": "held-out"},
+    {"id": "icache_mpki_C", "n": 13, "phase": "C", "unit": "ICMiss / 1k instr", "better": "lower", "min_effect_pct": 3.0, "label": "held-out"},
+    {"id": "icache_mpki_D", "n": 13, "phase": "D", "unit": "ICMiss / 1k instr", "better": "lower", "min_effect_pct": 3.0, "label": "held-out"},
+    {"id": "icache_mpki_B", "n": 13, "phase": "B", "unit": "ICMiss / 1k instr", "better": "lower", "min_effect_pct": 3.0, "label": "trained-on"},
+    {"id": "probe_json", "n": 14, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "stat": "1000 / median iteration ms", "label": "held-out scalar"},
+    {"id": "probe_clone", "n": 14, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out scalar"},
+    {"id": "probe_textdecoder", "n": 14, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out scalar"},
+    {"id": "probe_decode_png", "n": 15, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out SIMD-leaning"},
+    {"id": "probe_decode_jpg", "n": 15, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out SIMD-leaning"},
+    {"id": "probe_decode_webp", "n": 15, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out SIMD-leaning"},
+    {"id": "probe_decode_avif", "n": 15, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out SIMD-leaning"},
+    {"id": "probe_canvas_blur", "n": 15, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out SIMD-leaning"},
+    {"id": "probe_gzip", "n": 15, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "held-out SIMD-leaning"},
+    {"id": "probe_ctl_js_int", "n": 0, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "negative control (JIT)", "control": true},
+    {"id": "probe_ctl_wasm_simd", "n": 0, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "negative control (Wasm JIT)", "control": true},
+    {"id": "probe_ctl_sha256", "n": 0, "phase": "D", "unit": "iter/s", "better": "higher", "min_effect_pct": 1.0, "label": "negative control (BoringSSL asm, runtime dispatch)", "control": true}
+  ],
+  "supplementary": ["effective_ghz per CCX and phase (cycles / running time)", "ccx split of cycles and instructions", "thermal zones (start/end)", "private bytes and working set (1 Hz)", "context switches", "ETW lost events", "RAPL_Package0_PKG energy", "battery remaining capacity (on battery only)"],
+  "out_of_scope": {
+    "topdown": "Top-down pipeline metrics need more counters than one multiplexing-free six-source pass; N/A unless AMD uProf is installed and a separate run is added.",
+    "gpu_engine_utilization": "N/A: querying per-engine GPU counters enumerates every adapter, which risks waking the RTX 4070 (see DECISIONS.md)."
+  }
+}

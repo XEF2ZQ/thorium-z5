@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 scroll</title><script src="common.js"></script>
+<style>body{margin:0 auto;max-width:900px;font:16px/1.55 Georgia,serif;color:#222}
+img{display:block;width:800px;height:450px;margin:18px auto;border-radius:8px;box-shadow:0 2px 8px #0004}
+.card{padding:10px 18px;margin:12px 0;background:linear-gradient(90deg,#fff,#eef4ff);border-radius:10px;box-shadow:0 1px 4px #0002}</style></head>
+<body><h1>z5-bench image-heavy scroll page</h1><div id="c"></div>
+<script>
+const c = document.getElementById("c"); const N = 120;
+for (let i = 0; i < N; i++) {
+  const img = document.createElement("img"); img.decoding = "async"; img.loading = "eager";
+  img.src = "/assets/img/s" + String(i % 24 + 1).padStart(2, "0") + ".jpg?v=" + i; img.alt = "";
+  c.appendChild(img);
+  const d = document.createElement("div"); d.className = "card";
+  d.textContent = ("Paragraph " + i + ": the quick brown fox jumps over the lazy dog. ").repeat(6); c.appendChild(d);
+}
+window.z5images = () => { let ok = 0; for (const i of document.images) if (i.complete && i.naturalWidth === 800) ok++; return ok; };
+window.z5ready = () => Promise.all([...document.images].map((i) => i.decode().catch(() => null))).then(() => z5images());
+</script></body></html>
