@@ -224,7 +224,7 @@ def results_csv(res, plan) -> str:
     return buf.getvalue()
 
 
-def results_md(res, plan, chart_names) -> str:
+def results_md(res, plan, chart_names, deviations=None, interpretation=None) -> str:
     L = []
     cal = res.get("calibration") or {}
     L.append("# Results\n")
@@ -261,14 +261,21 @@ def results_md(res, plan, chart_names) -> str:
     L.append("| 15 | static SIMD census | generated code | see chart 6 | | | | | descriptive |")
     L.append("| — | top-down (frontend/backend/bad speculation) | | N/A | N/A | N/A | | | N/A: " +
              plan["out_of_scope"]["topdown"] + " |")
-    L.append("| — | GPU engine utilization | | N/A | N/A | N/A | | | N/A: see DECISIONS.md D-GPU |")
+    L.append("| — | GPU engine utilization | | N/A | N/A | N/A | | | N/A: see DECISIONS.md D7 |")
     L.append("")
     v = res.get("verdict", {})
     L.append("## Verified observations\n")
     L.append(f"**Primary verdict (pre-registered rule):** {v.get('pgo')}.\n")
     L.extend(observation_paragraphs(res, plan))
-    L.append("\n## Microarchitectural interpretation (hypotheses, not measurements)\n")
-    L.append("_Written after reviewing the data; see the section below the charts._\n")
+    if deviations:
+        L.append("\n## Protocol deviations and run conditions\n")
+        L.extend(deviations)
+    if interpretation:
+        L.append("")
+        L.append(interpretation)
+    else:
+        L.append("\n## Microarchitectural interpretation (hypotheses, not measurements)\n")
+        L.append("_Not written yet._\n")
     L.append("## Charts\n")
     for c in chart_names:
         L.append(f"![{c}](charts/{c})")
@@ -306,7 +313,9 @@ def write_reports(run_dir: Path, res, publish_dir: Path | None = None):
     plan = json.loads((REPO / "configs" / "plan.json").read_text(encoding="utf-8"))
     run_dir = Path(run_dir)
     names = charts(res, plan, run_dir / "charts")
-    md = results_md(res, plan, names)
+    notes = run_dir / "interpretation.md"
+    md = results_md(res, plan, names, deviation_lines(run_dir, res),
+                    notes.read_text(encoding="utf-8") if notes.exists() else None)
     (run_dir / "RESULTS.md").write_text(md, encoding="utf-8")
     (run_dir / "results.csv").write_text(results_csv(res, plan), encoding="utf-8")
     if publish_dir and not res.get("short") and not res.get("aborted"):
@@ -323,13 +332,34 @@ def write_reports(run_dir: Path, res, publish_dir: Path | None = None):
     return names
 
 
+def _write_gz(path: Path, text: str):
+    """Deterministic gzip (mtime 0) so unchanged data gives unchanged bytes in git."""
+    import gzip
+    with open(path, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as gz:
+        gz.write(text.encode("utf-8"))
+
+
+def _round_counts(o):
+    if isinstance(o, dict):
+        return {k: _round_counts(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_round_counts(v) for v in o]
+    if isinstance(o, float) and math.isfinite(o) and abs(o) >= 100:
+        return round(o)
+    if isinstance(o, float) and math.isfinite(o):
+        return float(f"{o:.6g}")
+    return o
+
+
 def export_raw_summaries(run_dir: Path, data: Path):
     """ETW summaries (per-window counters), power samples and manifests, scrubbed; never the ETL files."""
     raw = json.loads((run_dir / "raw.json").read_text(encoding="utf-8"))
     for f in run_dir.glob("etw-*.json"):
         d = json.loads(f.read_text(encoding="utf-8"))
         d.pop("processes", None)  # per-process image names only; command lines were never stored
-        (data / f.name).write_text(scrub_text(json.dumps(d)), encoding="utf-8")
+        # Counts are integers; pro-rated fractions below one event carry no information. Compact separators.
+        d = _round_counts(d)
+        _write_gz(data / (f.name + ".gz"), scrub_text(json.dumps(d, separators=(",", ":"))))
     power, manifest = {}, {}
     for rr in raw.get("rounds", []):
         for arm, rec in rr["arms"].items():
@@ -338,7 +368,7 @@ def export_raw_summaries(run_dir: Path, data: Path):
                                               "samples": (rec.get("emi") or {}).get("samples")}
             manifest[arm] = {"hashes": rec.get("hashes"), "cdp_version": rec.get("cdp_version"),
                              "flags": rec.get("argv_flags"), "conditions": rec.get("conditions")}
-    (data / "power-samples.json").write_text(scrub_text(json.dumps(power)), encoding="utf-8")
+    _write_gz(data / "power-samples.json.gz", scrub_text(json.dumps(power, separators=(",", ":"))))
     arms_cfg = json.loads((REPO / "configs" / "arms.json").read_text(encoding="utf-8"))["arms"]
     for arm, cfg in arms_cfg.items():
         m = manifest.setdefault(arm, {})
@@ -354,3 +384,37 @@ def export_raw_summaries(run_dir: Path, data: Path):
         (data / "simd-census.json").write_text(json.dumps(census, indent=1), encoding="utf-8")
     if raw.get("calibration"):
         (data / "calibration.json").write_text(scrub_text(json.dumps(raw["calibration"], default=str)), encoding="utf-8")
+
+
+def deviation_lines(run_dir: Path, res) -> list[str]:
+    """Facts recorded by the harness that a reader must see: non-loopback traffic, power, focus."""
+    rawp = Path(run_dir) / "raw.json"
+    if not rawp.exists():
+        return []
+    raw = json.loads(rawp.read_text(encoding="utf-8"))
+    out = []
+    for rr in raw.get("rounds", []):
+        for arm, rec in rr["arms"].items():
+            tcp = (rec.get("sysmon") or {}).get("non_loopback_tcp") or []
+            phases = (rec.get("windows") or {}).get("phase") or []
+
+            def where(q):
+                return next((f"phase {n}" for a, b, n in phases if a <= q <= b), "between phases")
+            if tcp:
+                by = {}
+                for t in tcp:
+                    k = where(t["first_qpc"])
+                    by[k] = by.get(k, 0) + 1
+                hosts = sorted({f"{t['remote']}:{t['port']}" for t in tcp})
+                out.append(f"- **Arm {arm}: {len(tcp)} outgoing non-loopback TCP connections from browser processes** "
+                           f"(first seen: {', '.join(f'{k} ×{v}' for k, v in sorted(by.items()))}; remotes "
+                           f"{', '.join(hosts)}). These are the browser's own background requests, not workload "
+                           "requests (every workload was served from 127.0.0.1), and they breach the rule of no web "
+                           "request during measured phases.")
+            cond = rec.get("conditions") or {}
+            pw = ", ".join(f"{k} {(v or {}).get('power', {}).get('ac_online')}" for k, v in cond.items())
+            sup = (res["arms"].get(arm, {}).get("rounds") or [{}])[0].get("supplementary", {})
+            out.append(f"- Arm {arm}: AC online ({pw}); phase seconds {sup.get('phase_seconds')}; window lost "
+                       f"focus {sup.get('focus_lost')} times (visibility failures: "
+                       f"{len(sup.get('visibility_failures') or [])}).")
+    return out

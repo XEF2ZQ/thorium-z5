@@ -144,3 +144,15 @@ hierarchy only, so the next launch, in a different service job, could not join i
 never go through that service, which is why every smoke run passed. Each launch now gets its own Job
 object; the arm's CPU accounting and process lists are summed over its jobs. The preflight self-test now
 starts three processes in a row the same way, so this case aborts the run in seconds.
+
+**D28. Background connections of the browsers (found in the first complete run, `20261209-144302`).** With
+exactly the allowed flags, each arm's browser opened about 9 outgoing TCP connections (Google services and
+update hosts, GitHub/Fastly, and for Thorium 138 Google's push service on port 5228), mostly 10–15 s after
+start. The harness recorded them but did not invalidate the arms, because the brief fixes the flag list and
+forbids changing system settings, so nothing allowed could stop them. They are reported as a protocol breach
+in RESULTS.md. Blocking them would need a change only the owner can approve, for example one more flag
+(`--proxy-server=127.0.0.1:9`, which fails every non-local request while leaving 127.0.0.1 direct) or a
+pre-seeded disposable profile.
+
+**D29. Published raw summaries are gzip-compressed.** The per-window ETW summaries were ~1 MB each as JSON;
+compressed (deterministically, mtime 0) the whole `results/` folder is ~0.8 MB.

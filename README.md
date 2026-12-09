@@ -20,7 +20,8 @@ Deviations and their reasons: [DECISIONS.md](DECISIONS.md). Pre-registration: [c
 - Python 3.12 with numpy; WPR from Windows; clang/llvm-objdump 22.1.1; ffmpeg 8.1.1 (asset generation only)
 
 The exact conditions of each arm (AC/battery, power scheme, temperatures, idle wait, GPU, versions,
-hashes) are in `results/results.json` and `results/build-manifest.json`.
+hashes) are in `results/results.json` and `results/build-manifest.json`. Per-window ETW counter summaries and
+Energy Meter samples are gzip-compressed JSON (`results/*.json.gz`; read with Python's `gzip` module).
 
 ## Usage
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="464" viewBox="0 0 760 464" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Latency and throughput (index, A = 100)">
+<rect width="760" height="464" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Latency and throughput (index, A = 100)</text>
+<text x="16" y="42" font-size="12" fill="#666666">Startup, P95 frame, INP: lower is better. Throughput, Speedometer: higher is better.</text>
+<rect x="210" y="50" width="10" height="10" rx="2" fill="#257de0"/><text x="224" y="59" font-size="11" fill="#191919">arm A</text>
+<rect x="280" y="50" width="10" height="10" rx="2" fill="#f47230"/><text x="294" y="59" font-size="11" fill="#191919">arm B</text>
+<rect x="350" y="50" width="10" height="10" rx="2" fill="#00b894"/><text x="364" y="59" font-size="11" fill="#191919">arm C</text>
+<line x1="210.0" y1="64" x2="210.0" y2="430" stroke="#e4e4e4" stroke-width="1"/><text x="210.0" y="444" font-size="10" fill="#666666" text-anchor="middle">0</text>
+<line x1="363.3" y1="64" x2="363.3" y2="430" stroke="#e4e4e4" stroke-width="1"/><text x="363.3" y="444" font-size="10" fill="#666666" text-anchor="middle">50</text>
+<line x1="516.7" y1="64" x2="516.7" y2="430" stroke="#e4e4e4" stroke-width="1"/><text x="516.7" y="444" font-size="10" fill="#666666" text-anchor="middle">100</text>
+<line x1="670.0" y1="64" x2="670.0" y2="430" stroke="#e4e4e4" stroke-width="1"/><text x="670.0" y="444" font-size="10" fill="#666666" text-anchor="middle">150</text>
+<text x="440" y="458" font-size="11" fill="#666666" text-anchor="middle">index (A = 100)</text>
+<line x1="516.7" y1="60" x2="516.7" y2="430" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="202" y="91" font-size="11" fill="#191919" text-anchor="end">startup fresh</text>
+<rect x="210" y="64" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, startup fresh: 100 index (A = 100)</title></rect><text x="520.7" y="75" font-size="10" fill="#191919">100</text>
+<rect x="210" y="80" width="298.7" height="14" rx="2" fill="#f47230"><title>arm B, startup fresh: 97.39 index (A = 100)</title></rect><text x="512.7" y="91" font-size="10" fill="#191919">97.4</text>
+<rect x="210" y="96" width="232.6" height="14" rx="2" fill="#00b894"><title>arm C, startup fresh: 75.84 index (A = 100)</title></rect><text x="446.6" y="107" font-size="10" fill="#191919">75.8</text>
+<text x="202" y="151" font-size="11" fill="#191919" text-anchor="end">startup warm</text>
+<rect x="210" y="124" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, startup warm: 100 index (A = 100)</title></rect><text x="520.7" y="135" font-size="10" fill="#191919">100</text>
+<rect x="210" y="140" width="320.6" height="14" rx="2" fill="#f47230"><title>arm B, startup warm: 104.5 index (A = 100)</title></rect><text x="534.6" y="151" font-size="10" fill="#191919">105</text>
+<rect x="210" y="156" width="195.0" height="14" rx="2" fill="#00b894"><title>arm C, startup warm: 63.57 index (A = 100)</title></rect><text x="409.0" y="167" font-size="10" fill="#191919">63.6</text>
+<text x="202" y="211" font-size="11" fill="#191919" text-anchor="end">P95 scroll frame</text>
+<rect x="210" y="184" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, P95 scroll frame: 100 index (A = 100)</title></rect><text x="520.7" y="195" font-size="10" fill="#191919">100</text>
+<rect x="210" y="200" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, P95 scroll frame: 100 index (A = 100)</title></rect><text x="520.7" y="211" font-size="10" fill="#191919">100</text>
+<rect x="210" y="216" width="306.7" height="14" rx="2" fill="#00b894"><title>arm C, P95 scroll frame: 100 index (A = 100)</title></rect><text x="520.7" y="227" font-size="10" fill="#191919">100</text>
+<text x="202" y="271" font-size="11" fill="#191919" text-anchor="end">P95 INP</text>
+<rect x="210" y="244" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, P95 INP: 100 index (A = 100)</title></rect><text x="520.7" y="255" font-size="10" fill="#191919">100</text>
+<rect x="210" y="260" width="279.4" height="14" rx="2" fill="#f47230"><title>arm B, P95 INP: 91.1 index (A = 100)</title></rect><text x="493.4" y="271" font-size="10" fill="#191919">91.1</text>
+<rect x="210" y="276" width="382.1" height="14" rx="2" fill="#00b894"><title>arm C, P95 INP: 124.6 index (A = 100)</title></rect><text x="596.1" y="287" font-size="10" fill="#191919">125</text>
+<text x="202" y="331" font-size="11" fill="#191919" text-anchor="end">render throughput</text>
+<rect x="210" y="304" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, render throughput: 100 index (A = 100)</title></rect><text x="520.7" y="315" font-size="10" fill="#191919">100</text>
+<rect x="210" y="320" width="321.6" height="14" rx="2" fill="#f47230"><title>arm B, render throughput: 104.9 index (A = 100)</title></rect><text x="535.6" y="331" font-size="10" fill="#191919">105</text>
+<rect x="210" y="336" width="246.6" height="14" rx="2" fill="#00b894"><title>arm C, render throughput: 80.41 index (A = 100)</title></rect><text x="460.6" y="347" font-size="10" fill="#191919">80.4</text>
+<text x="202" y="391" font-size="11" fill="#191919" text-anchor="end">Speedometer 3.1</text>
+<rect x="210" y="364" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, Speedometer 3.1: 100 index (A = 100)</title></rect><text x="520.7" y="375" font-size="10" fill="#191919">100</text>
+<rect x="210" y="380" width="312.5" height="14" rx="2" fill="#f47230"><title>arm B, Speedometer 3.1: 101.9 index (A = 100)</title></rect><text x="526.5" y="391" font-size="10" fill="#191919">102</text>
+<rect x="210" y="396" width="290.2" height="14" rx="2" fill="#00b894"><title>arm C, Speedometer 3.1: 94.62 index (A = 100)</title></rect><text x="504.2" y="407" font-size="10" fill="#191919">94.6</text>
+</svg>
