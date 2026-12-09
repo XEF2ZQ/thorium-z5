@@ -8,3 +8,8 @@ __pycache__/
 /benchmark/runs/
 /benchmark/assets/
 /benchmark/deps/
+
+# research build outputs
+research/**/*.obj
+research/**/*.exe
+research/**/loops.json
