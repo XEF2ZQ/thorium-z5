@@ -80,8 +80,14 @@
     "max_lost_event_fraction": 0.001,
     "max_no_pmc_fraction": 0.01,
     "arm_invalid_if": ["binary sha256 mismatch", "version mismatch", "wrong GPU", "software video decoder", "failed or missing checksum in any phase", "lost ETW events above max_lost_event_fraction", "counter calibration failed"],
-    "phase_invalid_if": ["phase error", "page not visible", "local request failed (HTTP >= 400)"]
+    "phase_invalid_if": ["phase error", "page not visible", "local request failed (HTTP >= 400)"],
+    "arm_invalid_if_non_loopback_tcp_when_flag": "--proxy-server=127.0.0.1:9"
   },
+  "amendments": [
+    {"id": 1, "date": "2026-12-09", "after_run": "20261209-144302", "approved_by": "owner",
+     "change": "Add --proxy-server=127.0.0.1:9 to every arm (blocks the browsers' own internet traffic; loopback stays direct). Any non-loopback TCP connection of the browser tree then invalidates the arm. Next run: publication mode, --repeat 5. Metrics, units of work, noise rules and the primary endpoint are unchanged.",
+     "reason": "Run 20261209-144302 recorded ~9 background connections per arm (DECISIONS D28, D30)."}
+  ],
   "statistics": {
     "screening": {
       "samples": "within-run per-task values (Speedometer iterations, render rounds, probe iterations, media seconds, idle seconds, launches)",

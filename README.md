@@ -30,7 +30,7 @@ python -m bench prepare             # once: assets, calib.exe, Speedometer expor
 python -m bench test                # unit tests (add Z5_BROWSER_SMOKE=1 for a 2-minute browser smoke test)
 python -m bench smoke --arm B       # one arm, short work, no ETW, no elevation
 python -m bench run --arms A,B,C    # the real run: elevated PowerShell, ~25 minutes, unattended
-python -m bench run --arms A,B,C --repeat 5   # publication mode, rotated order, paired statistics
+python -m bench run --arms A,B,C --repeat 5   # publication mode, rotated order, paired statistics (~80 minutes)
 python -m bench analyze <run dir>   # re-analyze a run (ETL files are re-read only with --reparse)
 python -m bench census              # static vector-instruction census of each arm's chrome.dll
 ```

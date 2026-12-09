@@ -156,3 +156,14 @@ pre-seeded disposable profile.
 
 **D29. Published raw summaries are gzip-compressed.** The per-window ETW summaries were ~1 MB each as JSON;
 compressed (deterministically, mtime 0) the whole `results/` folder is ~0.8 MB.
+
+**D30. Amendment 1: no-internet proxy flag and publication run (approved by the owner after run
+`20261209-144302`).** Every arm now also gets `--proxy-server=127.0.0.1:9`. Chromium never sends loopback
+addresses through a proxy, so the 127.0.0.1 workload server is reached directly; every other request goes to a
+local port with no listener and fails at once. With the flag in effect, any non-loopback TCP connection of the
+browser tree invalidates the arm (the rule applies only to arms launched with the flag, so run
+`20261209-144302` keeps its original analysis). Smoke runs of arms B and C with the flag: all phases pass,
+zero non-loopback connections. The next run is publication mode, `--repeat 5`, rotated order. Metrics, units
+of work, noise rules and the primary endpoint are unchanged. Also fixed for publication mode before it was
+ever used: metrics with a minimum effect in percentage points are compared in points (not percent of a
+zero baseline), IPC is labelled informational, and the report shows each arm's median over rounds.

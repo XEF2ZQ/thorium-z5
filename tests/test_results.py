@@ -100,3 +100,16 @@ class Report(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TrafficRule(unittest.TestCase):
+    def test_non_loopback_tcp_invalidates_only_with_proxy_flag(self):
+        from bench.analyze import arm_validity
+        tcp = {"non_loopback_tcp": [{"remote": "142.251.1.1", "port": 443, "first_qpc": 1}]}
+        flag = PLAN["validity"]["arm_invalid_if_non_loopback_tcp_when_flag"]
+        with_flag = {"argv_flags": ["--no-first-run", flag], "sysmon": tcp}
+        without = {"argv_flags": ["--no-first-run"], "sysmon": tcp}   # run 20261209-144302 stays as analyzed
+        clean = {"argv_flags": [flag], "sysmon": {"non_loopback_tcp": []}}
+        self.assertTrue(any("non-loopback" in r for r in arm_validity(with_flag, None, PLAN)))
+        self.assertEqual(arm_validity(without, None, PLAN), [])
+        self.assertEqual(arm_validity(clean, None, PLAN), [])

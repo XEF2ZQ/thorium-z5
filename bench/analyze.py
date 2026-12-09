@@ -322,6 +322,12 @@ def arm_validity(rec, etwres, plan):
         if not v.get("ok") and any(s in err for s in ("checksum", "mismatch", "software video decoder", "PNG pixels",
                                                       "PSNR", "differs", "invariants")):
             reasons.append(f"phase {k}: {err}")
+    # Amendment 1: with the no-internet proxy flag in effect, any non-loopback connection invalidates the arm.
+    flag = plan["validity"].get("arm_invalid_if_non_loopback_tcp_when_flag")
+    tcp = (rec.get("sysmon") or {}).get("non_loopback_tcp") or []
+    if flag and flag in (rec.get("argv_flags") or []) and tcp:
+        reasons.append(f"{len(tcp)} non-loopback TCP connections despite {flag}: "
+                       + ", ".join(sorted({f"{t['remote']}:{t['port']}" for t in tcp})))
     if etwres:
         h, s = etwres["header"], etwres["stats"]
         lost = (h.get("events_lost") or 0)
@@ -436,16 +442,29 @@ def paired(rounds, plan):
     for ref, new, label in (("A", "B", "B vs A (custom PGO, primary)"), ("C", "B", "B vs C (overall upgrade delta)")):
         mets = {}
         for m in plan["metrics"]:
+            absolute = "min_effect_abs" in m   # metrics whose minimum effect is in percentage points
+            diff = st.abs_better if absolute else st.pct_better
             diffs = []
             for v in rounds:
                 a, b = v.get(ref, {}).get(m["id"], {}), v.get(new, {}).get(m["id"], {})
                 if a.get("value") is not None and b.get("value") is not None:
-                    diffs.append(st.pct_better(a["value"], b["value"], m["better"]))
+                    d = diff(a["value"], b["value"], "higher" if m["better"] == "info" else m["better"])
+                    if not math.isnan(d):
+                        diffs.append(d)
             med, ci = st.paired_ci(diffs)
-            eff = m.get("min_effect_pct", 1.0)
-            q = "N/A" if not diffs else ("measured" if (len(diffs) >= 5 and not math.isnan(ci[0]) and (ci[0] > 0 or ci[1] < 0)
-                                                       and abs(med) >= eff) else "within noise")
-            mets[m["id"]] = {"delta_pct": med, "ci95": list(ci), "rounds": len(diffs), "quality": q}
+            eff = m.get("min_effect_abs") if absolute else m.get("min_effect_pct", 1.0)
+            if not diffs:
+                q = "N/A: no round with values for both arms"
+            elif m["better"] == "info":
+                q = "informational"
+            else:
+                q = ("measured" if (len(diffs) >= 5 and not math.isnan(ci[0]) and (ci[0] > 0 or ci[1] < 0)
+                                    and abs(med) >= eff) else "within noise")
+            rec = {"delta_pct": None if absolute else med, "delta": med if absolute else None,
+                   "ci95": list(ci), "ci_unit": "abs" if absolute else "pct", "rounds": len(diffs), "quality": q}
+            if absolute and diffs:
+                rec["delta_pct"] = med   # report column shows points for these metrics (ci_unit 'abs')
+            mets[m["id"]] = rec
         res[f"{new}_vs_{ref}"] = {"label": label, "metrics": mets}
     return res
 

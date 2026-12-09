@@ -128,16 +128,32 @@ def hbar_svg(title, subtitle, cats, series, unit, ref_line=None, width=760):
     return "\n".join(o)
 
 
+def _mode_note(res):
+    n = max((len(a["rounds"]) for a in res["arms"].values()), default=0)
+    return f"Median of {n} rounds." if n > 1 else "Single screening pass."
+
+
 def _first_round(res, arm):
     a = res["arms"].get(arm)
     return a["rounds"][0] if a and a["rounds"] else None
 
 
+def _arm_metric(res, arm, mid):
+    """(value, why) for an arm: the single round's value, or the median over rounds that have one."""
+    a = res["arms"].get(arm)
+    if not a or not a["rounds"]:
+        return None, "not run"
+    ms = [(r["metrics"].get(mid) or {}) for r in a["rounds"]]
+    vals = [m["value"] for m in ms if m.get("value") is not None]
+    if not vals:
+        return None, next((m.get("why") for m in ms if m.get("why")), "no data")
+    vals.sort()
+    k = len(vals)
+    return (vals[k // 2] if k % 2 else (vals[k // 2 - 1] + vals[k // 2]) / 2), None
+
+
 def _val(res, arm, mid):
-    r = _first_round(res, arm)
-    if not r:
-        return None
-    return (r["metrics"].get(mid) or {}).get("value")
+    return _arm_metric(res, arm, mid)[0]
 
 
 def _index(res, mids, arms=("A", "B", "C")):
@@ -168,7 +184,7 @@ def charts(res, plan, out_dir: Path):
     labels = ["C cycles/task", "C instructions/task", "C CPU ms/task", "D cycles/iter", "D instructions/iter",
               "D CPU ms/iter", "B cycles/iter (trained)", "B instructions/iter (trained)", "B CPU ms/iter (trained)"]
     write("1-work-per-task.svg", hbar_svg("Work per task, browser process tree (index, A = 100)",
-                                          "Lower is better. C, D held-out; B trained-on. Single screening pass.",
+                                          f"Lower is better. C, D held-out; B trained-on. {_mode_note(res)}",
                                           labels, _index(res, mids), "index (A = 100)", ref_line=100))
     mids = ["branch_mpki_C", "branch_mpki_D", "icache_mpki_C", "icache_mpki_D", "icache_mpki_B"]
     series = {a: [_val(res, a, m) for m in mids] for a in ("A", "B", "C") if a in res["arms"]}
@@ -235,16 +251,20 @@ def results_md(res, plan, chart_names, deviations=None, interpretation=None) -> 
         L.append(f"**Run aborted:** {res['aborted']}\n")
     L.append("## Validity\n")
     for arm, a in res["arms"].items():
-        r = a["rounds"][0]
-        L.append(f"- **{arm}** ({a['label']}): {'valid' if r['valid'] else 'INVALID: ' + '; '.join(r['invalid_reasons'])}. "
-                 f"Phases: " + ", ".join(f"{k} {'ok' if v == 'ok' else 'FAILED (' + str(v)[:80] + ')'}"
-                                         for k, v in r["phase_status"].items()))
+        for r in a["rounds"]:
+            rtag = f", round {r['round']}" if len(a["rounds"]) > 1 else ""
+            L.append(f"- **{arm}**{rtag} ({a['label']}): "
+                     f"{'valid' if r['valid'] else 'INVALID: ' + '; '.join(r['invalid_reasons'])}. "
+                     f"Phases: " + ", ".join(f"{k} {'ok' if v == 'ok' else 'FAILED (' + str(v)[:80] + ')'}"
+                                             for k, v in r["phase_status"].items()))
     if cal:
         L.append(f"- Counter calibration: {'passed' if cal.get('ok') else 'FAILED'} "
                  f"{json.dumps(cal.get('summary', {}).get('loop', {}))} {json.dumps(cal.get('summary', {}).get('random', {}))}")
     L.append("")
     L.append("## Table\n")
-    L.append("Δ% is direction-aware: **positive always means B is better**. Brackets: bootstrap 95% CI. "
+    L.append(("Values are medians over rounds; Δ is the median of per-round paired differences. "
+              if res.get("mode") == "publication" else "") +
+             "Δ% is direction-aware: **positive always means B is better**. Brackets: bootstrap 95% CI. "
              "Quality per the pre-registered noise rule. Counter metrics cover the browser process tree.\n")
     L.append("| # | Metric | Label | A | B | C | B vs A (Δ, %) | B vs C (Δ, %) | quality B vs A / B vs C |")
     L.append("|---|---|---|---|---|---|---|---|---|")
@@ -253,9 +273,8 @@ def results_md(res, plan, chart_names, deviations=None, interpretation=None) -> 
         cc = (res["comparisons"].get("B_vs_C") or {}).get("metrics", {}).get(m["id"]) or {}
         vals = []
         for a in ("A", "B", "C"):
-            r = _first_round(res, a)
-            mv = (r or {}).get("metrics", {}).get(m["id"]) or {}
-            vals.append(fmt(mv.get("value")) if mv.get("value") is not None else f"N/A ({(mv.get('why') or 'not run')[:40]})")
+            v, why = _arm_metric(res, a, m["id"])
+            vals.append(fmt(v) if v is not None else f"N/A ({(why or 'not run')[:40]})")
         L.append(f"| {m['n'] or 'ctl'} | `{m['id']}` ({m['unit']}) | {m.get('label', '')} | {vals[0]} | {vals[1]} | {vals[2]} | "
                  f"{fmt_delta(ca)} | {fmt_delta(cc)} | {ca.get('quality', 'N/A')} / {cc.get('quality', 'N/A')} |")
     L.append("| 15 | static SIMD census | generated code | see chart 6 | | | | | descriptive |")

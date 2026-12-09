@@ -17,6 +17,7 @@ Every arm is the same: `thorium.exe` started directly with exactly these flags, 
 ```
 --user-data-dir=<fresh dir under C:\z5-artifacts\bench\udd\>  --remote-debugging-port=0
 --no-first-run  --no-default-browser-check  --disable-background-networking
+--proxy-server=127.0.0.1:9   (from amendment 1; not in run 20261209-144302)
 --window-size=1600,1000  --window-position=0,0
 ```
 
@@ -25,7 +26,9 @@ checks the binary's SHA-256 (thorium.exe, chrome.dll, chrome_elf.dll), `Browser.
 `SystemInfo.getInfo` reports the Radeon 890M (vendor 0x1002, "890M") as the active GPU, that every browser
 process is in the arm's Job object and carries the arm's `--user-data-dir`. No affinity, priority, EcoQoS or
 scheduler hint is set. All workloads are served by a 127.0.0.1 HTTP server; the server log and a TCP table
-check per second record any non-loopback connection of the browser tree.
+check per second record any non-loopback connection of the browser tree. The proxy flag sends every non-loopback request to a
+local port with no listener, so it fails at once; loopback addresses are never proxied. With the flag in
+effect, any non-loopback TCP connection of the browser tree invalidates the arm (plan amendment 1).
 
 ## Schedule (one arm, about 5 minutes active)
 

@@ -21,11 +21,15 @@ from . import winproc as wp
 
 # Benchmark-only flags (identical for every arm; recorded in the manifest).
 WINDOW = {"x": 0, "y": 0, "w": 1600, "h": 1000}
+# Approved by the owner after run 20261209-144302 (DECISIONS D30): every non-loopback request goes to a
+# proxy on 127.0.0.1:9 where nothing listens, so it fails immediately. Chromium never proxies loopback
+# addresses, so the 127.0.0.1 workload server is reached directly.
+NO_INTERNET_PROXY = "--proxy-server=127.0.0.1:9"
 
 
 def browser_args(udd: Path) -> list[str]:
     return [f"--user-data-dir={udd}", "--remote-debugging-port=0", "--no-first-run",
-            "--no-default-browser-check", "--disable-background-networking",
+            "--no-default-browser-check", "--disable-background-networking", NO_INTERNET_PROXY,
             f"--window-size={WINDOW['w']},{WINDOW['h']}", f"--window-position={WINDOW['x']},{WINDOW['y']}"]
 
 
