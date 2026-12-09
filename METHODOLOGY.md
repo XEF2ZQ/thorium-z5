@@ -77,7 +77,8 @@ not assumed from the profile (DECISIONS D22). The interval is assigned to the th
 carries the arm's disposable `--user-data-dir` (the browser tree). The interval is pro-rated across the
 measurement windows it overlaps (linear in time). Idle-thread intervals are skipped. Records without PMC data
 break the chain; negative deltas are dropped and counted. Every metric states its scope: browser tree unless
-marked "system".
+marked "system". PMCs count in all modes, so kernel and interrupt work that runs while a browser thread
+is switched in is part of that thread's counts (DECISIONS D26).
 
 CCX split: CPUs 0–7 are CCX0 (Zen 5, 16 MiB L3), CPUs 8–23 CCX1 (Zen 5c, 8 MiB L3), read from
 `GetLogicalProcessorInformationEx`. Cycles and instructions are reported per CCX as supplementary data;
@@ -87,7 +88,7 @@ Calibration before any arm: `tools/calib/calib.c` runs (a) a loop of known lengt
 N branches, almost no mispredicts), (b) a data-dependent random branch loop (~50 % mispredicted),
 (c) a loop over 2048 128-byte-aligned functions (large instruction footprint). The attributed counts of the
 calibration process must match the known counts within 2 % (instructions, branches); the mispredict rates
-must fall in the stated windows; ICMiss per instruction must be ≥ 5× higher in (c) than in (a). A second pass
+must fall in the stated windows (each mode runs 3 times; the median decides, DECISIONS D25); ICMiss per instruction must be ≥ 5× higher in (c) than in (a). A second pass
 with the auxiliary set records `IcacheMisses`, `FRRetiredx86Instructions` and `DcacheMisses`. If calibration
 fails, the run stops before any arm.
 

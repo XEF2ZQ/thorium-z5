@@ -67,6 +67,7 @@
   },
   "calibration": {
     "loop_n": 3000000000, "random_n": 300000000, "icache_n": 10000,
+    "repetitions": 3, "judged_on": "median over repetitions of each mode (added before any arm ran; DECISIONS D25)",
     "instr_tolerance": 0.02, "branch_tolerance": 0.02,
     "loop_max_mispredict_per_iter": 0.001,
     "random_mispredict_per_iter": [0.35, 0.65],

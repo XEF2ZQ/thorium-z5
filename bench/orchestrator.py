@@ -5,6 +5,8 @@ from datetime import datetime
 import hashlib
 import json
 import traceback
+
+import numpy as np
 import os
 from pathlib import Path
 import platform
@@ -239,7 +241,8 @@ class Run:
             if st["rc"] != 0:
                 return {"ok": False, "error": f"wpr start failed: {st['out'][-500:]}"}
             runs = []
-            for mode, n in (("loop", tol["loop_n"]), ("random", tol["random_n"]), ("icache", tol["icache_n"])):
+            modes = (("loop", tol["loop_n"]), ("random", tol["random_n"]), ("icache", tol["icache_n"]))
+            for mode, n in [m for _ in range(tol.get("repetitions", 1)) for m in modes]:
                 t0 = wp.qpc()
                 p = subprocess.run([str(CALIB_EXE), mode, str(n)], capture_output=True, text=True)
                 t1 = wp.qpc()
@@ -405,57 +408,65 @@ class Run:
 
 
 def check_calibration(cal: dict, tol: dict) -> dict:
-    """Compare attributed counts of the calibrator with the known loop counts."""
+    """Compare attributed counts of the calibrator with the known loop counts.
+
+    Each mode runs `repetitions` times; the checks use the median over repetitions, so a transient burst of
+    interrupt/DPC work landing on one repetition (seen in run 20261209-143426, DECISIONS D25) is reported
+    but does not decide the outcome. Every repetition's numbers are kept in the summary.
+    """
     fails, summary = [], {}
     main = cal["sets"]["main"]
-    names = main["counters"]
     whole = main["whole"]
     by_mode = {}
     for i, r in enumerate(main["runs"]):
         w = whole.get(f"calib{i + 1}")
         if not w:
-            fails.append(f"{r['mode']}: no counts attributed to calib.exe")
+            fails.append(f"{r['mode']} #{i + 1}: no counts attributed to calib.exe")
             continue
-        by_mode[r["mode"]] = (r, w)
+        by_mode.setdefault(r["mode"], []).append((r, w))
+    med = lambda xs: float(np.median(xs))
+
+    def per_rep(mode, fn):
+        return [fn(r["expected"], w) for r, w in by_mode.get(mode, [])]
+
     if "loop" in by_mode:
-        r, w = by_mode["loop"]
-        e = r["expected"]
-        ins_err = w["InstructionRetired"] / e["loop_instructions"] - 1
-        br_err = w["FRRetiredBranches"] / e["loop_branches"] - 1
-        mis = w["FRRetiredBranchesMispredicted"] / e["n"]
-        ipc = w["InstructionRetired"] / max(1, w["TotalCycles"])
-        summary["loop"] = {"instr_err_pct": round(100 * ins_err, 3), "branch_err_pct": round(100 * br_err, 3),
-                           "mispredict_per_iter": mis, "ipc": round(ipc, 3)}
-        if abs(ins_err) > tol["instr_tolerance"]:
-            fails.append(f"loop instructions off by {100 * ins_err:.2f}%")
-        if abs(br_err) > tol["branch_tolerance"]:
-            fails.append(f"loop branches off by {100 * br_err:.2f}%")
-        if mis > tol["loop_max_mispredict_per_iter"]:
-            fails.append(f"loop mispredicts/iter {mis:.4f}")
-        if not (tol["ipc_min"] <= ipc <= tol["ipc_max"]):
-            fails.append(f"loop IPC {ipc:.2f} implausible")
+        ins = per_rep("loop", lambda e, w: w["InstructionRetired"] / e["loop_instructions"] - 1)
+        br = per_rep("loop", lambda e, w: w["FRRetiredBranches"] / e["loop_branches"] - 1)
+        mis = per_rep("loop", lambda e, w: w["FRRetiredBranchesMispredicted"] / e["n"])
+        ipc = per_rep("loop", lambda e, w: w["InstructionRetired"] / max(1, w["TotalCycles"]))
+        summary["loop"] = {"instr_err_pct": round(100 * med(ins), 3), "branch_err_pct": round(100 * med(br), 3),
+                           "mispredict_per_iter": med(mis), "ipc": round(med(ipc), 3),
+                           "reps_instr_err_pct": [round(100 * x, 3) for x in ins],
+                           "reps_branch_err_pct": [round(100 * x, 3) for x in br]}
+        if abs(med(ins)) > tol["instr_tolerance"]:
+            fails.append(f"loop instructions off by {100 * med(ins):.2f}% (median of {len(ins)})")
+        if abs(med(br)) > tol["branch_tolerance"]:
+            fails.append(f"loop branches off by {100 * med(br):.2f}% (median of {len(br)})")
+        if med(mis) > tol["loop_max_mispredict_per_iter"]:
+            fails.append(f"loop mispredicts/iter {med(mis):.4f}")
+        if not (tol["ipc_min"] <= med(ipc) <= tol["ipc_max"]):
+            fails.append(f"loop IPC {med(ipc):.2f} implausible")
     if "random" in by_mode:
-        r, w = by_mode["random"]
-        e = r["expected"]
-        ins_err = w["InstructionRetired"] / e["loop_instructions"] - 1
-        br_err = w["FRRetiredBranches"] / e["loop_branches"] - 1
-        mis = w["FRRetiredBranchesMispredicted"] / e["n"]
-        summary["random"] = {"instr_err_pct": round(100 * ins_err, 3), "branch_err_pct": round(100 * br_err, 3),
-                             "mispredict_per_iter": round(mis, 4)}
-        if abs(ins_err) > tol["instr_tolerance"]:
-            fails.append(f"random instructions off by {100 * ins_err:.2f}%")
-        if abs(br_err) > tol["branch_tolerance"]:
-            fails.append(f"random branches off by {100 * br_err:.2f}%")
+        ins = per_rep("random", lambda e, w: w["InstructionRetired"] / e["loop_instructions"] - 1)
+        br = per_rep("random", lambda e, w: w["FRRetiredBranches"] / e["loop_branches"] - 1)
+        mis = per_rep("random", lambda e, w: w["FRRetiredBranchesMispredicted"] / e["n"])
+        summary["random"] = {"instr_err_pct": round(100 * med(ins), 3), "branch_err_pct": round(100 * med(br), 3),
+                             "mispredict_per_iter": round(med(mis), 4),
+                             "reps_instr_err_pct": [round(100 * x, 3) for x in ins],
+                             "reps_branch_err_pct": [round(100 * x, 3) for x in br]}
+        if abs(med(ins)) > tol["instr_tolerance"]:
+            fails.append(f"random instructions off by {100 * med(ins):.2f}% (median of {len(ins)})")
+        if abs(med(br)) > tol["branch_tolerance"]:
+            fails.append(f"random branches off by {100 * med(br):.2f}% (median of {len(br)})")
         lo, hi = tol["random_mispredict_per_iter"]
-        if not (lo <= mis <= hi):
-            fails.append(f"random mispredicts/iter {mis:.3f} outside [{lo}, {hi}]")
+        if not (lo <= med(mis) <= hi):
+            fails.append(f"random mispredicts/iter {med(mis):.3f} outside [{lo}, {hi}]")
     if "icache" in by_mode and "loop" in by_mode:
-        _, wi = by_mode["icache"]
-        _, wl = by_mode["loop"]
-        mpki_i = 1000 * wi["ICMiss"] / max(1, wi["InstructionRetired"])
-        mpki_l = 1000 * wl["ICMiss"] / max(1, wl["InstructionRetired"])
+        mpki_i = med(per_rep("icache", lambda e, w: 1000 * w["ICMiss"] / max(1, w["InstructionRetired"])))
+        mpki_l = med(per_rep("loop", lambda e, w: 1000 * w["ICMiss"] / max(1, w["InstructionRetired"])))
+        icf = med(per_rep("icache", lambda e, w: 1000 * w["ICFetch"] / max(1, w["InstructionRetired"])))
         summary["icache"] = {"icmiss_mpki_icache_mode": round(mpki_i, 3), "icmiss_mpki_loop_mode": round(mpki_l, 4),
-                             "icfetch_per_kins_icache_mode": round(1000 * wi["ICFetch"] / max(1, wi["InstructionRetired"]), 2)}
+                             "icfetch_per_kins_icache_mode": round(icf, 2)}
         if not mpki_i > tol["icache_min_ratio"] * max(mpki_l, 1e-3):
             fails.append(f"ICMiss does not respond to a 512 KiB code footprint ({mpki_i:.3f} vs {mpki_l:.4f} MPKI)")
     st = main["stats"]

@@ -119,3 +119,19 @@ and excluded from the 1 % validity limit; any later record without PMC data stil
 **D24. Auxiliary sources.** On this machine `DcacheMisses` reads 0 in every calibration run, so it is not
 counting; it is not used by any metric. `IcacheMisses` and `ICMiss` give identical counts (same event), and
 `FRRetiredx86Instructions` equals `InstructionRetired` within 0.0001 %.
+
+**D25. Calibration repeats each mode 3 times and is judged on the median; the tolerance stays 2 %.**
+(Added after the second elevated attempt, run `20261209-143426`, failed calibration and stopped before any
+arm; no benchmark data existed.) In that run the main pass over-counted (loop instructions +2.55 %, random
+loop +9.0 %), while the auxiliary pass on the same CPU seconds later was exact (+0.26 %, all process
+start-up). Per interval, the excess sat only on CPU 6: the pure loop, which retires exactly one branch per
+two instructions, showed 0.485 branches per instruction there and 0.4999 on CPU 0. That is a transient
+burst of interrupt/DPC work on CPU 6, counted into the interrupted thread because the PMCs count in all
+modes. It is not an attribution error, but one 1–3 s sample per mode cannot tell the two apart. The median
+of three repetitions can; every repetition's error is kept in the report.
+
+**D26. Counter totals include kernel and interrupt work done on browser threads' CPU time.** Thread
+attribution by CSwitch cannot separate ISR/DPC execution from the thread it interrupts. Such bursts are
+not tied to an arm, so they add noise rather than bias, but a burst during one arm's single screening pass
+can move counter metrics by a few percent. This is why counter metrics have minimum effects of 1–3 % and
+why the publication mode (`--repeat 5`, rotated order) is the stronger design.
