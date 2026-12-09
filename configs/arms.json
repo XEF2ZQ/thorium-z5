@@ -1,0 +1,66 @@
+{
+  "comment": "The three arms. %LOCALAPPDATA% is expanded at run time. sha256 values were recorded before the first real run; a mismatch marks the arm invalid.",
+  "arms": {
+    "A": {
+      "label": "fallback: Chromium 159.0.8154.74, znver5 + ThinLTO, Google's PGO profile",
+      "exe": "C:\\z5-artifacts\\Thorium-Z5-googlePGO-fallback\\thorium.exe",
+      "expected_version": "159.0.8154.74",
+      "files": {"thorium.exe": "thorium.exe", "chrome.dll": "chrome.dll", "chrome_elf.dll": "chrome_elf.dll"},
+      "sha256": {
+        "thorium.exe": "10e3105018215b99251d38c019dd7c8b588a429482d2970cb6cb0c5a52f5aad1",
+        "chrome.dll": "89f2d403c22488b7e45c9df2cc0e368deb4a8952b1afbcb6b5260080bc6bb670",
+        "chrome_elf.dll": "986bbe4905184af53f790c2d265045ddc1b5ac31c272d6b280a6ebb83d891cad"
+      },
+      "build": {
+        "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+        "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+        "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+        "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+        "pgo_profile": "Google's chrome-win64-8154-1796147335-21258a673bf6320c31258fa20ebaa393fea7762c-06186ececb27a2430d9b32af44c714cec5b3ccd6.profdata",
+        "pgo_profile_sha256": "d3c28ea10a2c2c0d1eaf40f7edc5083397deb6e50b1a36c594bd48c2e0a743fe",
+        "args_gn": null,
+        "args_gn_note": "out/z5_final was rebuilt for arm B, so A's args.gn was not preserved. Per REPORT-googlePGO-fallback.md it is B's args.gn with pgo_data_path pointing at Google's profile."
+      }
+    },
+    "B": {
+      "label": "Z5: same as A, custom-trained PGO profile",
+      "exe": "C:\\z5-artifacts\\Thorium-Z5\\thorium.exe",
+      "expected_version": "159.0.8154.74",
+      "files": {"thorium.exe": "thorium.exe", "chrome.dll": "chrome.dll", "chrome_elf.dll": "chrome_elf.dll"},
+      "sha256": {
+        "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+        "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+        "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+      },
+      "build": {
+        "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+        "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+        "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+        "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+        "pgo_profile": "custom training v2 (z5-custom.profdata)",
+        "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+        "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+      }
+    },
+    "C": {
+      "label": "installed: official Thorium 138.0.7204.303 AVX2",
+      "exe": "%LOCALAPPDATA%\\Thorium\\Application\\thorium.exe",
+      "expected_version": "138.0.7204.303",
+      "files": {"thorium.exe": "thorium.exe", "chrome.dll": "138.0.7204.303\\chrome.dll", "chrome_elf.dll": "138.0.7204.303\\chrome_elf.dll"},
+      "sha256": {
+        "thorium.exe": "923769aa49139b722c80f73d2ac316ba1a087c725b85bb14ff643afd6701654a",
+        "chrome.dll": "1daba5598ceaa2ca6291ba3f82ac3b169cea77f1d72cb84b1c659b84ed89c912",
+        "chrome_elf.dll": "f6a2972a0ae597d7383274508d4ae9c56037956100a48bde903c852f7fea5dd0"
+      },
+      "build": {
+        "chromium": "138.0.7204.303",
+        "thorium": "official AVX2 release",
+        "compiler": "not recorded by the release (not verified here)",
+        "flags": "AVX2 release build (exact flags not verified here)",
+        "pgo_profile": "unknown (official release)",
+        "pgo_profile_sha256": null,
+        "args_gn": null
+      }
+    }
+  }
+}

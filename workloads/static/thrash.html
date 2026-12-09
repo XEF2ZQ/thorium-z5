@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 thrash</title><script src="common.js"></script>
+<style>body{margin:8px;font:12px system-ui}.b{height:6px;margin:1px 0;background:#2a9d8f;box-sizing:content-box;padding:0;border:0}</style></head>
+<body><div id="w"></div>
+<script>
+const BOXES = 400, PASSES = 10, w = document.getElementById("w"), boxes = [];
+for (let i = 0; i < BOXES; i++) { const d = document.createElement("div"); d.className = "b"; w.appendChild(d); boxes.push(d); }
+// Interleaved write/read forces a synchronous layout on every read (layout thrashing).
+window.z5thrash = async () => {
+  const t0 = performance.now(); let sum = 0;
+  for (let k = 0; k < PASSES; k++) for (let i = 0; i < BOXES; i++) {
+    boxes[i].style.width = (50 + (i * k) % 200) + "px"; sum += boxes[i].offsetWidth;
+  }
+  await z5.frames(2);
+  return { ms: performance.now() - t0, sum, t0: performance.timeOrigin + t0, t1: z5.epoch() };
+};
+</script></body></html>

@@ -1,0 +1,102 @@
+# Decisions and deviations
+
+Each entry: what was decided, why, and what it costs. Entries were written before the first real run
+unless marked otherwise.
+
+**D1. Speedometer 3.1 comes from the local Chromium checkout, not a network clone.**
+The Chromium tree at `C:\src\chromium\src\third_party\speedometer\v3.1` is a git checkout of the official
+WebKit repository at commit `1386415be8fef2f6b6bbdbe1828872471c5d802a` ("Release/3.1").
+`scripts/fetch_deps.py` exports that commit with `git archive` into `C:\z5-artifacts\bench\deps\speedometer-3.1`
+and writes `.z5-commit`; with `--allow-network` it clones the official repository at the same commit instead.
+Same bytes, no download. Preflight refuses to run if the commit does not match `configs/plan.json`.
+
+**D2. MotionMark 1.3.1 is not fetched.** The fixed 300 s schedule has no MotionMark phase. It was in the
+training set, so it would only have been another trained-on workload.
+
+**D3. Speedometer runs 12 iterations, not the default 10.** 12 iterations fit the 90 s budget on battery
+(~4-7 s each) and give 12 task samples. Iterations are read from `benchmarkClient._measuredValuesList`.
+
+**D4. Scripted scroll uses `Input.dispatchMouseEvent` wheel events at a fixed cadence (100 px every 40 ms,
+6000 px), not `Input.synthesizeScrollGesture`.** In smoke tests on arm B the gesture scrolled twice the
+requested distance at device-pixel-ratio 1, so the amount of work would have depended on a synthesis quirk.
+Wheel events produce real input, real compositor scrolls, and the harness checks the final scroll position
+within 2 px.
+
+**D5. INP is measured on the harness's own interactions.** Event Timing only reports interactions of
+16 ms or more (8 ms granularity). Every dispatched interaction (7 per round) is counted; one without an entry
+counts as 16 ms, an upper bound. Per interaction, the longest entry with its `interactionId` is used.
+The sort and filter handlers rebuild a 10,000-row table synchronously, so these INP values are large
+(1-2 s) by design: they measure the cost of heavy interactions, not of a typical page.
+
+**D6. Startup n = 1 fresh + 2 warm launches.** The schedule allows 20 s. With n < 3, startup is reported
+"indicative only (n<3)" in screening mode and becomes a real comparison only in publication mode.
+
+**D7. GPU engine utilization is N/A.** Reading per-engine GPU counters (PDH `GPU Engine`, D3DKMT queries)
+enumerates every adapter. On this machine that can power up the RTX 4070, which the brief forbids.
+The integrated-GPU check uses CDP `SystemInfo.getInfo` only.
+
+**D8. Power comes from the Windows Energy Meter (EMI) through PDH.** Measured: raw `Energy` is in
+picowatt-hours and `Time` in milliseconds (ΔE 3.479e9 pWh over 6.045 s = 2.07 W, matching the cooked
+`Power` counter's 2025 mW). The primary channel is `Apu Power` (SoC package telemetry, updated about once a
+second); `RAPL_Package0_PKG` (~265 ms) is recorded as secondary. This is APU energy, never laptop energy.
+AMD uProf is not installed; the brief asks to ask first, and EMI already gives package energy.
+
+**D9. The harness is elevated; the browsers are not.** ETW hardware counters need an elevated process.
+When elevated, the harness starts each browser with the interactive shell's medium-integrity token
+(`CreateProcessWithTokenW`), checks the new process's integrity level before resuming it, and refuses
+anything at high integrity. A preflight self-test starts `cmd /c exit 0` the same way and aborts the run if
+it does not come up at medium integrity inside the job. Not testable without elevation; the self-test is
+the guard.
+
+**D10. Process tree tracking uses a Job object without limits.** Each browser is created suspended,
+assigned to a new Job object, then resumed, so every child (including sandboxed ones) is a job member.
+No limit flags are set (no kill-on-close, no breakaway changes), so the job does not alter sandbox
+behaviour. Closing uses `Browser.close` over CDP; only job members that remain after 60 s are terminated.
+ETW attribution independently selects processes whose command line carries the arm's disposable
+`--user-data-dir`.
+
+**D11. A's `args.gn` was not preserved.** `out\z5_final` was rebuilt for B. Per
+`REPORT-googlePGO-fallback.md`, A is B's `args.gn` with `pgo_data_path` pointing at Google's profile.
+The manifest records this note; both binaries are pinned by SHA-256 and report the same version.
+
+**D12. Training-overlap labels.** Startup (A) and idle (F) are labelled trained-on because the training
+scenario S6 had launch cycles and an idle session. Speedometer (B) is trained-on. Rendering (C) and
+probes (D) are held-out. Media (E) is held-out content, but the training clips exercised the same decoder
+path, so it is not an independent held-out code path. The verdict uses C and D only.
+
+**D13. Power source.** At preparation time the machine was on battery (Balanced scheme). The run records
+AC/battery state per arm; mixing power sources between arms would confound time and energy, so the
+handover asks for AC power throughout. Counter-count metrics (instructions, branches, I-cache misses per
+task) are far less sensitive to this than time and energy.
+
+**D14. The browser window is placed at 0,0 at 1600x1000 and brought to the foreground with
+`SetForegroundWindow`** (an Alt tap is used if Windows refuses focus to a background process).
+Foreground state and page visibility are recorded per phase; a phase that ran hidden fails.
+
+**D15. PDF open is a fixed-time step.** `Page.printToPDF` from arm B produced `assets/doc.pdf` once at
+preparation. Opening it in the PDF viewer is a 1.5 s dwell (content type checked), so it contributes to
+CPU, energy and counter totals but is excluded from `render_throughput`.
+
+**D16. Top-down metrics are N/A.** One multiplexing-free six-source pass is already used by cycles,
+instructions, branches, mispredicts, ICMiss and ICFetch. Top-down level 1 needs a different set and a
+separate run; it would need AMD uProf or a second pass, neither of which is in this schedule.
+
+**D17. The I-cache event is the Windows PMC source `ICMiss`.** The auxiliary calibration also records
+`IcacheMisses`; both names are reported as Windows defines them, without claiming Zen 5 event semantics.
+The calibration only checks that `ICMiss` responds (≥5×) to a large-footprint code loop.
+
+**D18. Rendering and probe budgets were raised after smoke runs** (before pre-registration was committed):
+rendering 60 → 70 s and probes 40 → 55 s, because the full work amounts took 69 s and 55 s on arm C.
+Total active time per arm stays about 5 minutes. Thorium 138's `crypto.subtle` SHA-256 control is about 3×
+slower than the 159 builds, which dominates its probe phase.
+
+**D19. Image-decode wait happens while the scroll tab is in front.** Thorium 138 defers image decoding in
+background tabs, so the setup waits for all 120 images before opening the next tab.
+
+**D20. WPR buffers: 256 × 1 MiB, file mode.** Lost events and lost buffers are read from the ETL header;
+more than 0.1 % lost CSwitch events invalidates an arm.
+
+**D21. Repository size.** Generated media, images and the PDF (~30 MB) live in
+`C:\z5-artifacts\bench\assets` and are reproduced by `python -m bench prepare` (ffmpeg 8.1.1, recorded in the
+manifest with SHA-256 of every file). ETL files stay in `C:\z5-artifacts\bench\raw`. The repository holds
+code, configuration, reports and scrubbed JSON summaries only.

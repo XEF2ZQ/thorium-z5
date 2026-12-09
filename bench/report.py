@@ -1,0 +1,356 @@
+"""results.json -> RESULTS.md, results.csv, charts/*.svg (at most 6), scrubbed copies for the repository."""
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import os
+import re
+import shutil
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+ART = Path(r"C:\z5-artifacts\bench")
+ARM_COLORS = {"A": "#257de0", "B": "#f47230", "C": "#00b894"}  # dataviz reference palette, slots 1-3
+TEXT, TEXT2, GRID = "#191919", "#666666", "#e4e4e4"
+
+
+def fmt(v, unit=""):
+    if v is None or (isinstance(v, float) and math.isnan(v)):
+        return "N/A"
+    a = abs(v)
+    if a >= 1e9:
+        s = f"{v / 1e9:.3f} G"
+    elif a >= 1e6:
+        s = f"{v / 1e6:.3f} M"
+    elif a >= 1000:
+        s = f"{v:,.0f}"
+    elif a >= 10:
+        s = f"{v:.1f}"
+    else:
+        s = f"{v:.3f}"
+    return s
+
+
+def fmt_delta(c):
+    if not c or c.get("delta_pct") is None:
+        return "N/A"
+    if c.get("ci_unit") == "abs":
+        lo, hi = c.get("ci95") or (None, None)
+        ci = f" [{lo:+.2f}, {hi:+.2f}]" if lo is not None and hi is not None else ""
+        return f"{c['delta']:+.2f} pp{ci}"
+    ci = ""
+    if c.get("ci95") and c["ci95"][0] is not None and c["ci95"][1] is not None:
+        ci = f" [{c['ci95'][0]:+.1f}, {c['ci95'][1]:+.1f}]"
+    return f"{c['delta_pct']:+.2f}%{ci}"
+
+
+# --------------------------------------------------------------------------------------------------------
+# Privacy scrubbing (user names, profile paths, host names)
+# --------------------------------------------------------------------------------------------------------
+def scrub_text(s: str) -> str:
+    user = os.environ.get("USERNAME", "")
+    host = os.environ.get("COMPUTERNAME", "")
+    home = os.path.expanduser("~")
+    for needle, rep in ((home, "%USERPROFILE%"), (home.replace("\\", "/"), "%USERPROFILE%"),
+                        (home.replace("\\", "\\\\"), "%USERPROFILE%")):
+        if needle:
+            s = s.replace(needle, rep)
+    for word in filter(None, {user, host, host.lower()}):
+        s = re.sub(re.escape(word), "<redacted>", s, flags=re.I)
+    return s
+
+
+# --------------------------------------------------------------------------------------------------------
+# Charts: grouped horizontal bars, linear axis from zero, direct value labels, legend, <title> tooltips
+# --------------------------------------------------------------------------------------------------------
+def lab(v):
+    return f"{v:,.0f}" if abs(v) >= 1000 else f"{v:.3g}"
+
+
+def nice_step(raw):
+    """Round a raw tick step up to 1, 2, 2.5 or 5 x 10^k."""
+    mag = 10 ** math.floor(math.log10(raw))
+    for f in (1, 2, 2.5, 5, 10):
+        if raw <= f * mag:
+            return f * mag
+    return 10 * mag
+
+
+def hbar_svg(title, subtitle, cats, series, unit, ref_line=None, width=760):
+    arms = [a for a in ("A", "B", "C") if a in series]
+    bar_h, gap_in, gap_cat = 14, 2, 14
+    left, right, top = 210, 90, 64
+    group_h = len(arms) * (bar_h + gap_in) - gap_in
+    height = top + len(cats) * (group_h + gap_cat) + 40
+    vals = [v for a in arms for v in series[a] if v is not None and not math.isnan(v)]
+    vmax = max(vals + ([ref_line] if ref_line else [])) if vals else 1
+    step = nice_step(vmax / 4 if vmax > 0 else 0.25)
+    n_ticks = max(1, math.ceil(vmax * 1.04 / step))
+    vmax = step * n_ticks
+    plot_w = width - left - right
+    x = lambda v: left + plot_w * v / vmax
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" '
+         f'font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="{title}">',
+         f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+         f'<text x="16" y="24" font-size="15" font-weight="600" fill="{TEXT}">{title}</text>',
+         f'<text x="16" y="42" font-size="12" fill="{TEXT2}">{subtitle}</text>']
+    lx = left
+    for a in arms:  # legend
+        o.append(f'<rect x="{lx}" y="50" width="10" height="10" rx="2" fill="{ARM_COLORS[a]}"/>'
+                 f'<text x="{lx + 14}" y="59" font-size="11" fill="{TEXT}">arm {a}</text>')
+        lx += 70
+    # grid + axis (starts at zero)
+    for k in range(n_ticks + 1):
+        v = step * k
+        o.append(f'<line x1="{x(v):.1f}" y1="{top}" x2="{x(v):.1f}" y2="{height - 34}" stroke="{GRID}" stroke-width="1"/>'
+                 f'<text x="{x(v):.1f}" y="{height - 20}" font-size="10" fill="{TEXT2}" text-anchor="middle">{lab(v)}</text>')
+    o.append(f'<text x="{left + plot_w / 2:.0f}" y="{height - 6}" font-size="11" fill="{TEXT2}" text-anchor="middle">{unit}</text>')
+    if ref_line:
+        o.append(f'<line x1="{x(ref_line):.1f}" y1="{top - 4}" x2="{x(ref_line):.1f}" y2="{height - 34}" '
+                 f'stroke="{TEXT2}" stroke-width="1" stroke-dasharray="3 3"/>')
+    y = top
+    for i, c in enumerate(cats):
+        o.append(f'<text x="{left - 8}" y="{y + group_h / 2 + 4:.0f}" font-size="11" fill="{TEXT}" text-anchor="end">{c}</text>')
+        for a in arms:
+            v = series[a][i]
+            if v is None or math.isnan(v):
+                o.append(f'<text x="{left + 4}" y="{y + bar_h - 3}" font-size="10" fill="{TEXT2}">N/A</text>')
+            else:
+                w = max(1.0, x(v) - left)
+                o.append(f'<rect x="{left}" y="{y}" width="{w:.1f}" height="{bar_h}" rx="2" fill="{ARM_COLORS[a]}">'
+                         f'<title>arm {a}, {c}: {v:.4g} {unit}</title></rect>'
+                         f'<text x="{left + w + 4:.1f}" y="{y + bar_h - 3}" font-size="10" fill="{TEXT}">{lab(v)}</text>')
+            y += bar_h + gap_in
+        y += gap_cat - gap_in
+    o.append("</svg>")
+    return "\n".join(o)
+
+
+def _first_round(res, arm):
+    a = res["arms"].get(arm)
+    return a["rounds"][0] if a and a["rounds"] else None
+
+
+def _val(res, arm, mid):
+    r = _first_round(res, arm)
+    if not r:
+        return None
+    return (r["metrics"].get(mid) or {}).get("value")
+
+
+def _index(res, mids, arms=("A", "B", "C")):
+    series = {}
+    for a in arms:
+        if a not in res["arms"]:
+            continue
+        row = []
+        for m in mids:
+            base, v = _val(res, "A", m), _val(res, a, m)
+            row.append(100.0 * v / base if base and v is not None else None)
+        series[a] = row
+    return series
+
+
+def charts(res, plan, out_dir: Path):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made = []
+    better = {m["id"]: m["better"] for m in plan["metrics"]}
+
+    def write(name, svg):
+        (out_dir / name).write_text(svg, encoding="utf-8")
+        made.append(name)
+
+    mids = ["cycles_per_task_C", "instructions_per_task_C", "cpu_ms_per_task_C",
+            "cycles_per_task_D", "instructions_per_task_D", "cpu_ms_per_task_D",
+            "cycles_per_task_B", "instructions_per_task_B", "cpu_ms_per_task_B"]
+    labels = ["C cycles/task", "C instructions/task", "C CPU ms/task", "D cycles/iter", "D instructions/iter",
+              "D CPU ms/iter", "B cycles/iter (trained)", "B instructions/iter (trained)", "B CPU ms/iter (trained)"]
+    write("1-work-per-task.svg", hbar_svg("Work per task, browser process tree (index, A = 100)",
+                                          "Lower is better. C, D held-out; B trained-on. Single screening pass.",
+                                          labels, _index(res, mids), "index (A = 100)", ref_line=100))
+    mids = ["branch_mpki_C", "branch_mpki_D", "icache_mpki_C", "icache_mpki_D", "icache_mpki_B"]
+    series = {a: [_val(res, a, m) for m in mids] for a in ("A", "B", "C") if a in res["arms"]}
+    write("2-mpki.svg", hbar_svg("Branch mispredicts and ICMiss per 1,000 instructions",
+                                 "Lower is better. Browser process tree; ICMiss is the Windows PMC source name.",
+                                 ["branch MPKI, C", "branch MPKI, D", "ICMiss MPKI, C", "ICMiss MPKI, D",
+                                  "ICMiss MPKI, B (trained)"], series, "events per 1,000 instructions"))
+    probes = [m["id"] for m in plan["metrics"] if m["id"].startswith("probe_")]
+    write("3-probes.svg", hbar_svg("Native probe throughput (index, A = 100)",
+                                   "Higher is better. ctl_* are negative controls (expected ~100).",
+                                   [p[6:] for p in probes], _index(res, probes), "index (A = 100)", ref_line=100))
+    mids = ["energy_j_per_task_C", "energy_j_per_task_B", "energy_j_per_s_E", "idle_power_w", "idle_wakeups_per_s"]
+    write("4-energy.svg", hbar_svg("Energy and idle (index, A = 100)",
+                                   "Lower is better. EMI 'Apu Power' channel (SoC telemetry, not laptop energy).",
+                                   ["C energy/round", "B energy/iter (trained)", "E playback power", "F idle power",
+                                    "F idle switch-ins/s"], _index(res, mids), "index (A = 100)", ref_line=100))
+    mids = ["startup_fresh_ms", "startup_warm_ms", "scroll_p95_frame_ms", "inp_p95_ms", "render_throughput",
+            "speedometer_score"]
+    write("5-latency-throughput.svg", hbar_svg("Latency and throughput (index, A = 100)",
+                                               "Startup, P95 frame, INP: lower is better. Throughput, Speedometer: higher is better.",
+                                               ["startup fresh", "startup warm", "P95 scroll frame", "P95 INP",
+                                                "render throughput", "Speedometer 3.1"],
+                                               _index(res, mids), "index (A = 100)", ref_line=100))
+    cen = {}
+    for a in ("A", "B", "C"):
+        p = ART / "census" / f"{a}.json"
+        if p.exists():
+            cen[a] = json.loads(p.read_text(encoding="utf-8"))["per_million"]
+    if cen:
+        keys = ["zmm", "ymm", "xmm_vector", "evex", "opmask"]
+        write("6-simd-census.svg", hbar_svg("Static vector-instruction census of chrome.dll",
+                                            "Generated code, not executed code. Instructions per million.",
+                                            keys, {a: [cen[a].get(k) for k in keys] for a in cen},
+                                            "per million instructions"))
+    return made
+
+
+# --------------------------------------------------------------------------------------------------------
+def results_csv(res, plan) -> str:
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["metric", "plan_no", "phase", "unit", "better", "label", "A", "B", "C", "B_vs_A_pct",
+                "B_vs_A_ci_lo", "B_vs_A_ci_hi", "B_vs_A_quality", "B_vs_C_pct", "B_vs_C_ci_lo", "B_vs_C_ci_hi",
+                "B_vs_C_quality"])
+    for m in plan["metrics"]:
+        row = [m["id"], m["n"], m["phase"], m["unit"], m["better"], m.get("label")]
+        row += [_val(res, a, m["id"]) for a in ("A", "B", "C")]
+        for k in ("B_vs_A", "B_vs_C"):
+            c = (res["comparisons"].get(k) or {}).get("metrics", {}).get(m["id"]) or {}
+            ci = c.get("ci95") or [None, None]
+            row += [c.get("delta_pct"), ci[0], ci[1], c.get("quality")]
+        w.writerow(row)
+    return buf.getvalue()
+
+
+def results_md(res, plan, chart_names) -> str:
+    L = []
+    cal = res.get("calibration") or {}
+    L.append("# Results\n")
+    L.append(f"Run `{res['run_id']}`, mode **{res.get('mode')}**"
+             f"{' (SMOKE: shortened work, not a result)' if res.get('short') else ''}. "
+             f"Plan SHA-256 `{(res.get('plan_sha256') or '')[:16]}…` (configs/plan.json, pre-registered).\n")
+    if res.get("aborted"):
+        L.append(f"**Run aborted:** {res['aborted']}\n")
+    L.append("## Validity\n")
+    for arm, a in res["arms"].items():
+        r = a["rounds"][0]
+        L.append(f"- **{arm}** ({a['label']}): {'valid' if r['valid'] else 'INVALID: ' + '; '.join(r['invalid_reasons'])}. "
+                 f"Phases: " + ", ".join(f"{k} {'ok' if v == 'ok' else 'FAILED (' + str(v)[:80] + ')'}"
+                                         for k, v in r["phase_status"].items()))
+    if cal:
+        L.append(f"- Counter calibration: {'passed' if cal.get('ok') else 'FAILED'} "
+                 f"{json.dumps(cal.get('summary', {}).get('loop', {}))} {json.dumps(cal.get('summary', {}).get('random', {}))}")
+    L.append("")
+    L.append("## Table\n")
+    L.append("Δ% is direction-aware: **positive always means B is better**. Brackets: bootstrap 95% CI. "
+             "Quality per the pre-registered noise rule. Counter metrics cover the browser process tree.\n")
+    L.append("| # | Metric | Label | A | B | C | B vs A (Δ, %) | B vs C (Δ, %) | quality B vs A / B vs C |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
+    for m in plan["metrics"]:
+        ca = (res["comparisons"].get("B_vs_A") or {}).get("metrics", {}).get(m["id"]) or {}
+        cc = (res["comparisons"].get("B_vs_C") or {}).get("metrics", {}).get(m["id"]) or {}
+        vals = []
+        for a in ("A", "B", "C"):
+            r = _first_round(res, a)
+            mv = (r or {}).get("metrics", {}).get(m["id"]) or {}
+            vals.append(fmt(mv.get("value")) if mv.get("value") is not None else f"N/A ({(mv.get('why') or 'not run')[:40]})")
+        L.append(f"| {m['n'] or 'ctl'} | `{m['id']}` ({m['unit']}) | {m.get('label', '')} | {vals[0]} | {vals[1]} | {vals[2]} | "
+                 f"{fmt_delta(ca)} | {fmt_delta(cc)} | {ca.get('quality', 'N/A')} / {cc.get('quality', 'N/A')} |")
+    L.append("| 15 | static SIMD census | generated code | see chart 6 | | | | | descriptive |")
+    L.append("| — | top-down (frontend/backend/bad speculation) | | N/A | N/A | N/A | | | N/A: " +
+             plan["out_of_scope"]["topdown"] + " |")
+    L.append("| — | GPU engine utilization | | N/A | N/A | N/A | | | N/A: see DECISIONS.md D-GPU |")
+    L.append("")
+    v = res.get("verdict", {})
+    L.append("## Verified observations\n")
+    L.append(f"**Primary verdict (pre-registered rule):** {v.get('pgo')}.\n")
+    L.extend(observation_paragraphs(res, plan))
+    L.append("\n## Microarchitectural interpretation (hypotheses, not measurements)\n")
+    L.append("_Written after reviewing the data; see the section below the charts._\n")
+    L.append("## Charts\n")
+    for c in chart_names:
+        L.append(f"![{c}](charts/{c})")
+    L.append("")
+    return "\n".join(L)
+
+
+def _q(res, key, mid):
+    return (res["comparisons"].get(key) or {}).get("metrics", {}).get(mid) or {}
+
+
+def observation_paragraphs(res, plan):
+    out = []
+    ids = ["instructions_per_task_C", "instructions_per_task_D", "cycles_per_task_C", "cycles_per_task_D",
+           "branch_mpki_C", "branch_mpki_D", "icache_mpki_C", "icache_mpki_D"]
+    parts = [f"`{i}` {fmt_delta(_q(res, 'B_vs_A', i))} ({_q(res, 'B_vs_A', i).get('quality', 'N/A')})" for i in ids]
+    out.append("**Did custom PGO reduce instructions, cycles, branch MPKI or I-cache MPKI per task on held-out work?** "
+               "B vs A, held-out phases C (rendering) and D (native probes, controls excluded): " + "; ".join(parts) + ".\n")
+    ids = ["render_throughput", "cpu_ms_per_task_C", "cpu_ms_per_task_D", "energy_j_per_task_C"] + \
+          [m["id"] for m in plan["metrics"] if m["id"].startswith("probe_") and not m.get("control")]
+    parts = [f"`{i}` {fmt_delta(_q(res, 'B_vs_A', i))} ({_q(res, 'B_vs_A', i).get('quality', 'N/A')})" for i in ids]
+    out.append("**Did that show up in time and energy?** " + "; ".join(parts) + ".\n")
+    ids = [m["id"] for m in plan["metrics"] if m.get("control")]
+    parts = [f"`{i}` {fmt_delta(_q(res, 'B_vs_A', i))} ({_q(res, 'B_vs_A', i).get('quality', 'N/A')})" for i in ids]
+    drift = (res["comparisons"].get("B_vs_A") or {}).get("control_drift_pct")
+    out.append("**Did the negative controls stay flat?** B vs A: " + "; ".join(parts) +
+               (f". Control drift bound applied: {drift:.2f}%." if drift else ". No control exceeded the noise rule.") + "\n")
+    tr = [f"`{i}` {fmt_delta(_q(res, 'B_vs_A', i))} ({_q(res, 'B_vs_A', i).get('quality', 'N/A')})"
+          for i in ("speedometer_score", "cycles_per_task_B", "icache_mpki_B")]
+    out.append("**Trained-on workloads (for the overfitting check, not the verdict):** " + "; ".join(tr) + ".\n")
+    return out
+
+
+def write_reports(run_dir: Path, res, publish_dir: Path | None = None):
+    plan = json.loads((REPO / "configs" / "plan.json").read_text(encoding="utf-8"))
+    run_dir = Path(run_dir)
+    names = charts(res, plan, run_dir / "charts")
+    md = results_md(res, plan, names)
+    (run_dir / "RESULTS.md").write_text(md, encoding="utf-8")
+    (run_dir / "results.csv").write_text(results_csv(res, plan), encoding="utf-8")
+    if publish_dir and not res.get("short"):
+        dest = Path(publish_dir)
+        data = dest / "results"
+        data.mkdir(parents=True, exist_ok=True)
+        (dest / "RESULTS.md").write_text(scrub_text(md.replace("](charts/", "](results/charts/")), encoding="utf-8")
+        (data / "results.json").write_text(scrub_text((run_dir / "results.json").read_text(encoding="utf-8")),
+                                           encoding="utf-8")
+        (data / "results.csv").write_text(scrub_text((run_dir / "results.csv").read_text(encoding="utf-8")),
+                                          encoding="utf-8")
+        shutil.copytree(run_dir / "charts", data / "charts", dirs_exist_ok=True)
+        export_raw_summaries(run_dir, data)
+    return names
+
+
+def export_raw_summaries(run_dir: Path, data: Path):
+    """ETW summaries (per-window counters), power samples and manifests, scrubbed; never the ETL files."""
+    raw = json.loads((run_dir / "raw.json").read_text(encoding="utf-8"))
+    for f in run_dir.glob("etw-*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        d.pop("processes", None)  # per-process image names only; command lines were never stored
+        (data / f.name).write_text(scrub_text(json.dumps(d)), encoding="utf-8")
+    power, manifest = {}, {}
+    for rr in raw.get("rounds", []):
+        for arm, rec in rr["arms"].items():
+            power[f"r{rr['round']}-{arm}"] = {"channels": (rec.get("emi") or {}).get("channels"),
+                                              "qpc_freq": rec.get("qpc_freq"),
+                                              "samples": (rec.get("emi") or {}).get("samples")}
+            manifest[arm] = {"hashes": rec.get("hashes"), "cdp_version": rec.get("cdp_version"),
+                             "flags": rec.get("argv_flags"), "conditions": rec.get("conditions")}
+    (data / "power-samples.json").write_text(scrub_text(json.dumps(power)), encoding="utf-8")
+    arms_cfg = json.loads((REPO / "configs" / "arms.json").read_text(encoding="utf-8"))["arms"]
+    for arm, cfg in arms_cfg.items():
+        m = manifest.setdefault(arm, {})
+        m["build"] = cfg["build"]
+        m["path"] = cfg["exe"]
+        gn = cfg["build"].get("args_gn")
+        if gn and Path(gn).exists():
+            m["args_gn_text"] = Path(gn).read_text(encoding="utf-8", errors="replace")
+    (data / "build-manifest.json").write_text(scrub_text(json.dumps(manifest, indent=1)), encoding="utf-8")
+    census = {a: json.loads((ART / "census" / f"{a}.json").read_text(encoding="utf-8"))
+              for a in ("A", "B", "C") if (ART / "census" / f"{a}.json").exists()}
+    if census:
+        (data / "simd-census.json").write_text(json.dumps(census, indent=1), encoding="utf-8")
+    if raw.get("calibration"):
+        (data / "calibration.json").write_text(scrub_text(json.dumps(raw["calibration"], default=str)), encoding="utf-8")

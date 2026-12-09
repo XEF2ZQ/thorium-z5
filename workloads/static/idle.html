@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 idle</title><script src="common.js"></script>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:24px;color:#111;background:#fafafa}
+p{max-width:70ch} button{font-size:16px;padding:8px 14px;margin:4px}</style></head>
+<body><h1>z5-bench idle page</h1>
+<p>No timers, no animations, no network. Used for steady-state idle power and wake-up counting.</p>
+<div id="btns"></div><div id="out"></div>
+<script>
+const out = document.getElementById("out"); let clicks = 0;
+for (let i = 0; i < 6; i++) { const b = document.createElement("button"); b.textContent = "Button " + i;
+  b.onclick = () => { clicks++; out.textContent = "clicks: " + clicks; }; document.getElementById("btns").appendChild(b); }
+for (let i = 0; i < 80; i++) { const p = document.createElement("p"); p.textContent = ("Lorem ipsum dolor sit amet " + i + ". ").repeat(12); document.body.appendChild(p); }
+window.z5clicks = () => clicks;
+</script></body></html>

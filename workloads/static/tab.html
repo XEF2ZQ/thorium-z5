@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>z5 tab</title><script src="common.js"></script>
+<style>body{font:14px/1.4 system-ui,sans-serif;margin:16px}
+.g{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}.c{padding:8px;border-radius:6px;box-shadow:0 1px 3px #0003}</style></head>
+<body><h1 id="h"></h1><div class="g" id="g"></div>
+<script>
+const idx = +new URLSearchParams(location.search).get("i");
+document.getElementById("h").textContent = "z5-bench tab " + idx;
+const g = document.getElementById("g");
+for (let i = 0; i < 1200; i++) { const d = document.createElement("div"); d.className = "c";
+  d.style.background = `hsl(${(i * 37 + idx * 90) % 360} 60% 80%)`; d.textContent = "cell " + i + " of tab " + idx; g.appendChild(d); }
+</script></body></html>
