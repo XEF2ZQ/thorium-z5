@@ -72,7 +72,8 @@ WPR records the NT Kernel Logger with `ProcessThread` and `CSwitch`, and one PMC
 
 Attribution: each CSwitch carries the per-CPU cumulative counter values at the switch. The difference between
 two consecutive CSwitch records on the same CPU is the work of the thread switched out (`OldThreadId`) during
-that interval. The interval is assigned to the thread's process; processes are in scope if their command line
+that interval. Which data slot holds which counter is read from the trace's own PMC configuration event,
+not assumed from the profile (DECISIONS D22). The interval is assigned to the thread's process; processes are in scope if their command line
 carries the arm's disposable `--user-data-dir` (the browser tree). The interval is pro-rated across the
 measurement windows it overlaps (linear in time). Idle-thread intervals are skipped. Records without PMC data
 break the chain; negative deltas are dropped and counted. Every metric states its scope: browser tree unless

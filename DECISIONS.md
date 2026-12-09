@@ -100,3 +100,22 @@ more than 0.1 % lost CSwitch events invalidates an arm.
 `C:\z5-artifacts\bench\assets` and are reproduced by `python -m bench prepare` (ffmpeg 8.1.1, recorded in the
 manifest with SHA-256 of every file). ETL files stay in `C:\z5-artifacts\bench\raw`. The repository holds
 code, configuration, reports and scrubbed JSON summaries only.
+
+**D22. PMC data slots are mapped by name from the trace, never by profile order.** (Found by the
+calibration of the first elevated attempt, run `20261209-142428`, which aborted before any arm.) The kernel
+writes the six counters into each CSwitch event in its own order, which differs from the WPR profile and
+between counter sets: profile `[TotalCycles, InstructionRetired, FRRetiredBranches, ...]` was written as
+`[FRRetiredBranches, FRRetiredBranchesMispredicted, ICFetch, ICMiss, InstructionRetired, TotalCycles]`.
+The PerfInfo PMC configuration event (opcode 48: source names; opcode 49: source ids per CPU) states the
+order; the ETL reader uses it and refuses a trace without it or with a different counter set. With the fix,
+the same two calibration traces pass (loop instructions +0.41 %, branches +0.17 %, random-branch
+mispredicts 0.501 per iteration, ICMiss 244x higher for the 512 KiB code footprint). No plan rule changed.
+
+**D23. CSwitch records without PMC data at trace start are not counter gaps.** All 1,790 such records in
+the first calibration trace fell within 23 ms of the trace start, before the kernel had programmed each
+CPU's counters. Records on a CPU before its first record with PMC data are counted as `no_pmc_startup`
+and excluded from the 1 % validity limit; any later record without PMC data still counts.
+
+**D24. Auxiliary sources.** On this machine `DcacheMisses` reads 0 in every calibration run, so it is not
+counting; it is not used by any metric. `IcacheMisses` and `ICMiss` give identical counts (same event), and
+`FRRetiredx86Instructions` equals `InstructionRetired` within 0.0001 %.

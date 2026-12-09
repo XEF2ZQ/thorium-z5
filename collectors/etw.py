@@ -149,6 +149,12 @@ INVALID_PROCESSTRACE_HANDLE = 0xFFFFFFFFFFFFFFFF
 THREAD_GUID = uuid.UUID("3d6fa8d1-fe05-11d0-9dda-00c04fd7ba7c").bytes_le
 PROCESS_GUID = uuid.UUID("3d6fa8d0-fe05-11d0-9dda-00c04fd7ba7c").bytes_le
 EXT_PMC_COUNTERS = 8
+# PerfInfo provider: opcode 48 lists the PMC source names in the order the kernel writes them into each
+# event's PMC extended data item (opcode 49 repeats the source ids per CPU). That order is NOT the order of
+# the WPR profile (seen on 26300: profile [TotalCycles, InstructionRetired, ...] -> data [FRRetiredBranches,
+# ..., InstructionRetired, TotalCycles]), so slots are always mapped by name from this event.
+PERFINFO_GUID = uuid.UUID("ce1dbfb4-137e-4da6-87b0-3f59aa102cbc").bytes_le
+PMC_CONFIG_OPCODE = 48
 CLOCK_TYPES = {1: "QPC", 2: "SystemTime", 3: "CpuCycle"}
 
 
@@ -164,6 +170,22 @@ def parse_cswitch(data: bytes) -> tuple[int, int, int]:
 def parse_thread(data: bytes) -> tuple[int, int]:
     """Thread TypeGroup1 (Start/End/DCStart/DCEnd) -> (pid, tid)."""
     return struct.unpack_from("<II", data, 0)
+
+
+def parse_pmc_config(data: bytes) -> list[str]:
+    """PerfInfo opcode 48 payload: ULONG count, then `count` NUL-terminated UTF-16 source names."""
+    n = struct.unpack_from("<I", data, 0)[0]
+    names = data[4:].decode("utf-16-le", errors="replace").split("\0")
+    return names[:n]
+
+
+def slot_order(config_names: list[str] | None, profile: list[str]) -> tuple[list[str], str]:
+    """Names of the PMC data slots, in data order, and how they were established."""
+    if config_names:
+        if sorted(config_names) != sorted(profile):
+            raise ValueError(f"PMC configuration in the trace {config_names} does not match the profile {profile}")
+        return list(config_names), "trace PMC configuration event"
+    raise ValueError("trace has no PMC configuration event; counter slots cannot be identified")
 
 
 def _skip_sid(data: bytes, off: int, ptr: int) -> int:
@@ -233,7 +255,8 @@ class Attributor:
         self.acc = {}           # (level, window_name, group, ccx) -> Acc
         self.prev = {}          # cpu -> (ts, counters, new_tid)
         self.tid_pid = {}       # tid -> pid (current mapping)
-        self.stats = {"cswitch": 0, "no_pmc": 0, "negative_delta": 0, "unknown_tid_ticks": 0,
+        self.pmc_cpus = set()
+        self.stats = {"cswitch": 0, "no_pmc": 0, "no_pmc_startup": 0, "negative_delta": 0, "unknown_tid_ticks": 0,
                       "tid_mismatch": 0, "target_intervals": 0}
         self.whole = {}         # group -> Acc over the whole trace
 
@@ -277,9 +300,12 @@ class Attributor:
         st = self.stats
         st["cswitch"] += 1
         if counters is None:
-            st["no_pmc"] += 1
+            # Before a CPU's first record with PMC data the kernel has not programmed its counters yet
+            # (observed: all such records within ~25 ms of trace start). Counted apart from real gaps.
+            st["no_pmc" if cpu in self.pmc_cpus else "no_pmc_startup"] += 1
             self.prev.pop(cpu, None)
             return
+        self.pmc_cpus.add(cpu)
         new_pid = self.tid_pid.get(new_tid)
         g_new = self.is_target(new_pid) if new_pid is not None else None
         if g_new:
@@ -322,7 +348,7 @@ class Attributor:
         return out
 
 
-def read_etl(path: Path, on_header, on_process, on_thread, on_cswitch):
+def read_etl(path: Path, on_header, on_process, on_thread, on_cswitch, on_pmc_config=None):
     """Stream an ETL file. Callbacks receive decoded records; exceptions abort the parse."""
     errors = []
     string_at = ctypes.string_at
@@ -358,6 +384,10 @@ def read_etl(path: Path, on_header, on_process, on_thread, on_cswitch):
                     data = string_at(uptr, ulen)
                     pid, tid = unpack_from("<II", data, 0)
                     on_thread(op, pid, tid, unpack_from("<q", h, 16)[0])
+            elif guid == PERFINFO_GUID:
+                if h[45] == PMC_CONFIG_OPCODE and on_pmc_config:
+                    ulen, uptr = unpack_from("<H", h, 86)[0], unpack_from("<Q", h, 96)[0]
+                    on_pmc_config(parse_pmc_config(string_at(uptr, ulen)))
             elif guid == PROCESS_GUID:
                 op = h[45]
                 if op in (1, 2, 3, 4):
@@ -426,9 +456,15 @@ def analyze(etl: Path, windows: dict, ccx_of_cpu: list[str], classify_process, c
     def on_cswitch(ts, cpu, new_tid, old_tid, counters):
         att.cswitch(ts, cpu, new_tid, old_tid, counters)
 
-    header = read_etl(etl, on_header, on_process, on_thread, on_cswitch)
+    configs = []
+    header = read_etl(etl, on_header, on_process, on_thread, on_cswitch, configs.append)
     header.update(header_box)
+    if len({tuple(c) for c in configs}) > 1:
+        raise ValueError(f"PMC configuration changed during the trace: {configs}")
+    slots, how = slot_order(configs[0] if configs else None, list(counter_names))
+    header["pmc_slots"] = slots
+    header["pmc_slots_source"] = how
     return {"header": header, "stats": att.stats, "processes": procs,
-            "whole": {g: {**{counter_names[i]: a.counters[i] for i in range(len(counter_names))},
+            "whole": {g: {**{slots[i]: a.counters[i] for i in range(len(slots))},
                           "run_ticks": a.run_ticks, "intervals": a.n} for g, a in att.whole.items()},
-            "windows": att.results(counter_names)}
+            "windows": att.results(slots)}

@@ -46,6 +46,17 @@ class Parsers(unittest.TestCase):
         self.assertEqual([e.get("Value") for e in root.iter("Event")], ["CSwitch"])
         self.assertEqual(len(set(etw.AUX_SET)), len(etw.AUX_SET))
 
+    def test_pmc_config_event_defines_slot_order(self):
+        names = ["FRRetiredBranches", "FRRetiredBranchesMispredicted", "ICFetch", "ICMiss", "InstructionRetired",
+                 "TotalCycles"]   # data order observed on Windows 26300 for etw.PMC_SET
+        data = struct.pack("<I", 6) + "".join(n + "\0" for n in names).encode("utf-16-le")
+        self.assertEqual(etw.parse_pmc_config(data), names)
+        self.assertEqual(etw.slot_order(names, etw.PMC_SET)[0], names)
+        with self.assertRaises(ValueError):
+            etw.slot_order(names[:5] + ["DcacheMisses"], etw.PMC_SET)
+        with self.assertRaises(ValueError):
+            etw.slot_order(None, etw.PMC_SET)
+
 
 class Attribution(unittest.TestCase):
     def setUp(self):
@@ -92,6 +103,12 @@ class Attribution(unittest.TestCase):
         self.assertEqual(self.at.stats["negative_delta"], 1)
         tree = self.r()["task"]["w1"]["tree"]["all"]
         self.assertEqual((tree["intervals"], tree["TotalCycles"]), (0, 0.0))
+
+    def test_records_before_first_pmc_on_a_cpu_are_startup(self):
+        self.at.cswitch(10, 3, 5, 6, None)     # counters not yet programmed on CPU 3
+        cs(self.at, 20, 3, 6, 5, 0)
+        self.at.cswitch(30, 3, 5, 6, None)     # a real gap
+        self.assertEqual((self.at.stats["no_pmc_startup"], self.at.stats["no_pmc"]), (1, 1))
 
     def test_tid_mismatch_counted(self):
         cs(self.at, 120, 0, 5, 6, 0)
