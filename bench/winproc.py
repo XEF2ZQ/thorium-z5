@@ -307,6 +307,44 @@ class Job:
             self.handle = None
 
 
+
+class JobSet:
+    """One Job object per browser launch, summed for the arm.
+
+    Processes started with CreateProcessWithTokenW (the de-elevated path) are placed by the Secondary
+    Logon service in a job of their own; assigning one to our job nests our job under that service job.
+    A job belongs to one hierarchy only, so a second launch (in a different service job) cannot join the
+    same job (ERROR_ACCESS_DENIED, seen in run 20261209-143805). Every launch therefore gets a new job.
+    """
+
+    def __init__(self):
+        self.jobs = []
+
+    def new(self) -> "Job":
+        j = Job()
+        self.jobs.append(j)
+        return j
+
+    def pids(self) -> list[int]:
+        out = []
+        for j in self.jobs:
+            if j.handle:
+                out += j.pids()
+        return out
+
+    def accounting(self) -> dict:
+        tot = {}
+        for j in self.jobs:
+            if j.handle:
+                for k, v in j.accounting().items():
+                    tot[k] = tot.get(k, 0) + v
+        tot["jobs"] = len(self.jobs)
+        return tot
+
+    def close(self):
+        for j in self.jobs:
+            j.close()
+
 # ---------------------------------------------------------------------------
 # TCP table (network guard): remote endpoints of given PIDs
 # ---------------------------------------------------------------------------

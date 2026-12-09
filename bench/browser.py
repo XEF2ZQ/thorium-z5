@@ -171,17 +171,20 @@ def launch_selftest() -> dict:
     """Preflight: start cmd.exe /c exit 0 exactly the way the browser is started; check integrity and job."""
     import os
     exe = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32" / "cmd.exe"
-    job = wp.Job()
+    jobs = wp.JobSet()
+    res = {"elevated_harness": wp.is_elevated(), "launches": []}
     try:
-        pi, integrity, in_job = launch_in_job(exe, f'"{exe}" /c exit 0', job)
-        proc_ok = wp.k32.WaitForSingleObject(pi.hProcess, 10_000) == 0
-        wp.k32.CloseHandle(pi.hProcess)
-        return {"ok": proc_ok and in_job and integrity == "medium", "integrity": integrity, "in_job": in_job,
-                "elevated_harness": wp.is_elevated()}
+        for _ in range(3):  # several launches in a row, exactly like phase A (one job per launch)
+            pi, integrity, in_job = launch_in_job(exe, f'"{exe}" /c exit 0', jobs.new())
+            proc_ok = wp.k32.WaitForSingleObject(pi.hProcess, 10_000) == 0
+            wp.k32.CloseHandle(pi.hProcess)
+            res["launches"].append({"integrity": integrity, "in_job": in_job, "exited": proc_ok})
+        res["ok"] = all(x["integrity"] == "medium" and x["in_job"] and x["exited"] for x in res["launches"])
     except Exception as exc:  # reported by preflight
-        return {"ok": False, "error": f"{type(exc).__name__}: {exc}", "elevated_harness": wp.is_elevated()}
+        res.update(ok=False, error=f"{type(exc).__name__}: {exc}")
     finally:
-        job.close()
+        jobs.close()
+    return res
 
 
 def _quote(a: str) -> str:

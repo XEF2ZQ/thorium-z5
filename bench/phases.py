@@ -75,7 +75,7 @@ def phase_a(ctx):
     url = ctx.server.url("/static/startup.html")
     launches = []
     for kind in ("fresh", "warm1", "warm2"):
-        b = Browser(ctx.exe, udd, ctx.job, ctx.log)
+        b = Browser(ctx.exe, udd, ctx.job.new(), ctx.log)
         info = b.start(url)
         try:
             # Find our page target (a first-run profile may open other tabs).
@@ -117,7 +117,7 @@ def phase_a(ctx):
 # ---------------------------------------------------------------------------------------------------
 def start_main(ctx):
     udd = fresh_udd(ctx.udd_root, "main")
-    b = Browser(ctx.exe, udd, ctx.job, ctx.log)
+    b = Browser(ctx.exe, udd, ctx.job.new(), ctx.log)
     b.start("about:blank")
     ctx.browser = b
     ctx.check_version(b.version())

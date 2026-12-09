@@ -128,7 +128,7 @@ class ArmContext:
         self.server = run.server
         self.log = run.log
         self.udd_root = ART / "udd" / f"{run.run_id}-{arm_id}"
-        self.job = wp.Job()
+        self.job = wp.JobSet()   # one Job object per browser launch
         self.windows = {"arm": [], "phase": [], "task": []}
         self.clock_pairs = [wp.clock_pair()]
         self.visibility = []

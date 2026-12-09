@@ -135,3 +135,12 @@ attribution by CSwitch cannot separate ISR/DPC execution from the thread it inte
 not tied to an arm, so they add noise rather than bias, but a burst during one arm's single screening pass
 can move counter metrics by a few percent. This is why counter metrics have minimum effects of 1–3 % and
 why the publication mode (`--repeat 5`, rotated order) is the stronger design.
+
+**D27. One Job object per browser launch.** (Found in the third elevated attempt, run `20261209-143805`:
+calibration passed, then arm A's second launch failed with `AssignProcessToJobObject` access denied.)
+A process started with `CreateProcessWithTokenW` is placed by the Secondary Logon service in a job of its
+own, so assigning it to the harness's job nests that job under the service job. A job can sit in one
+hierarchy only, so the next launch, in a different service job, could not join it. Unelevated launches
+never go through that service, which is why every smoke run passed. Each launch now gets its own Job
+object; the arm's CPU accounting and process lists are summed over its jobs. The preflight self-test now
+starts three processes in a row the same way, so this case aborts the run in seconds.
