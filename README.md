@@ -11,6 +11,7 @@
 ![Clang](https://img.shields.io/badge/Clang-Chromium%20bundled%20LLVM-262D3A?logo=llvm)
 ![Benchmark](https://img.shields.io/badge/benchmark-5%20rounds%20×%203%20builds%20·%2015%2F15%20valid-1E7B34)
 ![Platform](https://img.shields.io/badge/Windows%2011-x64-0078D4?logo=windows)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%20·%20CC%20BY--NC%204.0-555555)](COPYRIGHT.md)
 
 **A from-source Thorium browser build tuned for one CPU, with its own PGO profile,<br>and a pre-registered hardware-counter benchmark that says exactly what that bought.**
 
@@ -259,6 +260,7 @@ Rebuilding the browser requires a Chromium + Thorium checkout at the pinned comm
 <div align="center">
 
 **Built on [Thorium](https://github.com/Alex313031/thorium) and [Chromium](https://www.chromium.org/).** Not affiliated with either project, Google or AMD.<br>
-<sub>Scripts, harness and documentation: BSD-3-Clause. Chromium and Thorium code in the patches keeps its upstream licence.</sub>
+<b>© 2026 Peter Gabor Kosanyi</b> · code: <a href="LICENSE.md">PolyForm Noncommercial 1.0.0</a> · docs, charts and data: <a href="LICENSE-DOCS.txt">CC BY-NC 4.0</a> · commercial use by licence only. <a href="COPYRIGHT.md">Details</a><br>
+<sub>Chromium and Thorium code in the patches keeps its upstream BSD-3-Clause licence.</sub>
 
 </div>
