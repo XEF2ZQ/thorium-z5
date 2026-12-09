@@ -85,7 +85,10 @@ def cmd_run(args):
     from bench import analyze, report
     res = analyze.analyze_run(raw_path.parent, write=True)
     report.write_reports(raw_path.parent, res, publish_dir=None if args.no_publish else REPO)
-    print("done")
+    if res.get("aborted"):
+        print(f"ABORTED: {res['aborted']}")
+        sys.exit(2)
+    print(f"done: {REPO / 'RESULTS.md'}")
 
 
 def cmd_analyze(args):

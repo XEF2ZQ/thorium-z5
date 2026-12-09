@@ -309,7 +309,7 @@ def write_reports(run_dir: Path, res, publish_dir: Path | None = None):
     md = results_md(res, plan, names)
     (run_dir / "RESULTS.md").write_text(md, encoding="utf-8")
     (run_dir / "results.csv").write_text(results_csv(res, plan), encoding="utf-8")
-    if publish_dir and not res.get("short"):
+    if publish_dir and not res.get("short") and not res.get("aborted"):
         dest = Path(publish_dir)
         data = dest / "results"
         data.mkdir(parents=True, exist_ok=True)
