@@ -20,7 +20,7 @@
 
 ## ⚡ In 30 seconds
 
-| | |
+| Question | Answer |
 |---|---|
 | **What** | Thorium (Chromium **159.0.8154.74**) compiled for **AMD Zen 5** (`-march=znver5`), **ThinLTO**, and a **PGO profile trained on my own workload** instead of Google's |
 | **Did custom PGO help?** | **Yes, but only a little.** **2.2 % fewer instructions** and **1.6 % fewer cycles** per held-out rendering task, better in **5 of 5** rounds, but below the **2 %** threshold set in advance, so the pre-registered verdict is **"within noise"** |
@@ -45,9 +45,17 @@
 
 ## 🏁 Results
 
-<p align="center"><img src="docs/charts/1-browser-experience.svg" width="49%"> <img src="docs/charts/2-cpu-work.svg" width="49%"></p>
-<p align="center"><img src="docs/charts/4-native-probes.svg" width="49%"> <img src="docs/charts/3-microarchitecture.svg" width="49%"></p>
-<p align="center"><img src="docs/charts/5-energy-idle.svg" width="49%"> <img src="docs/charts/6-simd-census.svg" width="49%"></p>
+<p align="center"><img src="docs/charts/1-browser-experience.svg" width="100%" alt="Browser experience: rendering throughput, Speedometer, input latency, startup, CPU time"></p>
+<p align="center"><img src="docs/charts/2-cpu-work.svg" width="100%" alt="Instructions, cycles and CPU time per task"></p>
+<p align="center"><img src="docs/charts/4-native-probes.svg" width="100%" alt="Native scalar and SIMD code paths, plus negative controls"></p>
+
+<details>
+<summary><b>More charts:</b> front end and branch prediction · energy and idle · vector instruction mix in <code>chrome.dll</code></summary>
+<br>
+<p align="center"><img src="docs/charts/3-microarchitecture.svg" width="100%" alt="I-cache misses, branch mispredicts, IPC"></p>
+<p align="center"><img src="docs/charts/5-energy-idle.svg" width="100%" alt="Energy per task, power, idle"></p>
+<p align="center"><img src="docs/charts/6-simd-census.svg" width="100%" alt="Static vector instruction census of chrome.dll"></p>
+</details>
 
 **How to read the charts:**
 - The bars are an index where the **Google-PGO build = 1.00** and a **longer bar is better** (time, energy and miss metrics are inverted).
@@ -106,7 +114,13 @@ symbol_level = 0                       v8_enable_wasm_simd256_revec = true
 
 ## 🎯 How the profile was trained
 
-<p align="center"><img src="docs/charts/8-training-mix.svg" width="49%"> <img src="docs/charts/7-training-coverage.svg" width="49%"></p>
+<p align="center"><img src="docs/charts/8-training-mix.svg" width="100%" alt="Training mix: target vs effective share per scenario"></p>
+
+<details>
+<summary><b>Coverage by subsystem:</b> custom profile vs Google's profile vs startup-only control</summary>
+<br>
+<p align="center"><img src="docs/charts/7-training-coverage.svg" width="100%" alt="Executed functions per subsystem"></p>
+</details>
 
 - **6 scenarios, 20 sessions, 124 minutes**, driven over the DevTools protocol on an instrumented build:
   - everyday browsing
@@ -126,7 +140,7 @@ symbol_level = 0                       v8_enable_wasm_simd256_revec = true
 
 ## 🔬 How it was measured
 
-| | |
+| Aspect | How |
 |---|---|
 | **Design** | **3 builds × 5 rounds**, order **rotated** (ABC, BCA, CAB, ABC, BCA), **2 min verified idle** before each build, **AC power**, all **15/15** build-rounds valid |
 | **Pre-registration** | Metrics, units of work, minimum effects and the primary endpoint were committed **before the first run** ([`plan.json`](benchmark/configs/plan.json)). **No threshold was changed afterwards.** |
