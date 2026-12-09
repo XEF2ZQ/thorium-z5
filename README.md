@@ -26,6 +26,7 @@
 | **Did custom PGO help?** | **Yes, but only a little.** **2.2 % fewer instructions** and **1.6 % fewer cycles** per held-out rendering task, better in **5 of 5** rounds, but below the **2 %** threshold set in advance, so the pre-registered verdict is **"within noise"** |
 | **Biggest wins** | **structuredClone +20 %** · **WebP decode +14 %** · **Canvas blur +4.6 %** · **CPU time −2 to 3 %** per task |
 | **Measured losses** | **gzip −4.9 %** · **branch mispredicts +3 %** on native probes |
+| **256- or 512-bit vectors?** | **Measured on this CPU:** 512-bit is **never more than 0.5 % slower, and up to 38 % faster** on long loops, and uses **up to 34 % less core energy**. The browser-level effect is estimated at **≤ 1.5 %**, so it is the change for the next build |
 | **vs the official Thorium 138** | **+30 % rendering throughput** · **+7.5 % Speedometer** · **P95 input latency 674 vs 898 ms**, but **slower startup** (≈ 500 ms vs 300–380 ms) |
 | **Honesty clause** | The Thorium 138 comparison mixes **21 Chromium versions** and a different compiler, ISA target and profile: it shows **what you gain by switching**, never **what PGO did** |
 
@@ -84,7 +85,7 @@
 
 | Layer | Setting |
 |---|---|
-| **CPU target** | `-march=znver5 -mprefer-vector-width=256` through a new **`znver5` profile** in Thorium's GN SIMD policy (AVX-512 F/CD/VL/BW/DQ). The 12 runtime-dispatched targets keep their own `/arch`. |
+| **CPU target** | `-march=znver5 -mprefer-vector-width=256` through a new **`znver5` profile** in Thorium's GN SIMD policy (AVX-512 F/CD/VL/BW/DQ). The 12 runtime-dispatched targets keep their own `/arch`. **256 vs 512: [measured below](#-256-bit-or-512-bit-vectors)** |
 | **Optimisation** | Upstream levels: `/O2` + `/clang:-O2` by default; `-O3` only where Chromium opts in (`optimize_speed`: V8, zlib, Opus, PartitionAlloc …). **No global `-O3`.** |
 | **ThinLTO** | `use_thin_lto`, `thin_lto_enable_optimizations`, `/opt:lldlto=2`, `-opt:lldltocgo=3`, plus Thorium's link flags (`import-hot-multiplier=15`, `enable-gvn-hoist/sink`, `machine-sink-split`, `phi-node-folding-threshold=4`, `x86-cmov-converter` …), kept as shipped |
 | **Removed** | **Intel Jcc-erratum padding** (`-x86-align-branch-boundary=32`, `-x86-align-branch=jcc+jmp+indirect`). Zen 5 is not affected, and the padding only inflates hot code. → [patch](build/patches/chromium-znver5-no-jcc-padding.patch) |
@@ -109,6 +110,70 @@ symbol_level = 0                       v8_enable_wasm_simd256_revec = true
 </details>
 
 **Build times on the laptop itself:** instrumented build **2 h 46 m** · final ThinLTO+PGO build **3 h 49 m** at `-j14`.
+
+---
+
+## 🧮 256-bit or 512-bit vectors?
+
+> **This build auto-vectorizes at 256 bits.** The `znver5` profile passes `-mprefer-vector-width=256`. **LLVM's own `znver5` default is 512**: without the flag, clang 24 emits exactly the 512-bit code.
+> **Strix Point has a 256-bit vector datapath.** It supports the full AVX-512 ISA, but each 512-bit instruction is **one macro-op that passes twice through a 256-bit pipe** ("double pumping"). Peak throughput is identical at either width: **2 FMA pipes × 8 lanes × 2 = 32 FP32 FLOP/cycle**.
+
+**The math:**
+- A loop's cost per element is **T = max(dispatch, vector pipes, loads, stores)**.
+- Double pumping leaves the pipe, load and store terms unchanged but **halves instructions per element**.
+- **Prediction:** 512-bit wins on speed only where a loop is front-end bound, and saves energy wherever the same work takes fewer instructions. It loses on short trip counts, because the main loop needs **≥ 64** elements instead of **≥ 32**.
+- The model was **committed before measuring** ([`model.py`](research/simd-width/model.py), commit `cb64ba2`). The measurement then ran the same source compiled both ways, with clang 24, alternating A/B on one **Zen 5** and one **Zen 5c** core, and read **per-core RAPL energy**.
+
+<p align="center"><img src="docs/charts/9-vector-width-speed.svg" width="100%" alt="512-bit vs 256-bit speed per kernel and cache level"></p>
+
+| | 🔮 **Predicted** | 📏 **Measured** (Zen 5 / Zen 5c) |
+|---|---|---|
+| **Long loops, speed** | ×1.00 – 1.12 | **×0.995 – 1.38**, never more than **0.5 % slower** |
+| **Core energy per element** | −9 to −20 % | **0 to −34 %**, at the same clock (**5.12 / 3.28 GHz** at both widths) |
+| **AVX-512 clock penalty** | none on AMD | **none** |
+| **L2 / DRAM-bound loops** | ×1.00 | ×1.00 – 1.02; **byte count ×1.22 – 1.35**, because it stays compute-bound even when streaming from DRAM |
+| **Short loops (n ≤ 128)** | sawtooth 0.67 – 1.38 | **0.79 – 1.31**; 512-bit is **slower at 29 %** of lengths and faster at 45 % |
+| **Code size** | larger EVEX encodings | **+10 %** for these kernels |
+
+<details>
+<summary><b>Energy and short-loop charts</b>, and where the model was wrong</summary>
+<br>
+<p align="center"><img src="docs/charts/10-vector-width-energy.svg" width="100%" alt="512-bit vs 256-bit core energy per element"></p>
+<p align="center"><img src="docs/charts/11-vector-width-short-loops.svg" width="100%" alt="512-bit vs 256-bit speed by trip count"></p>
+
+**Where the model was wrong:**
+- **saxpy in L1:** predicted ×1.00, measured **×1.17**. The 256-bit loop ran slower than its store bound.
+- **Byte count:** predicted ×1.12, measured **×1.38**.
+- **Integer reduction:** predicted ×1.12, measured **×1.01**.
+- **Energy:** the model assumed the front end (fetch, decode, rename, retire) takes 19 % of core power. The measured savings imply about **40 %**.
+
+**Where it was right:**
+- no clock penalty
+- parity for memory-bound loops in 3 of 4 kernels
+- the shape of the short-loop sawtooth (correlation 0.62)
+
+Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-width).
+</details>
+
+**What this means for the browser:**
+- Only **compiler-vectorized** loops follow this flag. The hand-written SIMD in Skia, libyuv, dav1d and BoringSSL does not.
+- **Estimate (Amdahl's law):** if 1–5 % of browser cycles run in such loops, switching to 512-bit would give **+0.1 to +1.5 % speed** and **−0.3 to −1.5 % core energy**. That is below this benchmark's 1–2 % detection floor.
+- **Verdict:** 512-bit is the better default on this chip, but the gain stays small. The 256-bit cap is an Intel-era precaution against AVX-512 clock penalties, which AMD does not have. **Next build: drop the flag (LLVM's default is 512) and confirm with the 5-round A/B benchmark.**
+
+### 🔁 Loop unrolling
+
+- **No unroll flags were set.** LLVM's cost model and the PGO profile decide. For these loops LLVM **interleaves 4×** at both widths:
+  - **128 B (2 cache lines) per iteration** at 256-bit
+  - **256 B (4 lines)** at 512-bit
+
+  PGO lets LLVM unroll hot loops more and leave cold loops alone.
+- **Latency hiding (Little's law):** independent chains needed = latency × throughput. For an FP32 FMA reduction (FMA latency of 4 cycles assumed):
+  - 256-bit: 4 × 2 per cycle = **8 chains**, so 4× interleave reaches **50 % of peak**.
+  - 512-bit: 4 × 1 per cycle = **4 chains**, so 4× interleave reaches **100 %**.
+  - AVX-512 provides 32 vector registers, so even 8 chains fit.
+- **Cache size limits blocking, not unrolling.** One 4× iteration uses **256 B, 0.5 % of the 48 KB L1D**. Blocking means keeping a multi-pass working set within about **32 KB of L1D** or about **0.75 MB of the 1 MB L2**.
+- **The instruction cache is the real constraint.** The browser already runs at **3–6 I-cache misses per 1,000 instructions**, so unrolling more everywhere would cost more than it gains.
+- **Ideal for HX 370: 512-bit × 4× interleave**, which is LLVM's `znver5` default, with no global unroll increase.
 
 ---
 
@@ -175,6 +240,7 @@ build/
 training/      profile manifest + hashes, 21 gates (and the original thresholds), coverage, scenario mix
 benchmark/     the A/B harness (git history kept): bench/, collectors/, workloads/, tests/, results/
 docs/          TRAINING_REPORT.md · BUILD_REPORT.md · BUILD_DECISIONS.md (D1–D19) · charts/
+research/      simd-width/: 256- vs 512-bit study (kernels, pre-registered model, microbenchmark, RAPL energy)
 tools/         make_charts.py: regenerates every chart from benchmark/results/results.json
 ```
 
