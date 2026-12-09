@@ -13,26 +13,26 @@
 <line x1="516.7" y1="60" x2="516.7" y2="430" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
 <text x="202" y="91" font-size="11" fill="#191919" text-anchor="end">startup fresh</text>
 <rect x="210" y="64" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, startup fresh: 100 index (A = 100)</title></rect><text x="520.7" y="75" font-size="10" fill="#191919">100</text>
-<rect x="210" y="80" width="298.7" height="14" rx="2" fill="#f47230"><title>arm B, startup fresh: 97.39 index (A = 100)</title></rect><text x="512.7" y="91" font-size="10" fill="#191919">97.4</text>
-<rect x="210" y="96" width="232.6" height="14" rx="2" fill="#00b894"><title>arm C, startup fresh: 75.84 index (A = 100)</title></rect><text x="446.6" y="107" font-size="10" fill="#191919">75.8</text>
+<rect x="210" y="80" width="317.1" height="14" rx="2" fill="#f47230"><title>arm B, startup fresh: 103.4 index (A = 100)</title></rect><text x="531.1" y="91" font-size="10" fill="#191919">103</text>
+<rect x="210" y="96" width="231.3" height="14" rx="2" fill="#00b894"><title>arm C, startup fresh: 75.42 index (A = 100)</title></rect><text x="445.3" y="107" font-size="10" fill="#191919">75.4</text>
 <text x="202" y="151" font-size="11" fill="#191919" text-anchor="end">startup warm</text>
 <rect x="210" y="124" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, startup warm: 100 index (A = 100)</title></rect><text x="520.7" y="135" font-size="10" fill="#191919">100</text>
-<rect x="210" y="140" width="320.6" height="14" rx="2" fill="#f47230"><title>arm B, startup warm: 104.5 index (A = 100)</title></rect><text x="534.6" y="151" font-size="10" fill="#191919">105</text>
-<rect x="210" y="156" width="195.0" height="14" rx="2" fill="#00b894"><title>arm C, startup warm: 63.57 index (A = 100)</title></rect><text x="409.0" y="167" font-size="10" fill="#191919">63.6</text>
+<rect x="210" y="140" width="298.4" height="14" rx="2" fill="#f47230"><title>arm B, startup warm: 97.32 index (A = 100)</title></rect><text x="512.4" y="151" font-size="10" fill="#191919">97.3</text>
+<rect x="210" y="156" width="177.4" height="14" rx="2" fill="#00b894"><title>arm C, startup warm: 57.86 index (A = 100)</title></rect><text x="391.4" y="167" font-size="10" fill="#191919">57.9</text>
 <text x="202" y="211" font-size="11" fill="#191919" text-anchor="end">P95 scroll frame</text>
 <rect x="210" y="184" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, P95 scroll frame: 100 index (A = 100)</title></rect><text x="520.7" y="195" font-size="10" fill="#191919">100</text>
 <rect x="210" y="200" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, P95 scroll frame: 100 index (A = 100)</title></rect><text x="520.7" y="211" font-size="10" fill="#191919">100</text>
 <rect x="210" y="216" width="306.7" height="14" rx="2" fill="#00b894"><title>arm C, P95 scroll frame: 100 index (A = 100)</title></rect><text x="520.7" y="227" font-size="10" fill="#191919">100</text>
 <text x="202" y="271" font-size="11" fill="#191919" text-anchor="end">P95 INP</text>
 <rect x="210" y="244" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, P95 INP: 100 index (A = 100)</title></rect><text x="520.7" y="255" font-size="10" fill="#191919">100</text>
-<rect x="210" y="260" width="279.4" height="14" rx="2" fill="#f47230"><title>arm B, P95 INP: 91.1 index (A = 100)</title></rect><text x="493.4" y="271" font-size="10" fill="#191919">91.1</text>
-<rect x="210" y="276" width="382.1" height="14" rx="2" fill="#00b894"><title>arm C, P95 INP: 124.6 index (A = 100)</title></rect><text x="596.1" y="287" font-size="10" fill="#191919">125</text>
+<rect x="210" y="260" width="292.4" height="14" rx="2" fill="#f47230"><title>arm B, P95 INP: 95.36 index (A = 100)</title></rect><text x="506.4" y="271" font-size="10" fill="#191919">95.4</text>
+<rect x="210" y="276" width="389.2" height="14" rx="2" fill="#00b894"><title>arm C, P95 INP: 126.9 index (A = 100)</title></rect><text x="603.2" y="287" font-size="10" fill="#191919">127</text>
 <text x="202" y="331" font-size="11" fill="#191919" text-anchor="end">render throughput</text>
 <rect x="210" y="304" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, render throughput: 100 index (A = 100)</title></rect><text x="520.7" y="315" font-size="10" fill="#191919">100</text>
-<rect x="210" y="320" width="321.6" height="14" rx="2" fill="#f47230"><title>arm B, render throughput: 104.9 index (A = 100)</title></rect><text x="535.6" y="331" font-size="10" fill="#191919">105</text>
-<rect x="210" y="336" width="246.6" height="14" rx="2" fill="#00b894"><title>arm C, render throughput: 80.41 index (A = 100)</title></rect><text x="460.6" y="347" font-size="10" fill="#191919">80.4</text>
+<rect x="210" y="320" width="309.9" height="14" rx="2" fill="#f47230"><title>arm B, render throughput: 101 index (A = 100)</title></rect><text x="523.9" y="331" font-size="10" fill="#191919">101</text>
+<rect x="210" y="336" width="239.0" height="14" rx="2" fill="#00b894"><title>arm C, render throughput: 77.95 index (A = 100)</title></rect><text x="453.0" y="347" font-size="10" fill="#191919">78</text>
 <text x="202" y="391" font-size="11" fill="#191919" text-anchor="end">Speedometer 3.1</text>
 <rect x="210" y="364" width="306.7" height="14" rx="2" fill="#257de0"><title>arm A, Speedometer 3.1: 100 index (A = 100)</title></rect><text x="520.7" y="375" font-size="10" fill="#191919">100</text>
-<rect x="210" y="380" width="312.5" height="14" rx="2" fill="#f47230"><title>arm B, Speedometer 3.1: 101.9 index (A = 100)</title></rect><text x="526.5" y="391" font-size="10" fill="#191919">102</text>
-<rect x="210" y="396" width="290.2" height="14" rx="2" fill="#00b894"><title>arm C, Speedometer 3.1: 94.62 index (A = 100)</title></rect><text x="504.2" y="407" font-size="10" fill="#191919">94.6</text>
+<rect x="210" y="380" width="309.1" height="14" rx="2" fill="#f47230"><title>arm B, Speedometer 3.1: 100.8 index (A = 100)</title></rect><text x="523.1" y="391" font-size="10" fill="#191919">101</text>
+<rect x="210" y="396" width="287.3" height="14" rx="2" fill="#00b894"><title>arm C, Speedometer 3.1: 93.68 index (A = 100)</title></rect><text x="501.3" y="407" font-size="10" fill="#191919">93.7</text>
 </svg>

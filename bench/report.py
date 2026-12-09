@@ -406,34 +406,48 @@ def export_raw_summaries(run_dir: Path, data: Path):
 
 
 def deviation_lines(run_dir: Path, res) -> list[str]:
-    """Facts recorded by the harness that a reader must see: non-loopback traffic, power, focus."""
+    """Facts recorded by the harness that a reader must see: non-loopback traffic, power, focus.
+    One line per arm (all rounds); a separate bold line for any arm-round with internet traffic."""
     rawp = Path(run_dir) / "raw.json"
     if not rawp.exists():
         return []
     raw = json.loads(rawp.read_text(encoding="utf-8"))
+    rounds = raw.get("rounds", [])
     out = []
-    for rr in raw.get("rounds", []):
-        for arm, rec in rr["arms"].items():
+    for arm in sorted({a for rr in rounds for a in rr["arms"]}):
+        n_tcp, ac_all, flagged, focus, vis, secs = 0, True, True, [], 0, []
+        for rr in rounds:
+            rec = rr["arms"].get(arm)
+            if not rec:
+                continue
             tcp = (rec.get("sysmon") or {}).get("non_loopback_tcp") or []
             phases = (rec.get("windows") or {}).get("phase") or []
 
             def where(q):
                 return next((f"phase {n}" for a, b, n in phases if a <= q <= b), "between phases")
             if tcp:
+                n_tcp += len(tcp)
                 by = {}
                 for t in tcp:
                     k = where(t["first_qpc"])
                     by[k] = by.get(k, 0) + 1
                 hosts = sorted({f"{t['remote']}:{t['port']}" for t in tcp})
-                out.append(f"- **Arm {arm}: {len(tcp)} outgoing non-loopback TCP connections from browser processes** "
-                           f"(first seen: {', '.join(f'{k} ×{v}' for k, v in sorted(by.items()))}; remotes "
-                           f"{', '.join(hosts)}). These are the browser's own background requests, not workload "
-                           "requests (every workload was served from 127.0.0.1), and they breach the rule of no web "
-                           "request during measured phases.")
-            cond = rec.get("conditions") or {}
-            pw = ", ".join(f"{k} {(v or {}).get('power', {}).get('ac_online')}" for k, v in cond.items())
-            sup = (res["arms"].get(arm, {}).get("rounds") or [{}])[0].get("supplementary", {})
-            out.append(f"- Arm {arm}: AC online ({pw}); phase seconds {sup.get('phase_seconds')}; window lost "
-                       f"focus {sup.get('focus_lost')} times (visibility failures: "
-                       f"{len(sup.get('visibility_failures') or [])}).")
+                out.append(f"- **Arm {arm}, round {rr['round']}: {len(tcp)} outgoing non-loopback TCP connections from "
+                           f"browser processes** (first seen: {', '.join(f'{k} ×{v}' for k, v in sorted(by.items()))}; "
+                           f"remotes {', '.join(hosts)}). These are the browser's own background requests, not "
+                           "workload requests (every workload was served from 127.0.0.1), and they breach the rule of "
+                           "no web request during measured phases.")
+            flagged &= any("proxy-server" in f for f in rec.get("argv_flags") or [])
+            ac_all &= all((v or {}).get("power", {}).get("ac_online") for v in (rec.get("conditions") or {}).values())
+            rres = next((x for x in res["arms"].get(arm, {}).get("rounds", []) if x["round"] == rr["round"]), {})
+            sup = rres.get("supplementary", {})
+            focus.append(sup.get("focus_lost"))
+            vis += len(sup.get("visibility_failures") or [])
+            secs.append(sum((sup.get("phase_seconds") or {}).values()))
+        traffic = ("no non-loopback TCP connection in any round (no-internet proxy flag in effect)"
+                   if not n_tcp and flagged else f"{n_tcp} non-loopback TCP connections in total")
+        out.append(f"- Arm {arm} ({len(focus)} round{'s' if len(focus) != 1 else ''}): {traffic}; AC power "
+                   f"{'throughout' if ac_all else 'NOT throughout'}; active phase time "
+                   f"{', '.join(f'{x:.0f}' for x in secs)} s; window lost focus {', '.join(str(f) for f in focus)} "
+                   f"times; visibility failures {vis}.")
     return out

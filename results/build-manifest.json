@@ -18,6 +18,7 @@
    "--no-first-run",
    "--no-default-browser-check",
    "--disable-background-networking",
+   "--proxy-server=127.0.0.1:9",
    "--window-size=1600,1000",
    "--window-position=0,0"
   ],
@@ -25,27 +26,27 @@
    "start": {
     "power": {
      "ac_online": true,
-     "battery_percent": 71,
+     "battery_percent": 75,
      "energy_saver": false
     },
     "battery": {
      "PowerOnline": true,
      "Discharging": false,
      "DischargeRate": 0,
-     "RemainingCapacity": 53111,
-     "Voltage": 17056
+     "RemainingCapacity": 55946,
+     "Voltage": 16119
     },
     "thermal": [
      {
       "zone": "THRM_0",
-      "celsius": 32.1
+      "celsius": 34.1
      },
      {
       "zone": "TZ01_0",
       "celsius": 20.1
      }
     ],
-    "time": "2026-12-09T14:45:19+01:00"
+    "time": "2026-12-09T16:55:38+01:00"
    },
    "end": {
     "power": {
@@ -58,19 +59,19 @@
      "Discharging": false,
      "DischargeRate": 0,
      "RemainingCapacity": 55946,
-     "Voltage": 16310
+     "Voltage": 16119
     },
     "thermal": [
      {
       "zone": "THRM_0",
-      "celsius": 32.1
+      "celsius": 34.1
      },
      {
       "zone": "TZ01_0",
       "celsius": 20.1
      }
     ],
-    "time": "2026-12-09T14:48:31+01:00"
+    "time": "2026-12-09T16:58:45+01:00"
    }
   },
   "build": {
@@ -104,6 +105,7 @@
    "--no-first-run",
    "--no-default-browser-check",
    "--disable-background-networking",
+   "--proxy-server=127.0.0.1:9",
    "--window-size=1600,1000",
    "--window-position=0,0"
   ],
@@ -119,19 +121,19 @@
      "Discharging": false,
      "DischargeRate": 0,
      "RemainingCapacity": 55946,
-     "Voltage": 16192
+     "Voltage": 16121
     },
     "thermal": [
      {
       "zone": "THRM_0",
-      "celsius": 32.1
+      "celsius": 34.1
      },
      {
       "zone": "TZ01_0",
       "celsius": 20.1
      }
     ],
-    "time": "2026-12-09T14:50:31+01:00"
+    "time": "2026-12-09T16:45:15+01:00"
    },
    "end": {
     "power": {
@@ -144,19 +146,19 @@
      "Discharging": false,
      "DischargeRate": 0,
      "RemainingCapacity": 55946,
-     "Voltage": 16162
+     "Voltage": 16124
     },
     "thermal": [
      {
       "zone": "THRM_0",
-      "celsius": 32.1
+      "celsius": 34.1
      },
      {
       "zone": "TZ01_0",
       "celsius": 20.1
      }
     ],
-    "time": "2026-12-09T14:53:39+01:00"
+    "time": "2026-12-09T16:48:21+01:00"
    }
   },
   "build": {
@@ -190,6 +192,7 @@
    "--no-first-run",
    "--no-default-browser-check",
    "--disable-background-networking",
+   "--proxy-server=127.0.0.1:9",
    "--window-size=1600,1000",
    "--window-position=0,0"
   ],
@@ -205,19 +208,19 @@
      "Discharging": false,
      "DischargeRate": 0,
      "RemainingCapacity": 55946,
-     "Voltage": 16155
+     "Voltage": 16120
     },
     "thermal": [
      {
       "zone": "THRM_0",
-      "celsius": 32.1
+      "celsius": 34.1
      },
      {
       "zone": "TZ01_0",
       "celsius": 20.1
      }
     ],
-    "time": "2026-12-09T14:55:40+01:00"
+    "time": "2026-12-09T16:50:22+01:00"
    },
    "end": {
     "power": {
@@ -230,19 +233,19 @@
      "Discharging": false,
      "DischargeRate": 0,
      "RemainingCapacity": 55946,
-     "Voltage": 16144
+     "Voltage": 16120
     },
     "thermal": [
      {
       "zone": "THRM_0",
-      "celsius": 32.1
+      "celsius": 34.1
      },
      {
       "zone": "TZ01_0",
       "celsius": 20.1
      }
     ],
-    "time": "2026-12-09T14:58:56+01:00"
+    "time": "2026-12-09T16:53:37+01:00"
    }
   },
   "build": {
