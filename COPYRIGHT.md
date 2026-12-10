@@ -14,6 +14,7 @@ This repository is **source-available for non-commercial use**. You may read, ru
 ## Third-party material
 
 - **Patches** (`build/patches/`) modify files of [Chromium](https://www.chromium.org/) (© The Chromium Authors) and [Thorium](https://github.com/Alex313031/thorium) (© Alex313031 and contributors). The unchanged upstream lines and context stay under their original **BSD-3-Clause** licences. Only the changes are covered by this repository's licence.
+- **The CPU suite** (`research/cpu-suite/`) builds programs from a Chromium checkout (SQLite, LZMA SDK, zstd, brotli, zlib, HarfBuzz, libxml2, libxslt, dav1d, OpenH264, libjpeg-turbo, libyuv, Eigen, Opus, skcms, Ooura FFT, PFFFT). Their code is not included here and keeps its own licences. Only the drivers, build and analysis scripts are covered by this repository's licence.
 - **Measured results** are facts, and anyone may cite them. The licences cover how they are expressed: the code, text, tables and charts.
 - **Trademarks:** Chromium, Chrome, Thorium, AMD, Ryzen, Zen and Windows belong to their owners. This project is not affiliated with or endorsed by any of them.
 - **No binaries, PGO profiles or Widevine components** are distributed here.

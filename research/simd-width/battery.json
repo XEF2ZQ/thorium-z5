@@ -1,0 +1,123 @@
+{
+ "battery": {
+  "design_wh": 90.005,
+  "full_charge_wh": 75.062,
+  "health_pct": 83.39758902283207,
+  "active_runtime_min": 591.75,
+  "avg_active_drain_w": 7.610849176172369
+ },
+ "browser": [
+  {
+   "metric": "idle_power_w",
+   "scenario": "Idle, browser open",
+   "unit": "W",
+   "b256": 7.67816211024765,
+   "w512": 7.553352159401402,
+   "soc_saving_pct": 2.2219383637351475,
+   "ci95_pct": [
+    -1.645506549378623,
+    3.4381407279778267
+   ],
+   "quality": "within noise",
+   "dt_min_bound": 13.447106689754794,
+   "dt_min_ci_bound": [
+    -9.579651217752259,
+    21.06960026576829
+   ],
+   "dt_min_typical": 6.648017559998092,
+   "soc_only_hours": {
+    "b256": 9.776037406115533,
+    "w512": 9.937574525314945
+   }
+  },
+  {
+   "metric": "energy_j_per_s_E",
+   "scenario": "Video playback (1080p + 2160p, hardware decode)",
+   "unit": "W",
+   "b256": 8.973483258095566,
+   "w512": 8.924133620568844,
+   "soc_saving_pct": 0.809074157050089,
+   "ci95_pct": [
+    -1.5635775623945372,
+    1.5766239145340823
+   ],
+   "quality": "within noise",
+   "dt_min_bound": 4.82674829744438,
+   "dt_min_ci_bound": [
+    -9.11002787370848,
+    9.479122120495047
+   ],
+   "dt_min_typical": 2.403571500098711,
+   "soc_only_hours": {
+    "b256": 8.364867670787891,
+    "w512": 8.411124619088277
+   }
+  },
+  {
+   "metric": "energy_j_per_task_C",
+   "scenario": "Page rendering (held-out pages)",
+   "unit": "J per task",
+   "b256": 94.25493652666918,
+   "w512": 94.27395192431285,
+   "soc_saving_pct": 0.2720279444827822,
+   "ci95_pct": [
+    -0.5728710487831018,
+    16.112955920470462
+   ],
+   "quality": "within noise",
+   "dt_min_bound": 1.614116208620738,
+   "dt_min_ci_bound": [
+    -3.3706549249545588,
+    113.66286380169554
+   ],
+   "dt_min_typical": 0.8059588974494858,
+   "tasks_per_charge_soc_only": {
+    "b256": 2866.939493652315,
+    "w512": 2866.3612215699486
+   }
+  },
+  {
+   "metric": "energy_j_per_task_B",
+   "scenario": "Speedometer 3.1 (JavaScript-heavy browsing)",
+   "unit": "J per iteration",
+   "b256": 35.08264679549029,
+   "w512": 35.42534670831325,
+   "soc_saving_pct": -0.2836965111120835,
+   "ci95_pct": [
+    -0.9768359691350614,
+    5.819272562671992
+   ],
+   "quality": "within noise",
+   "dt_min_bound": -1.6740249541157821,
+   "dt_min_ci_bound": [
+    -5.7245077961480115,
+    36.56326121766945
+   ],
+   "dt_min_typical": -0.8381980828941876,
+   "tasks_per_charge_soc_only": {
+    "b256": 7702.474718490622,
+    "w512": 7627.962041556727
+   }
+  }
+ ],
+ "suite": {
+  "programs": 17,
+  "soc_saving_rate_pct": 0.3224130648514123,
+  "core_saving_speed_zen5_pct": 0.2172770211521735,
+  "dt_min_bound_rate": 1.9140504600091504,
+  "w256": {
+   "pass_kj": 15.333643555452117,
+   "pass_s": 347.1942398,
+   "avg_pkg_w": 44.164452625380555,
+   "passes_per_charge_soc_only": 17.622895629650785,
+   "hours_to_empty_soc_only": 1.6996021808920405
+  },
+  "w512": {
+   "pass_kj": 15.324723919694778,
+   "pass_s": 347.9309391,
+   "avg_pkg_w": 44.04530381614108,
+   "passes_per_charge_soc_only": 17.63315289828608,
+   "hours_to_empty_soc_only": 1.704199846442934
+  }
+ }
+}

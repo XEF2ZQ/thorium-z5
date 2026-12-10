@@ -1,0 +1,8 @@
+{"type": "meta", "mode": "calibrate", "reps": 1, "scale": {"sqlite": 11, "lzma": 2, "zstd": 3, "brotli": 2, "zlib": 4, "xslt": 5, "h264enc": 4, "av1dec": 3, "jpeg": 10, "harfbuzz": 3, "libyuv": 150, "eigen_cg": 5, "eigen_dense": 70, "fft2d": 70, "pffft": 190, "opus": 10, "skcms": 9}, "ac": true, "copies": 24, "cores": {"Zen 5": [2, "RAPL_Package0_Core1_CORE"], "Zen 5c": [12, "RAPL_Package0_Core10_CORE"]}, "started": "2026-12-10T14:24:47"}
+{"type": "calibrate", "bench": "sqlite", "seconds": 6.631905, "checksum": "c7b437b376ffb7c0", "scale": 11, "cpu": 2}
+{"type": "calibrate", "bench": "zstd", "seconds": 4.95278, "checksum": "9be475b6d3a0f302", "scale": 3, "cpu": 2}
+{"type": "calibrate", "bench": "av1dec", "seconds": 5.225301, "checksum": "fd581e6e6fbaaae3", "scale": 3, "cpu": 2}
+{"type": "calibrate", "bench": "jpeg", "seconds": 4.511563, "checksum": "308b06eb277a5205", "scale": 10, "cpu": 2}
+{"type": "calibrate", "bench": "libyuv", "seconds": 4.653085, "checksum": "d8d931acbb7396d5", "scale": 150, "cpu": 2}
+{"type": "calibrate", "bench": "opus", "seconds": 4.43892, "checksum": "9cb7ca1641e7f282", "scale": 10, "cpu": 2}
+{"type": "calibrate", "bench": "skcms", "seconds": 4.990306, "checksum": "44f30f154d6cb408", "scale": 9, "cpu": 2}

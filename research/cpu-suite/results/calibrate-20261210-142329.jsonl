@@ -1,0 +1,18 @@
+{"type": "meta", "mode": "calibrate", "reps": 4, "scale": {"sqlite": 6, "lzma": 2, "zstd": 2, "brotli": 2, "zlib": 4, "xslt": 5, "h264enc": 4, "av1dec": 2, "jpeg": 6, "harfbuzz": 3, "libyuv": 22, "eigen_cg": 5, "eigen_dense": 70, "fft2d": 70, "pffft": 190, "opus": 6, "skcms": 7}, "ac": true, "copies": 24, "cores": {"Zen 5": [2, "RAPL_Package0_Core1_CORE"], "Zen 5c": [12, "RAPL_Package0_Core10_CORE"]}, "started": "2026-12-10T14:23:29"}
+{"type": "calibrate", "bench": "sqlite", "seconds": 2.783589, "checksum": "c66c7a68d3a56f59", "scale": 6, "cpu": 2}
+{"type": "calibrate", "bench": "lzma", "seconds": 5.114413, "checksum": "cb10d3af2e974ee5", "scale": 2, "cpu": 2}
+{"type": "calibrate", "bench": "zstd", "seconds": 3.256666, "checksum": "8b2e73bd184490a3", "scale": 2, "cpu": 2}
+{"type": "calibrate", "bench": "brotli", "seconds": 5.589395, "checksum": "8370a592a7f2bbe5", "scale": 2, "cpu": 2}
+{"type": "calibrate", "bench": "zlib", "seconds": 4.663844, "checksum": "42159eeba2bbf995", "scale": 4, "cpu": 2}
+{"type": "calibrate", "bench": "harfbuzz", "seconds": 5.768173, "checksum": "848a69b5e3e7da81", "scale": 3, "cpu": 2}
+{"type": "calibrate", "bench": "xslt", "seconds": 5.028674, "checksum": "1e6d83dbefb21143", "scale": 5, "cpu": 2}
+{"type": "calibrate", "bench": "av1dec", "seconds": 3.786053, "checksum": "38785581209e9d22", "scale": 2, "cpu": 2}
+{"type": "calibrate", "bench": "h264enc", "seconds": 5.348284, "checksum": "3faa3883a6e3a727", "scale": 4, "cpu": 2}
+{"type": "calibrate", "bench": "jpeg", "seconds": 2.868071, "checksum": "308b06eb277a5205", "scale": 6, "cpu": 2}
+{"type": "calibrate", "bench": "libyuv", "seconds": 0.846742, "checksum": "d8d931acbb7396d5", "scale": 22, "cpu": 2}
+{"type": "calibrate", "bench": "eigen_cg", "seconds": 4.719198, "checksum": "3ddc83564ff1a7dd", "scale": 5, "cpu": 2}
+{"type": "calibrate", "bench": "eigen_dense", "seconds": 4.40776, "checksum": "709ce0d61387e7b9", "scale": 70, "cpu": 2}
+{"type": "calibrate", "bench": "opus", "seconds": 2.850731, "checksum": "9cb7ca1641e7f282", "scale": 6, "cpu": 2}
+{"type": "calibrate", "bench": "skcms", "seconds": 3.91379, "checksum": "44f30f154d6cb408", "scale": 7, "cpu": 2}
+{"type": "calibrate", "bench": "fft2d", "seconds": 3.997096, "checksum": "bf4e712a9b011da3", "scale": 70, "cpu": 2}
+{"type": "calibrate", "bench": "pffft", "seconds": 4.712007, "checksum": "1669b26a79a3db92", "scale": 190, "cpu": 2}

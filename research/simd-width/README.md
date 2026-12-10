@@ -21,6 +21,8 @@
 | 5. Driver: pins one logical CPU, alternates the 256- and 512-bit builds in ABBA order (5 reps × 1 s per run), and estimates the clock with a dependent-add chain | `simdbench.c` |
 | 6. Per-core RAPL energy from Windows Energy Meter (`RAPL_Package0_CoreN_CORE`, no elevation needed), integrated over each run window | `run.py` → `results.json` |
 | 7. Paired medians, charts | `analyze.py` → `summary.json`, `docs/charts/9–11` |
+| 8. Loop anatomy: loop bounds parsed from the listings, iterations per call vs the measured short-loop sweep (r = 0.69) | `epilogue.py` → `epilogue.json`, `docs/charts/18–19` |
+| 9. Battery discharge: measured SoC energy changes of the browser A/B and the CPU suite applied to this laptop's battery | `battery.py` → `battery.json` |
 
 Cores used: logical CPU 2 (Zen 5, RAPL Core1) and CPU 12 (Zen 5c, RAPL Core10). The core-to-channel mapping is detected from the data. Machine: AC power, Windows 11 26300, Balanced power scheme.
 

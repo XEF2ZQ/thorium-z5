@@ -1,0 +1,1146 @@
+[
+ {
+  "loop": "third_party/dav1d/libdav1d/include/common/bitdepth.h:67:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_apply_tmpl.c:89:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:127:17",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:172:17",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:194:13",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:50:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:82:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:87:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:90:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/cdef_tmpl.c:96:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/decode.c:311:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/decode.c:3212:17",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/decode.c:512:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/decode.c:543:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/fg_apply_tmpl.c:72:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/fg_apply_tmpl.c:90:13",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:114:9",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:192:5",
+  "w256": [
+   2,
+   1
+  ],
+  "w512": [
+   2,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:208:13",
+  "w256": [
+   2,
+   1
+  ],
+  "w512": [
+   2,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:213:9",
+  "w256": [
+   2,
+   1
+  ],
+  "w512": [
+   2,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:303:5",
+  "w256": [
+   2,
+   1
+  ],
+  "w512": [
+   2,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:318:13",
+  "w256": [
+   2,
+   1
+  ],
+  "w512": [
+   2,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:323:9",
+  "w256": [
+   2,
+   1
+  ],
+  "w512": [
+   2,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/filmgrain_tmpl.c:71:9",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_prepare_tmpl.c:137:13",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_prepare_tmpl.c:152:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:115:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:154:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:156:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:253:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:299:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:48:13",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:592:17",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:64:9",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:669:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:691:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:699:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:77:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/ipred_tmpl.c:88:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/itx_tmpl.c:101:13",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/itx_tmpl.c:109:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/itx_tmpl.c:117:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   2
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/itx_tmpl.c:67:13",
+  "w256": [
+   16,
+   2
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/itx_tmpl.c:98:13",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/lf_mask.c:150:5",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/lf_mask.c:186:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/lf_mask.c:199:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/lf_mask.c:278:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/lf_mask.c:395:5",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:131:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:146:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:172:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:216:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:422:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:442:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:589:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:600:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/looprestoration_tmpl.c:612:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:149:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:159:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:168:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:179:13",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:235:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:262:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:272:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:284:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:295:13",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:351:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:450:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:460:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:469:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:481:13",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:524:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:547:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:557:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:566:17",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:577:13",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:620:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:636:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:653:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:671:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:687:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:69:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:701:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:716:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/mc_tmpl.c:738:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/msac.c:158:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/msac.c:160:9",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/pal.c:50:9",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/recon_tmpl.c:2244:21",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/recon_tmpl.c:801:13",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:414:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:597:17",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:607:13",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:621:9",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:670:9",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:676:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/refmvs.c:734:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/warpmv.c:167:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/wedge.c:105:9",
+  "w256": [
+   32,
+   2
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/wedge.c:115:13",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/wedge.c:137:9",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/wedge.c:200:9",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/dav1d/libdav1d/src/wedge.c:99:9",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ }
+]

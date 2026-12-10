@@ -1,0 +1,200 @@
+[
+ {
+  "loop": "third_party/pffft/src/pffft.c:1058:11",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:1245:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:1777:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:1782:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:1787:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:1841:5",
+  "w256": [
+   8,
+   2
+  ],
+  "w512": [
+   16,
+   2
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:1863:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:278:7",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:305:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:337:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:358:7",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:478:7",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:509:7",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:544:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:579:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:589:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:639:7",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/pffft/src/pffft.c:890:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ }
+]

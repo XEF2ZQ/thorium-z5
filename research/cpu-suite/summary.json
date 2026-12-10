@@ -1,0 +1,1492 @@
+{
+ "rule": "measured = all paired ratios on one side of 1.00 and |median - 1| >= 1%",
+ "checks": {
+  "runs": 408,
+  "checksum_mismatches": 0,
+  "not_on_ac": 0,
+  "prediction_hits": 14,
+  "benchmarks": 17
+ },
+ "suite": {
+  "int": {
+   "speed Zen 5": 1.004221065646677,
+   "speed Zen 5c": 0.9960708957724005,
+   "rate": 1.0017231878716313,
+   "core energy Zen 5": 1.003244241708181,
+   "core energy Zen 5c": 1.0037879605314832,
+   "rate pkg energy": 1.0061570780858362,
+   "prediction": 1.0058683238814656
+  },
+  "fp": {
+   "speed Zen 5": 0.9922077912588698,
+   "speed Zen 5c": 0.9910455853672558,
+   "rate": 0.9932984118567064,
+   "core energy Zen 5": 1.0002247559388762,
+   "core energy Zen 5c": 0.9978025093548318,
+   "rate pkg energy": 0.9978986378028826,
+   "prediction": 1.0131765763442264
+  },
+  "all": {
+   "speed Zen 5": 0.9999645677752901,
+   "speed Zen 5c": 0.9942943537397348,
+   "rate": 0.998741609264871,
+   "core energy Zen 5": 1.0021775014217464,
+   "core energy Zen 5c": 1.0016713595788973,
+   "rate pkg energy": 1.0032345592902563,
+   "prediction": 1.0084416679716883
+  }
+ },
+ "benchmarks": {
+  "sqlite": {
+   "group": "int",
+   "like": "database engine (no SPEC counterpart)",
+   "prediction": {
+    "central": 0.99,
+    "range": [
+     0.97,
+     1.01
+    ],
+    "why": "branchy B-tree and VDBE code; vector loops are short copies and compares"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 2821,
+     "xmm": 6593,
+     "total": 270794
+    },
+    "w512": {
+     "zmm": 3883,
+     "ymm": 1255,
+     "xmm": 5836,
+     "total": 272889
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.0140256184525636,
+    "min": 0.9895423813987777,
+    "max": 1.0217845818440054,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 1.0076945383762475,
+    "min": 1.002470874626522,
+    "max": 1.0213751367948956,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 6.788983,
+    "512": 6.7413975
+   },
+   "speed Zen 5c": {
+    "median": 0.9943089237428724,
+    "min": 0.967717959470811,
+    "max": 1.0013372862295018,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.001192764296433,
+    "min": 0.9882546027829188,
+    "max": 1.0080299984884549,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 9.813079,
+    "512": 9.977280499999999
+   },
+   "rate": {
+    "median": 1.0051116484022842,
+    "min": 0.994950635381635,
+    "max": 1.0422145860800993,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.0061115532659817,
+    "min": 0.9984758265464317,
+    "max": 1.0610870257238074,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 18.69904235,
+    "512": 18.64704515
+   },
+   "prediction_hit": false
+  },
+  "lzma": {
+   "group": "int",
+   "like": "557.xz (LZMA)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.99,
+     1.01
+    ],
+    "why": "binary-tree match finder and range coder: serial, pointer-chasing"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 777,
+     "xmm": 951,
+     "total": 45364
+    },
+    "w512": {
+     "zmm": 376,
+     "ymm": 318,
+     "xmm": 952,
+     "total": 45296
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9938668758878499,
+    "min": 0.9842168567724381,
+    "max": 1.002329380063752,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9931475390697966,
+    "min": 0.9646941967104085,
+    "max": 1.0145301190065268,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.295384,
+    "512": 5.3140655
+   },
+   "speed Zen 5c": {
+    "median": 1.024461646723176,
+    "min": 0.990624917305569,
+    "max": 1.0414488821627024,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0251301947589475,
+    "min": 0.9819837173160885,
+    "max": 1.0405678407995151,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 8.275041000000002,
+    "512": 8.077080500000001
+   },
+   "rate": {
+    "median": 0.9990099341516628,
+    "min": 0.9980741701683705,
+    "max": 1.0050975702481901,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.0037200573552554,
+    "min": 0.9939439713228381,
+    "max": 1.0105290740974242,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 15.9675576,
+    "512": 15.9669404
+   },
+   "prediction_hit": true
+  },
+  "zstd": {
+   "group": "int",
+   "like": "compression (557.xz domain)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.97,
+     1.03
+    ],
+    "why": "hash-chain matching and fixed 16/32-byte copies; histograms may vectorize"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 3850,
+     "xmm": 3930,
+     "total": 174674
+    },
+    "w512": {
+     "zmm": 3962,
+     "ymm": 1030,
+     "xmm": 4050,
+     "total": 176291
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.0497397614769257,
+    "min": 0.9654683925136829,
+    "max": 1.1229565462939408,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 1.0262955520233334,
+    "min": 0.9619414412152086,
+    "max": 1.0612641678568977,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.6420135,
+    "512": 5.104108
+   },
+   "speed Zen 5c": {
+    "median": 0.9817674104907783,
+    "min": 0.9530109171182456,
+    "max": 1.0120612354245704,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 0.9931289056879525,
+    "min": 0.9438862933082428,
+    "max": 1.0219123397448664,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 8.371568499999999,
+    "512": 8.4190725
+   },
+   "rate": {
+    "median": 1.0039240761787247,
+    "min": 0.9872869229868363,
+    "max": 1.006624780454105,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.0069633306181327,
+    "min": 0.9823113873005631,
+    "max": 1.017304286011267,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 19.50377765,
+    "512": 19.42755615
+   },
+   "prediction_hit": false
+  },
+  "brotli": {
+   "group": "int",
+   "like": "compression (557.xz domain)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.97,
+     1.02
+    ],
+    "why": "match search and entropy coding; few long uniform loops"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 3588,
+     "xmm": 4163,
+     "total": 155413
+    },
+    "w512": {
+     "zmm": 4037,
+     "ymm": 1257,
+     "xmm": 4089,
+     "total": 156602
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9928443308056651,
+    "min": 0.9395424427887836,
+    "max": 1.0026077598977423,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9957189503187759,
+    "min": 0.9856866863876115,
+    "max": 1.0158611997522489,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.678499,
+    "512": 5.709964
+   },
+   "speed Zen 5c": {
+    "median": 0.9893159786631694,
+    "min": 0.9785681908448579,
+    "max": 1.001199803217313,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.004003791320486,
+    "min": 0.9981903093250895,
+    "max": 1.0183536036599063,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 8.8472315,
+    "512": 8.9446795
+   },
+   "rate": {
+    "median": 1.0148574143510092,
+    "min": 1.0100307822213632,
+    "max": 1.0201918692945324,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate pkg energy": {
+    "median": 1.024335929797808,
+    "min": 1.0157779756427168,
+    "max": 1.0381086739324534,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 25.0744973,
+    "512": 24.6128894
+   },
+   "prediction_hit": true
+  },
+  "zlib": {
+   "group": "int",
+   "like": "compression (557.xz domain)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.98,
+     1.02
+    ],
+    "why": "serial deflate/inflate; core zlib has almost no vectorizable loops"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 429,
+     "xmm": 857,
+     "total": 44276
+    },
+    "w512": {
+     "zmm": 172,
+     "ymm": 365,
+     "xmm": 942,
+     "total": 44443
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9958033956808858,
+    "min": 0.9763709973621124,
+    "max": 1.006408184082892,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9863375841911798,
+    "min": 0.9608226667624631,
+    "max": 1.0036340789088938,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 4.6965354999999995,
+    "512": 4.716327
+   },
+   "speed Zen 5c": {
+    "median": 1.0012958758863086,
+    "min": 1.0002122625381238,
+    "max": 1.0492084375593298,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0033267892934425,
+    "min": 0.9707286224559715,
+    "max": 1.0470661743051883,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 7.494692,
+    "512": 7.46375
+   },
+   "rate": {
+    "median": 1.0006983359951778,
+    "min": 0.9953387681432211,
+    "max": 1.0096820412726484,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 0.9999449442814017,
+    "min": 0.9975974060269951,
+    "max": 1.001934046144656,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 9.340453,
+    "512": 9.333955249999999
+   },
+   "prediction_hit": true
+  },
+  "harfbuzz": {
+   "group": "int",
+   "like": "text shaping (no SPEC counterpart)",
+   "prediction": {
+    "central": 0.98,
+    "range": [
+     0.95,
+     1.01
+    ],
+    "why": "short per-glyph and per-cluster loops, like the browser's text decoding loss"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 3319,
+     "xmm": 16562,
+     "total": 289744
+    },
+    "w512": {
+     "zmm": 2532,
+     "ymm": 1527,
+     "xmm": 16663,
+     "total": 291972
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.004291057041645,
+    "min": 0.9964134125636672,
+    "max": 1.0259897269741305,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 1.0008722153490934,
+    "min": 0.9940622050834376,
+    "max": 1.0043413363193787,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.7476140000000004,
+    "512": 5.743886
+   },
+   "speed Zen 5c": {
+    "median": 0.9932471947059749,
+    "min": 0.9654205171380628,
+    "max": 1.0257155372200777,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 0.9960127979606573,
+    "min": 0.9820071215584786,
+    "max": 1.0103422771731883,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 9.1624125,
+    "512": 9.1926425
+   },
+   "rate": {
+    "median": 1.0057798566454315,
+    "min": 0.999231020292729,
+    "max": 1.0198274495573603,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.002361903491864,
+    "min": 1.000775162376698,
+    "max": 1.0077970651521202,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 15.652360550000001,
+    "512": 15.547526
+   },
+   "prediction_hit": true
+  },
+  "xslt": {
+   "group": "int",
+   "like": "523.xalancbmk (XSLT transformation)",
+   "prediction": {
+    "central": 0.98,
+    "range": [
+     0.95,
+     1.01
+    ],
+    "why": "string and tree code with short loops"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 1248,
+     "xmm": 3005,
+     "total": 159245
+    },
+    "w512": {
+     "zmm": 526,
+     "ymm": 455,
+     "xmm": 3001,
+     "total": 158893
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9914158853932207,
+    "min": 0.9872122983635655,
+    "max": 1.0044550535999872,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9937321421305996,
+    "min": 0.9748428678353728,
+    "max": 1.01238251387941,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.0251125000000005,
+    "512": 5.0592120000000005
+   },
+   "speed Zen 5c": {
+    "median": 0.9840287585503198,
+    "min": 0.9602751538431388,
+    "max": 0.9947688534376822,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 0.9836293976075094,
+    "min": 0.9754131940972867,
+    "max": 0.9915122754827982,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 7.6762060000000005,
+    "512": 7.823923499999999
+   },
+   "rate": {
+    "median": 0.9852037569957375,
+    "min": 0.9829171939165222,
+    "max": 0.9981621151596033,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate pkg energy": {
+    "median": 0.9951323822765378,
+    "min": 0.9655315225656073,
+    "max": 1.0052779005358266,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 28.14977695,
+    "512": 28.52276415
+   },
+   "prediction_hit": true
+  },
+  "av1dec": {
+   "group": "int",
+   "like": "video decode (525.x264 domain)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.95,
+     1.06
+    ],
+    "why": "DSP on 4-64 pixel blocks: most rows are shorter than one 64-byte zmm iteration"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 9427,
+     "xmm": 12621,
+     "total": 187930
+    },
+    "w512": {
+     "zmm": 6985,
+     "ymm": 4277,
+     "xmm": 12407,
+     "total": 189698
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9623500656761177,
+    "min": 0.9571083132040629,
+    "max": 0.9685712390483439,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5": {
+    "median": 0.9730049599673767,
+    "min": 0.9602709448669285,
+    "max": 0.979719228510467,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5": {
+    "256": 5.2293875,
+    "512": 5.4258635
+   },
+   "speed Zen 5c": {
+    "median": 0.9624890072345127,
+    "min": 0.9552255790827301,
+    "max": 0.9774462759954711,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 0.9772940185594068,
+    "min": 0.9504716188347894,
+    "max": 0.9856255903688591,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 7.846824,
+    "512": 8.157278000000002
+   },
+   "rate": {
+    "median": 0.9755182953694004,
+    "min": 0.9734883440442585,
+    "max": 0.9793280178961449,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate pkg energy": {
+    "median": 0.9845092671175812,
+    "min": 0.9719795027204594,
+    "max": 0.9896133923471493,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 14.4805441,
+    "512": 14.85209755
+   },
+   "prediction_hit": true
+  },
+  "h264enc": {
+   "group": "int",
+   "like": "525.x264 (H.264 video encode)",
+   "prediction": {
+    "central": 0.99,
+    "range": [
+     0.95,
+     1.03
+    ],
+    "why": "16-pixel macroblock rows (SAD, DCT) are below the 512-bit main-loop length"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 5101,
+     "xmm": 7944,
+     "total": 131181
+    },
+    "w512": {
+     "zmm": 4387,
+     "ymm": 2175,
+     "xmm": 7952,
+     "total": 133337
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9956363519197217,
+    "min": 0.9939842672303002,
+    "max": 1.0000253261012835,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9994445654699549,
+    "min": 0.9954328149565143,
+    "max": 1.010270618198507,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.382235,
+    "512": 5.405825
+   },
+   "speed Zen 5c": {
+    "median": 0.9969131928241233,
+    "min": 0.9927997595460969,
+    "max": 0.999654165349978,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0052782411947585,
+    "min": 0.9888017663346059,
+    "max": 1.01941564130914,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 8.562141,
+    "512": 8.595122499999999
+   },
+   "rate": {
+    "median": 0.9932427473845555,
+    "min": 0.9880647466267376,
+    "max": 0.9962415031897535,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 0.9957243217255021,
+    "min": 0.9828585516716202,
+    "max": 1.0009487645036546,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 15.1498953,
+    "512": 15.27111295
+   },
+   "prediction_hit": true
+  },
+  "jpeg": {
+   "group": "int",
+   "like": "image codec (525.x264 / 538.imagick domain)",
+   "prediction": {
+    "central": 1.03,
+    "range": [
+     0.98,
+     1.1
+    ],
+    "why": "colour conversion and upsampling run over 4096-pixel rows; DCT is 8-wide"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 9334,
+     "xmm": 6176,
+     "total": 165398
+    },
+    "w512": {
+     "zmm": 6637,
+     "ymm": 4369,
+     "xmm": 5529,
+     "total": 169418
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.017668852616997,
+    "min": 1.0141353596216318,
+    "max": 1.0226454282218402,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5": {
+    "median": 1.0242852908292641,
+    "min": 1.011100743610981,
+    "max": 1.0332047777884763,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5": {
+    "256": 4.51892,
+    "512": 4.440722
+   },
+   "speed Zen 5c": {
+    "median": 1.0157483435380001,
+    "min": 1.0043193470047613,
+    "max": 1.0311229317702533,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0205295226084512,
+    "min": 1.0059318772131962,
+    "max": 1.0331090255307818,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 7.0846225,
+    "512": 6.958365000000001
+   },
+   "rate": {
+    "median": 1.0228170847188998,
+    "min": 1.0057698245707585,
+    "max": 1.0235837898909164,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate pkg energy": {
+    "median": 1.0153101026427735,
+    "min": 1.0132676332071757,
+    "max": 1.0375168926273448,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 12.488300500000001,
+    "512": 12.2240658
+   },
+   "prediction_hit": true
+  },
+  "libyuv": {
+   "group": "int",
+   "like": "image processing (538.imagick domain)",
+   "prediction": {
+    "central": 1.1,
+    "range": [
+     1.0,
+     1.3
+    ],
+    "why": "row functions over full 3840-pixel rows: long, uniform loops like the microbenchmark"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 1333,
+     "xmm": 2246,
+     "total": 41133
+    },
+    "w512": {
+     "zmm": 1040,
+     "ymm": 660,
+     "xmm": 2162,
+     "total": 41339
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.031462089461611,
+    "min": 1.027261863069526,
+    "max": 1.0528534877163198,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5": {
+    "median": 1.036939180012134,
+    "min": 1.0193320422696903,
+    "max": 1.048187443894367,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5": {
+    "256": 4.6788705,
+    "512": 4.5316345
+   },
+   "speed Zen 5c": {
+    "median": 1.014764511472428,
+    "min": 1.0118897452668292,
+    "max": 1.015953384611475,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0335897181584435,
+    "min": 1.0115261930464996,
+    "max": 1.0363470178942418,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 6.928193,
+    "512": 6.8311585
+   },
+   "rate": {
+    "median": 1.0137106733950791,
+    "min": 1.0029157722114745,
+    "max": 1.0238282272534873,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate pkg energy": {
+    "median": 1.034593442956059,
+    "min": 1.0168978682138514,
+    "max": 1.0398738955513462,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 26.6359693,
+    "512": 26.2373178
+   },
+   "prediction_hit": true
+  },
+  "eigen_cg": {
+   "group": "fp",
+   "like": "510.parest (finite-element sparse solve)",
+   "prediction": {
+    "central": 1.01,
+    "range": [
+     0.98,
+     1.04
+    ],
+    "why": "7-entry sparse rows (short); 2 MB vector updates are L2/L3-bound"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 1957,
+     "xmm": 4488,
+     "total": 53262
+    },
+    "w512": {
+     "zmm": 929,
+     "ymm": 655,
+     "xmm": 4181,
+     "total": 52127
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.0128449585433625,
+    "min": 0.9623021359888488,
+    "max": 1.02225638428036,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 1.0084858825522962,
+    "min": 0.9984839721943137,
+    "max": 1.0197268190499444,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 4.878275,
+    "512": 4.8407
+   },
+   "speed Zen 5c": {
+    "median": 1.0122222950104414,
+    "min": 1.0056200463706806,
+    "max": 1.0195485229716368,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0113846627211913,
+    "min": 1.0033368102178306,
+    "max": 1.0275627068084876,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 6.9637245,
+    "512": 6.8807565
+   },
+   "rate": {
+    "median": 0.9961594518593417,
+    "min": 0.9937850279652499,
+    "max": 1.001344044321857,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.0049753024917352,
+    "min": 0.9918004300791153,
+    "max": 1.0115493709080947,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 57.75899985,
+    "512": 58.0488268
+   },
+   "prediction_hit": true
+  },
+  "eigen_dense": {
+   "group": "fp",
+   "like": "dense linear algebra (508.namd / 544.nab domain)",
+   "prediction": {
+    "central": 1.05,
+    "range": [
+     0.98,
+     1.2
+    ],
+    "why": "blocked GEMM and LU inner loops are long and cache-resident"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 3675,
+     "xmm": 8644,
+     "total": 74063
+    },
+    "w512": {
+     "zmm": 2076,
+     "ymm": 1044,
+     "xmm": 8632,
+     "total": 73452
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.0027865215066747,
+    "min": 0.9870394446546517,
+    "max": 1.0077407306046344,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 1.020933300982545,
+    "min": 1.011548244673949,
+    "max": 1.0329936711427572,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5": {
+    "256": 4.414765,
+    "512": 4.3924225
+   },
+   "speed Zen 5c": {
+    "median": 1.0024888689720852,
+    "min": 0.9981544237131911,
+    "max": 1.0177973899261175,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0236523477077761,
+    "min": 1.0215146837186733,
+    "max": 1.0324005088384953,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 7.0815755,
+    "512": 7.027342
+   },
+   "rate": {
+    "median": 1.00284338268795,
+    "min": 1.001436489459428,
+    "max": 1.0053947837677295,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.017802747741578,
+    "min": 1.005590976827002,
+    "max": 1.0286064202033622,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 19.938489,
+    "512": 19.88592725
+   },
+   "prediction_hit": true
+  },
+  "opus": {
+   "group": "fp",
+   "like": "audio codec (no SPEC counterpart)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.96,
+     1.04
+    ],
+    "why": "short filters (LPC order 16, 960-sample frames) mixed with longer correlations"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 8179,
+     "xmm": 20760,
+     "total": 138715
+    },
+    "w512": {
+     "zmm": 7356,
+     "ymm": 2255,
+     "xmm": 22015,
+     "total": 142387
+    }
+   },
+   "speed Zen 5": {
+    "median": 1.00632015594817,
+    "min": 1.0036797562274626,
+    "max": 1.0103541341296038,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 1.0091174888964263,
+    "min": 0.9911121325356155,
+    "max": 1.0216225346207597,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 4.4429585,
+    "512": 4.4143705
+   },
+   "speed Zen 5c": {
+    "median": 1.007164172757729,
+    "min": 0.9734835934265906,
+    "max": 1.018012912071888,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 1.0070884209549318,
+    "min": 0.9753296415757546,
+    "max": 1.0163761725645346,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 7.0862549999999995,
+    "512": 7.032574
+   },
+   "rate": {
+    "median": 1.0127925691950093,
+    "min": 0.9874043164215044,
+    "max": 1.0167501592671377,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.0127713950482988,
+    "min": 1.004143429718479,
+    "max": 1.0205411881122057,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 9.84895195,
+    "512": 9.7396737
+   },
+   "prediction_hit": true
+  },
+  "skcms": {
+   "group": "fp",
+   "like": "colour management (538.imagick domain)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.99,
+     1.01
+    ],
+    "why": "portable one-pixel pipeline; the code barely changes (91 zmm instructions)"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 375,
+     "xmm": 5009,
+     "total": 36196
+    },
+    "w512": {
+     "zmm": 91,
+     "ymm": 380,
+     "xmm": 5018,
+     "total": 36251
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9968543515216757,
+    "min": 0.9888966109412454,
+    "max": 1.0101712314564701,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9951693879817676,
+    "min": 0.9784330685443756,
+    "max": 1.0060002680399633,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 5.0221395,
+    "512": 5.0091445
+   },
+   "speed Zen 5c": {
+    "median": 0.9897727438659437,
+    "min": 0.9726065111156996,
+    "max": 0.9948187841835587,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 0.9819514403336134,
+    "min": 0.9013532924306839,
+    "max": 0.9878914282092054,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 7.8651395,
+    "512": 7.9464125
+   },
+   "rate": {
+    "median": 0.9994779141718447,
+    "min": 0.9974834215966522,
+    "max": 1.0104781986058504,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 0.9955509295483091,
+    "min": 0.989462856322953,
+    "max": 0.9976986890313426,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 13.125897850000001,
+    "512": 13.14276975
+   },
+   "prediction_hit": true
+  },
+  "fft2d": {
+   "group": "fp",
+   "like": "spectral methods (fotonik3d / roms domain)",
+   "prediction": {
+    "central": 1.0,
+    "range": [
+     0.97,
+     1.05
+    ],
+    "why": "strided butterfly index patterns limit vectorization"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 958,
+     "xmm": 4720,
+     "total": 39551
+    },
+    "w512": {
+     "zmm": 647,
+     "ymm": 540,
+     "xmm": 4498,
+     "total": 39521
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9957726773460863,
+    "min": 0.9823628712935787,
+    "max": 1.006283092777562,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5": {
+    "median": 0.9928458693317639,
+    "min": 0.9879138927585607,
+    "max": 1.002251538357856,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5": {
+    "256": 4.000912,
+    "512": 4.025411
+   },
+   "speed Zen 5c": {
+    "median": 0.9966475601429401,
+    "min": 0.9864930881661683,
+    "max": 1.024734942007239,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "core energy Zen 5c": {
+    "median": 0.9965648733787336,
+    "min": 0.9744653803132735,
+    "max": 1.0121815792570152,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "seconds Zen 5c": {
+    "256": 6.424519,
+    "512": 6.466644499999999
+   },
+   "rate": {
+    "median": 0.9973978558139198,
+    "min": 0.9944880487160085,
+    "max": 1.0159298906335956,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate pkg energy": {
+    "median": 1.0050054514610807,
+    "min": 0.9985706663527935,
+    "max": 1.164325455659256,
+    "n": 4,
+    "verdict": "within noise"
+   },
+   "rate seconds": {
+    "256": 29.594831550000002,
+    "512": 29.565894450000002
+   },
+   "prediction_hit": true
+  },
+  "pffft": {
+   "group": "fp",
+   "like": "audio DSP (no SPEC counterpart)",
+   "prediction": {
+    "central": 1.02,
+    "range": [
+     0.97,
+     1.1
+    ],
+    "why": "radix passes over n/4 elements vectorize, but sizes start at 256"
+   },
+   "census": {
+    "w256": {
+     "zmm": 41,
+     "ymm": 1386,
+     "xmm": 2609,
+     "total": 39038
+    },
+    "w512": {
+     "zmm": 1073,
+     "ymm": 538,
+     "xmm": 3317,
+     "total": 40365
+    }
+   },
+   "speed Zen 5": {
+    "median": 0.9404511745047106,
+    "min": 0.9365261699922529,
+    "max": 0.9437572419002747,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5": {
+    "median": 0.9754338624267849,
+    "min": 0.9664567950592698,
+    "max": 0.982188648012348,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5": {
+    "256": 4.7084715,
+    "512": 5.0066185
+   },
+   "speed Zen 5c": {
+    "median": 0.9397859832263021,
+    "min": 0.9296889350966135,
+    "max": 0.9404892675944407,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "core energy Zen 5c": {
+    "median": 0.967242812475948,
+    "min": 0.9501388475577197,
+    "max": 0.9827546926126574,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "seconds Zen 5c": {
+    "256": 7.4721340000000005,
+    "512": 7.990772
+   },
+   "rate": {
+    "median": 0.9522573535886762,
+    "min": 0.906483159079707,
+    "max": 0.971010414910863,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate pkg energy": {
+    "median": 0.9527001738776066,
+    "min": 0.9472290628232856,
+    "max": 0.9549450424147106,
+    "n": 4,
+    "verdict": "measured"
+   },
+   "rate seconds": {
+    "256": 15.037358999999999,
+    "512": 16.1790926
+   },
+   "prediction_hit": false
+  }
+ },
+ "speed_meta": {
+  "type": "meta",
+  "mode": "speed",
+  "reps": 4,
+  "scale": {
+   "sqlite": 11,
+   "lzma": 2,
+   "zstd": 3,
+   "brotli": 2,
+   "zlib": 4,
+   "xslt": 5,
+   "h264enc": 4,
+   "av1dec": 3,
+   "jpeg": 10,
+   "harfbuzz": 3,
+   "libyuv": 150,
+   "eigen_cg": 5,
+   "eigen_dense": 70,
+   "fft2d": 70,
+   "pffft": 190,
+   "opus": 10,
+   "skcms": 9
+  },
+  "ac": true,
+  "copies": 24,
+  "cores": {
+   "Zen 5": [
+    2,
+    "RAPL_Package0_Core1_CORE"
+   ],
+   "Zen 5c": [
+    12,
+    "RAPL_Package0_Core10_CORE"
+   ]
+  },
+  "started": "2026-12-10T14:26:17"
+ },
+ "rate_meta": {
+  "type": "meta",
+  "mode": "rate",
+  "reps": 4,
+  "scale": {
+   "sqlite": 11,
+   "lzma": 2,
+   "zstd": 3,
+   "brotli": 2,
+   "zlib": 4,
+   "xslt": 5,
+   "h264enc": 4,
+   "av1dec": 3,
+   "jpeg": 10,
+   "harfbuzz": 3,
+   "libyuv": 150,
+   "eigen_cg": 5,
+   "eigen_dense": 70,
+   "fft2d": 70,
+   "pffft": 190,
+   "opus": 10,
+   "skcms": 9
+  },
+  "ac": true,
+  "copies": 24,
+  "cores": {
+   "Zen 5": [
+    2,
+    "RAPL_Package0_Core1_CORE"
+   ],
+   "Zen 5c": [
+    12,
+    "RAPL_Package0_Core10_CORE"
+   ]
+  },
+  "started": "2026-12-10T15:01:35"
+ }
+}

@@ -1,0 +1,923 @@
+[
+ {
+  "loop": "third_party/libjpeg_turbo/src/jccolext.c:145:5",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jccolor.c:226:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jccolor.c:496:7",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jccolor.c:510:7",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcdctmgr.c:266:7",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcdctmgr.c:310:9",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcdctmgr.c:431:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcdctmgr.c:455:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcdctmgr.c:574:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jchuff.c:268:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:129:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:138:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:148:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:157:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:165:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:173:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:181:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:198:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jclossls.c:259:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcmaster.c:467:5",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcparam.c:436:3",
+  "w256": null,
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcparam.c:457:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcprepct.c:303:5",
+  "w256": [
+   4,
+   2
+  ],
+  "w512": [
+   8,
+   2
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcsample.c:112:7",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcsample.c:177:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcsample.c:182:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcsample.c:358:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jcsample.c:438:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jctrans.c:336:13",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcol565.c:221:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcol565.c:328:5",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcolext.c:133:5",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcolext.c:99:5",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcolor.c:322:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcolor.c:393:7",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdcolor.c:407:7",
+  "w256": [
+   32,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jddctmgr.c:291:9",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdhuff.c:181:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdhuff.c:232:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdhuff.c:241:7",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdicc.c:157:7",
+  "w256": [
+   32,
+   4
+  ],
+  "w512": [
+   64,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdlossls.c:120:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdlossls.c:129:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdlossls.c:219:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdlossls.c:228:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmainct.c:196:5",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmainct.c:200:5",
+  "w256": [
+   4,
+   2
+  ],
+  "w512": [
+   8,
+   2
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmainct.c:209:5",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmainct.c:246:5",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmainct.h:69:5",
+  "w256": [
+   4,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmarker.c:812:5",
+  "w256": [
+   32,
+   4
+  ],
+  "w512": [
+   64,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmaster.c:434:5",
+  "w256": [
+   32,
+   4
+  ],
+  "w512": [
+   64,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmaster.c:457:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmaster.c:461:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdmaster.c:481:5",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   32,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdphuff.c:641:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdsample.c:184:7",
+  "w256": [
+   16,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdsample.c:218:5",
+  "w256": [
+   32,
+   4
+  ],
+  "w512": [
+   64,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdsample.c:247:5",
+  "w256": [
+   32,
+   4
+  ],
+  "w512": [
+   64,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdsample.c:293:5",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   64,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jdsample.c:393:7",
+  "w256": [
+   16,
+   1
+  ],
+  "w512": [
+   32,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jfdctflt.c:121:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jfdctflt.c:71:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jfdctfst.c:129:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jfdctfst.c:179:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jfdctint.c:157:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jfdctint.c:222:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:1094:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:1289:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:1483:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:1699:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:1927:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:2153:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:2395:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:447:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:596:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jidctint.c:922:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   8,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant1.c:209:5",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant1.c:220:3",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant1.c:416:3",
+  "w256": [
+   8,
+   1
+  ],
+  "w512": [
+   16,
+   1
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant1.c:482:7",
+  "w256": [
+   4,
+   4
+  ],
+  "w512": [
+   8,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant2.c:394:7",
+  "w256": [
+   8,
+   4
+  ],
+  "w512": [
+   16,
+   4
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant2.c:502:7",
+  "w256": [
+   8,
+   2
+  ],
+  "w512": [
+   16,
+   2
+  ]
+ },
+ {
+  "loop": "third_party/libjpeg_turbo/src/jquant2.c:670:3",
+  "w256": [
+   8,
+   2
+  ],
+  "w512": [
+   16,
+   2
+  ]
+ }
+]

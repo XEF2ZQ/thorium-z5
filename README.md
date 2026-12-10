@@ -27,7 +27,7 @@
 | **Did custom PGO help?** | **Yes, but only a little.** **2.2 % fewer instructions** and **1.6 % fewer cycles** per held-out rendering task, better in **5 of 5** rounds, but below the **2 %** threshold set in advance, so the pre-registered verdict is **"within noise"** |
 | **Biggest wins** | **structuredClone +20 %** · **WebP decode +14 %** · **Canvas blur +4.6 %** · **CPU time −2 to 3 %** per task |
 | **Measured losses** | **gzip −4.9 %** · **branch mispredicts +3 %** on native probes |
-| **256- or 512-bit vectors?** | **Keep 256-bit.** In isolated long loops 512-bit is up to **38 % faster** and uses up to **34 % less core energy**. In the whole browser (5-round A/B, same PGO profile) it was **3.8 % slower at text decoding** and **within noise everywhere else**, so the pre-registered rule keeps 256-bit |
+| **256- or 512-bit vectors?** | **Keep 256-bit.** In isolated long loops 512-bit is up to **38 % faster** and uses up to **34 % less core energy**, but it doubles every loop-edge threshold. In the whole browser (5-round A/B, same PGO profile) it was **3.8 % slower at text decoding** and **within noise everywhere else**. In a **17-program SPEC CPU 2017-style suite** the geomean is **×1.000** (speed) and **×0.999** (rate). **Battery life: no measurable change** |
 | **vs the official Thorium 138** | **+30 % rendering throughput** · **+7.5 % Speedometer** · **P95 input latency 674 vs 898 ms**, but **slower startup** (≈ 500 ms vs 300–380 ms) |
 | **Honesty clause** | The Thorium 138 comparison mixes **21 Chromium versions** and a different compiler, ISA target and profile: it shows **what you gain by switching**, never **what PGO did** |
 
@@ -159,7 +159,48 @@ Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-
 **What this means for the browser:**
 - Only **compiler-vectorized** loops follow this flag. The hand-written SIMD in Skia, libyuv, dav1d and BoringSSL does not.
 - **Estimate (Amdahl's law):** if 1–5 % of browser cycles run in such loops, switching to 512-bit would give **+0.1 to +1.5 % speed** and **−0.3 to −1.5 % core energy**. That is below this benchmark's 1–2 % detection floor.
-- **Microbenchmark verdict:** 512-bit looked like the better default on this chip, with a small gain. The 256-bit cap is an Intel-era precaution against AVX-512 clock penalties, which AMD does not have. So the browser was rebuilt at 512-bit and benchmarked.
+- **Microbenchmark verdict:** 512-bit looked like the better default on this chip, with a small gain. The 256-bit cap is an Intel-era precaution against AVX-512 clock penalties, which AMD does not have. So the browser was rebuilt at 512-bit and benchmarked (below). First, why short loops behave so differently.
+
+### 🔬 The epilogue: why the trip count decides
+
+A vectorized loop is really **three loops**. LLVM's loop vectorizer emits a **main vector loop** (vector width × interleave elements per iteration), then a **vectorized epilogue** at a narrower width for what is left, then a **scalar remainder**. A short call never reaches the main loop. It runs entirely in the epilogue and the scalar loop, and **those are where 512-bit is weaker**.
+
+This is the actual code clang 24 emits for `saxpy` (`y[i] += a·x[i]`, float) at `-march=znver5` ([`k512.asm`](research/simd-width/k512.asm), [`k256.asm`](research/simd-width/k256.asm)), annotated with LLVM's block names:
+
+```asm
+k_saxpy_w512:                         ; n in r9                       │ 256-bit build (k_saxpy_w256)
+  cmp   r9, 8      ; iter.check       ; n < 8  → scalar loop only     │ cmp r9, 4
+  cmp   r9, 64     ; main.loop.check  ; n < 64 → skip the main loop   │ cmp r9, 32
+.LBB0_7:           ; vector.body      ; 4 × zmm = 64 floats / iter    │ 4 × ymm = 32 floats / iter
+  vmovups      zmm1, [rdx+4*r8]       ;   ×4 loads of x               │
+  vfmadd213ps  zmm1, zmm0, [rcx+4*r8] ;   ×4 FMA with y from memory   │
+  vmovups      [rcx+4*r8], zmm1       ;   ×4 stores of y              │
+  test  r9b, 56    ; vec.epilog.check ; (n mod 64) ≥ 8 ?              │ test r9b, 28  → (n mod 32) ≥ 4 ?
+.LBB0_11:          ; epilogue body    ; 1 × ymm = 8 floats / iter     │ 1 × xmm = 4 floats / iter
+.LBB0_3:           ; scalar loop      ; 1 float / iter (up to 7)      │ 1 float / iter (up to 3)
+```
+
+<p align="center"><img src="docs/charts/18-epilogue-anatomy.svg" width="100%" alt="Loop anatomy: main loop, vector epilogue and scalar remainder at 256 and 512 bits for n = 7, 24, 60, 100, 127"></p>
+
+**The arithmetic.** Loop iterations executed per call, for n elements:
+
+| Build | Iterations per call | Mean, n = 1–128 | Worst |
+|---|---|---|---|
+| 256-bit | ⌊n/32⌋ + ⌊(n mod 32)/4⌋ + (n mod 4) | **6.5** | 13 (n = 127) |
+| 512-bit, LLVM today | ⌊n/64⌋ + ⌊(n mod 64)/8⌋ + (n mod 8) | **7.5** | 15 (n = 127) |
+| 512-bit + masked epilogue | ⌊n/64⌋ + ⌊(n mod 64)/16⌋ + [n mod 16 ≠ 0] | **3.0** | 5 |
+
+- **Doubling the width doubles every threshold:** the main loop needs **64** floats instead of 32, the epilogue **8** instead of 4, and the scalar loop can run **7** times instead of 3.
+- 512-bit executes **more** loop iterations than 256-bit at **72 of 128** trip counts and fewer at 37. Example: n = 60 is 1 main + 7 xmm iterations at 256-bit, but 7 ymm + 4 scalar at 512-bit (8 vs 11 iterations; measured **×0.88**). n = 100: 4 vs 9 iterations (measured **×0.86**).
+- Every loop entered also costs a trip-count check, a backward branch and, when n changes from call to call, a likely **exit mispredict**, which typically costs more than a whole main-loop iteration.
+- **This first-order model predicts the measured sawtooth with r = 0.69** (chart below; model in [`epilogue.py`](research/simd-width/epilogue.py), loop bounds parsed from the listings).
+
+<p align="center"><img src="docs/charts/19-epilogue-model.svg" width="100%" alt="Measured speed ratio vs trip count, and loop iterations per call at each width"></p>
+
+**The fix exists, but not in this compiler:**
+- **Masked epilogue:** AVX-512 can finish any remainder in **one** iteration with a lane mask (`k` register). The 512-bit remainder then takes at most 4 iterations (up to 3 zmm + 1 masked) instead of up to 14 (7 ymm + 7 scalar). Hand-written ([`var/masked.c`](research/simd-width/var/masked.c), bit-identical output), it lifts short loops from ×1.02 to **×1.31** (geomean, n = 1–128), slower at only 3 % of lengths.
+- **The catch: store-to-load forwarding.** A masked load does not receive forwarded data from a store that is still in flight. When a loop reads what the previous call just wrote (common in browser code: copy then transform), the masked version waits for the store to reach L1. In that setting it is **×0.78**, slower at 83 % of lengths. A compiler must weigh this, and LLVM's cost model does not model it yet.
+- **Status:** LLVM's tail-folded epilogue landed 2026-11-06 (PR #208764, forced widths only); a general version and reductions are open (PRs #241065, #241372). Chromium's clang (`c3223914`, 2026-10-29) predates all of them. GCC has `avx512_masked_epilogues` tuned for znver4/5. Every compiler option available in this clang was measured: none removes the short-loop loss without losing the long-loop gain ([`var/`](research/simd-width/var)).
 
 ### 📏 Browser A/B: 512-bit loses, keep 256-bit
 
@@ -173,6 +214,15 @@ Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-
   - **R2:** I-cache misses no more than 2 % worse.
   - **R3:** energy not measurably worse.
 
+<p align="center"><img src="docs/charts/12-w512-browser.svg" width="100%" alt="512-bit vs 256-bit: browser experience"></p>
+<p align="center"><img src="docs/charts/14-w512-native.svg" width="100%" alt="512-bit vs 256-bit: native code paths"></p>
+
+<details>
+<summary><b>Work per task, front end, energy</b> (charts) and the full table</summary>
+<br>
+<p align="center"><img src="docs/charts/13-w512-work.svg" width="100%" alt="512-bit vs 256-bit: instructions, cycles, I-cache and branch misses"></p>
+<p align="center"><img src="docs/charts/15-w512-energy.svg" width="100%" alt="512-bit vs 256-bit: energy and idle"></p>
+
 | W (512-bit) vs B (256-bit), positive = 512-bit better | Δ (median of 5 paired rounds) | 95 % CI | Quality |
 |---|---|---|---|
 | **Text decoding** (`TextDecoder`, UTF-8) | **−3.8 %** | −9.6 to −3.0 | **measured: slower in all 5 rounds** |
@@ -185,11 +235,96 @@ Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-
 | I-cache misses per 1,000 instructions, Speedometer | **+4.5 %** (fewer misses) | +3.4 to +5.6 | measured |
 | Negative controls (JS JIT, Wasm SIMD, SHA-256 asm) | −0.2 to 0 % | | flat |
 
+Full results: [`benchmark/w512/RESULTS.md`](benchmark/w512/RESULTS.md).
+</details>
+
 - **Result: keep 256-bit.** R1 fails on text decoding; R2 and R3 hold.
-- **Why:** text decoding and JSON work on many short strings. That is where 512-bit's later main-loop start costs most, the weak spot the microbenchmark predicted. The browser spends too little time in long auto-vectorized loops for the gains to show above noise.
-- **The I-cache did not get worse:** code size grew by only 0.36 %, and Speedometer had fewer I-cache misses at 512-bit.
-- **No compiler option fixed the short loops** without losing the long-loop gains. A masked epilogue would ([`research/simd-width/var`](research/simd-width/var)), but this clang cannot generate one yet.
-- Full results: [`benchmark/w512/RESULTS.md`](benchmark/w512/RESULTS.md).
+- **Why text decoding loses:** the probe decodes a 5.7 MB JSON payload of mixed-language text. **8 % of its characters are multi-byte**, so the decoder's ASCII fast path and its 8- to 16-bit widening copies restart 117,429 times, on ASCII runs with a **median of 13 bytes** (mean 40). That is the 8–64-element range where the 512-bit build runs more epilogue and scalar iterations (above). JSON parses the same text (−2.3 %, within noise). The measurements point to this mechanism; it was not profiled per function.
+- **Why nothing else moved:** instructions and cycles per task are within ±1 %. Long, compiler-vectorized loops are a small share of browser time, and the media paths that have them (dav1d, libyuv, Skia, BoringSSL) run hand-written SIMD that this flag does not change. The negative controls stayed flat, so the harness itself did not drift.
+- **The I-cache did not get worse:** code size grew by only 0.36 %, and Speedometer had **4.5 % fewer** I-cache misses at 512-bit (1 of 3 I-cache metrics; likely a layout side effect, not a 512-bit property).
+
+### 🏁 Whole programs: a SPEC CPU 2017-style suite
+
+The microbenchmark measures loops; the browser A/B measures the browser. In between are **whole programs**, the level at which compiler changes are usually judged (SPEC CPU 2017). SPEC CPU is licensed and its rules forbid calling non-compliant runs "SPEC", so this is an **open suite in the same style**, built only from code that Chromium ships ([`research/cpu-suite/`](research/cpu-suite)):
+
+- **17 programs, 11 integer + 6 floating point:** SQLite, LZMA (557.xz), zstd, brotli, zlib, HarfBuzz, libxml2 + libxslt (523.xalancbmk), dav1d AV1 decode, OpenH264 encode (525.x264), libjpeg-turbo, libyuv, Eigen sparse CG (510.parest) and dense algebra, Opus, skcms, Ooura FFT, PFFFT.
+- **Portable builds:** hand-written SIMD and assembly are off in every library, so whatever is vectorized was vectorized by the compiler. The two builds differ **only** in `-mprefer-vector-width=256|512`. Every run checks that both widths produce identical output (408 runs, **0 mismatches**).
+- **Speed:** one copy on a Zen 5 core (CPU 2) and on a Zen 5c core (CPU 12). **Rate:** 24 copies, one per logical CPU. 4 ABBA pairs each, about 5 s per run, RAPL energy per run. Scores are **geometric means**, as in SPEC.
+- **Predictions committed first** ([`predictions.json`](research/cpu-suite/predictions.json), commit `c1a7e41`).
+
+<p align="center"><img src="docs/charts/16-cpu-suite-speed.svg" width="100%" alt="CPU suite: 512-bit vs 256-bit speed and rate per program, with geomeans"></p>
+
+| 512-bit ÷ 256-bit (> 1 = 512-bit better) | Speed, Zen 5 | Speed, Zen 5c | Rate, 24 copies | Core energy / task | Package energy / task (rate) | 🔮 Predicted speed |
+|---|---|---|---|---|---|---|
+| **Integer geomean** (11) | ×1.004 | ×0.996 | ×1.002 | ×1.003 | ×1.006 | ×1.006 |
+| **Floating-point geomean** (6) | ×0.992 | ×0.991 | ×0.993 | ×1.000 | ×0.998 | ×1.013 |
+| **Suite geomean** (17) | **×1.000** | **×0.994** | **×0.999** | ×1.002 | ×1.003 | ×1.008 |
+
+- **The suite is a draw.** 512-bit wins clearly on 2 programs and loses clearly on 2; the other 13 are within noise, and the geomeans land within 0.6 % of 1.00 in every mode.
+- **Wins: loops over long rows.** libyuv **+3.1 %** (3840-pixel rows), libjpeg-turbo **+1.8 %** (4096-pixel colour conversion and upsampling). Both also use **2–4 % less core energy**. Eigen dense: same speed, **2.1 % less core energy**. That is the microbenchmark's front-end saving (half the µops per element) showing up in a real program.
+- **Losses: block- and stage-structured code with short inner loops.** dav1d **−3.8 %**, PFFFT **−6.0 %**, both slower in every pair, at speed and rate, on both core types. The vectorizer's own remarks ([`remarks.py`](research/cpu-suite/remarks.py)) show the cause: at 512-bit every motion-compensation loop in dav1d needs **32 instead of 16 pixels** per main-loop iteration (27 loops) and PFFFT's radix loops need **16 instead of 8** complex elements. Block rows of 4–16 pixels and radix stages with short `ido` then run entirely in the epilogue and scalar code (the anatomy above).
+- **The dose-response confirms it** (chart below). PFFFT's loss shrinks steadily as transforms grow, from **−17 %** (complex, n = 64) to **−3 %** (real, n = 16,384), because the few short radix stages weigh less in a longer transform.
+- **Zen 5 vs Zen 5c:** the same ranking on both core types (Zen 5c ×0.994). Double pumping behaves the same on the compact cores.
+- **Rate ≈ speed:** with 24 copies at a 44 W package limit, ratios stay within about 2 points of the single-copy ratios. There is no clock penalty for 512-bit, and no extra power: **44.0 W vs 44.2 W** package power over a full rate pass.
+- **Predictions:** **14 of 17** inside the pre-registered range. Two misses were noise (zstd +5.0 %, where the pairs span −3.5 to +12 %; SQLite +1.4 %). The real miss is **PFFFT**: predicted ×1.02, measured ×0.94. I underestimated how many of its stages run short inner loops.
+
+<p align="center"><img src="docs/charts/20-pffft-sizes.svg" width="100%" alt="PFFFT: the 512-bit loss shrinks as the transform size grows"></p>
+
+<details>
+<summary><b>Energy per task</b> (chart) and per-program results</summary>
+<br>
+<p align="center"><img src="docs/charts/17-cpu-suite-energy.svg" width="100%" alt="CPU suite: 512-bit vs 256-bit energy per task"></p>
+
+Per-program table with min–max of every pair: [`research/cpu-suite/RESULTS.md`](research/cpu-suite/RESULTS.md). Raw runs: [`results/speed.jsonl`, `results/rate.jsonl`](research/cpu-suite/results). Vectorizer remarks per loop: `results/remarks-*.json`.
+</details>
+
+### 🔋 Battery: what 512-bit would change per charge
+
+**The laptop's battery** (`powercfg /batteryreport`): **90.0 Wh** design, **75.06 Wh** at full charge (83 % health). Windows estimates **9 h 52 min** of active use per full charge from the laptop's own drain history, an average of **7.61 W** for the whole laptop.
+
+**The model.** Runtime is t = C / P. If the 512-bit build changes the SoC's energy for the same work by a fraction *d* (positive = 512-bit uses less), and the SoC draws a share *s* of the laptop's power, then
+
+> t₅₁₂ − t₂₅₆ = t · s·d / (1 − s·d) ≈ t · s · d
+
+The meter used here reads the **SoC, not the whole laptop**, so *s* is not measured. **s = 1 gives a hard upper bound** on the effect; s = 0.5 is a typical laptop (display, memory, storage and Wi-Fi draw the rest). The runs were on AC power; the model assumes the *relative* SoC change carries over to battery.
+
+| Scenario (browser A/B, SoC power or energy) | 256 → 512-bit, measured | SoC energy saved by 512-bit | **Runtime change per full charge, bound (s = 1)** | 95 % CI of the bound | Typical (s = 0.5) |
+|---|---|---|---|---|---|
+| Idle, browser open | 7.68 → 7.55 W | +2.2 % (CI -1.6 to +3.4) | **+13 min** | -10 to +21 min | +7 min |
+| Video playback (1080p + 2160p, hardware decode) | 8.97 → 8.92 W | +0.8 % (CI -1.6 to +1.6) | **+5 min** | -9 to +9 min | +2 min |
+| Page rendering (held-out pages) | 94.25 → 94.27 J | +0.3 % (CI -0.6 to +16.1) | **+2 min** | -3 to +114 min ¹ | +1 min |
+| Speedometer 3.1 | 35.08 → 35.43 J | -0.3 % (CI -1.0 to +5.8) | **-2 min** | -6 to +37 min ¹ | -1 min |
+| **CPU suite, rate** (24 copies; package energy of one full pass) | 15.33 → 15.32 kJ | +0.3 % (geomean of 17) · +0.06 % (total) | **+0.3 min** of a 1.70 h full-load discharge | n/a | +0.1 min |
+
+¹ One round of five drives the upper CI bound of these two metrics; the median of the paired rounds is the reliable figure.
+
+- **Under full load the battery drains at the same rate at either width:** 44.2 W vs 44.0 W package power. The SoC alone would empty the battery in **1.700 h vs 1.704 h**, about 17.6 full suite passes per charge either way.
+- **Battery verdict: no measurable change.** The largest point estimate (idle, +13 min at most over 9 h 52 min) has a confidence interval that includes *losing* 10 minutes. The Amdahl estimate from the microbenchmark agrees: up to 34 % less core energy in long vector loops × 1–5 % of browser time = **0.3–1.5 % SoC energy, at most 2–9 minutes per charge**, below what this setup can resolve.
+- Numbers: [`research/simd-width/battery.json`](research/simd-width/battery.json), model and inputs: [`battery.py`](research/simd-width/battery.py).
+
+### 🧾 Conclusion: 256 or 512 bits on Zen 5 mobile
+
+**Keep `-mprefer-vector-width=256` for Chromium on Strix Point.** Five levels of evidence, each measured, agree:
+
+| Level | What was measured | 512-bit vs 256-bit |
+|---|---|---|
+| **Loops** (4 kernels, long trip counts) | cycles and core energy per element | **×0.995 – 1.38 speed, 0 to −34 % energy**, no clock penalty |
+| **Loop anatomy** (n = 1–128) | loop iterations per call, from the listings | **more iterations at 72 of 128 lengths** (mean 7.5 vs 6.5); model vs measured r = 0.69 |
+| **Programs** (17, SPEC CPU 2017-style) | speed (Zen 5, Zen 5c), rate (24 copies), energy | **geomean ×1.000 / ×0.994 / ×0.999**; +3 % on long rows, −4 to −6 % on short-block code |
+| **Browser** (5-round A/B, pre-registered) | 43 metrics, hardware counters | **text decoding −3.8 % (measured)**, everything else within noise |
+| **Battery** (75 Wh, 9 h 52 min) | SoC energy changes applied to this battery | **no measurable change** (bounds of −10 to +21 min) |
+
+**Why 512-bit doesn't pay off here.**
+1. **Double pumping gives no extra execution throughput.** A zmm instruction on Strix Point is one macro-op that occupies a 256-bit pipe for two cycles. What 512-bit saves is **front-end and back-end bookkeeping**: half the instructions to fetch, decode, rename, track in the reorder buffer and retire per element. That is a real gain (up to +38 % and −34 % energy in the microbenchmark, −2 % energy in Eigen dense), but only in loops long enough to stay in the main loop.
+2. **The cost of the wider vector is paid at the edges of every loop.** Doubling the vector width doubles the main-loop threshold (32 → 64 floats), the epilogue width (4 → 8) and the scalar tail (up to 3 → up to 7). Code whose inner loops run 4–64 times (pixel blocks, FFT stages, text between non-ASCII characters) loses more at the edges than it gains in the middle.
+3. **LLVM's x86 cost model chooses the width per loop without knowing the trip count** (unless PGO data says otherwise) and without a masked epilogue. It is right for long loops and wrong for short ones, and browser code is dominated by short ones. The hot media paths with long loops (dav1d, libyuv, Skia, BoringSSL) run hand-written SIMD in Chromium, which this flag does not touch.
+
+**What would change the decision.**
+- **Masked (tail-folded) epilogues chosen by the cost model.** They cut the 512-bit tail to at most 4 iterations and, hand-written, lifted short loops from ×1.02 to ×1.31. The cost model must also account for the missing store-to-load forwarding (×0.78 when data was just written). This is the open LLVM work (PRs #241065, #241372); re-test when Chromium's clang includes it.
+- **A full-width 512-bit datapath** (desktop Zen 5, or a future mobile core). Then long loops also halve their *execution* cycles, and the balance moves toward 512. The suite in [`research/cpu-suite/`](research/cpu-suite) is portable and answers that question in about 85 minutes of measurement.
+- **Per-component width.** The flag can be set per build target (GN `cflags`): LLVM records it as a per-function attribute (`prefer-vector-width`), which survives ThinLTO. Long-row C code (libyuv's C fallbacks, JPEG colour conversion) gains 2–3 %, but in Chromium these paths are already hand-vectorized, so the browser-level gain would be below what can be measured.
+
+**Recommendation for anyone building Chromium for Zen 5 laptops:** use `-march=znver5 -mprefer-vector-width=256` (what this build ships). Do not trust LLVM's `znver5` default of 512 for browser-type code on a double-pumped core, and re-measure when masked epilogues or a full-width datapath arrive.
 
 ### 🔁 Loop unrolling
 
@@ -256,6 +391,8 @@ Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-
 - **Speedometer was in the training set.** Its +0.5 % is reported as trained-on and not used for the verdict.
 - **Energy resolution** (Energy Meter, round-to-round spread up to 30 %) is far coarser than a 2 % change in CPU work.
 - **The PGO training thresholds were revised after seeing data** (see above). The benchmark was not.
+- **The CPU suite is SPEC-style, not SPEC.** Its programs are Chromium's own libraries built without their hand-written SIMD, which is right for judging the compiler flag but not how Chromium ships them. Before its predictions were written, a correctness check had run 7 of its 17 programs once at both widths (disclosed in [`research/cpu-suite/`](research/cpu-suite)).
+- **Battery numbers are derived, not measured on battery.** They apply SoC energy changes measured on AC power to this laptop's capacity and Windows' runtime estimate, with the SoC's share of laptop power bounded rather than measured.
 - **No binaries are distributed:** Widevine CDM and codec licensing. Build it yourself from the scripts.
 
 ---
@@ -272,9 +409,13 @@ training/      profile manifest + hashes, 21 gates (and the original thresholds)
 benchmark/     the A/B harness (git history kept): bench/, collectors/, workloads/, tests/, results/;
                w512/: the 512- vs 256-bit browser run
 docs/          TRAINING_REPORT.md · BUILD_REPORT.md · BUILD_DECISIONS.md (D1–D19) · charts/
-research/      simd-width/: 256- vs 512-bit study (kernels, pre-registered model, microbenchmark, RAPL energy);
-               simd-width/var/: short-loop compiler options and the masked-epilogue ceiling
-tools/         make_charts.py: regenerates every chart from benchmark/results/results.json
+research/      simd-width/: 256- vs 512-bit study (kernels, pre-registered model, microbenchmark, RAPL energy),
+                 epilogue.py (loop anatomy from the listings), battery.py (battery-discharge model);
+               simd-width/var/: short-loop compiler options and the masked-epilogue ceiling;
+               cpu-suite/: SPEC CPU 2017-style suite of 17 programs from Chromium's third_party tree,
+                 256- vs 512-bit, speed + rate + RAPL energy, predictions committed before measuring
+tools/         make_charts.py: charts 0-8 from benchmark/results/results.json;
+               make_w512_charts.py: charts 12-15 from benchmark/w512/results/results.json
 ```
 
 ## 🔁 Reproduce
@@ -283,7 +424,12 @@ tools/         make_charts.py: regenerates every chart from benchmark/results/re
 python tools/make_charts.py                                   # charts from the published results
 cd benchmark; python -m bench test                            # unit tests of every metric formula
 python -m bench run --arms A,B,C --repeat 5                   # full publication run (elevated, ~80 min)
+cd ..; python tools/make_w512_charts.py                       # 512- vs 256-bit browser charts (12-15)
+python research/simd-width/epilogue.py                        # loop anatomy and model (18-19)
+python research/simd-width/battery.py                         # battery-discharge numbers
 ```
+
+The CPU suite (charts 16–17) has its own steps in [`research/cpu-suite/`](research/cpu-suite).
 
 Rebuilding the browser requires a Chromium + Thorium checkout at the pinned commits. Then: [`write-z5-args.py`](build/scripts/write-z5-args.py) → [`z5-pipeline.py`](build/scripts/z5-pipeline.py) (instrumented build) → [`z5-retrain.py`](build/scripts/z5-retrain.py) (training, merge, gates, profile check, final build). **A profile only matches the exact commit it was trained on.**
 
