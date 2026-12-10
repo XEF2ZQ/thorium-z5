@@ -1,0 +1,34 @@
+{
+ "status": "PRE-REGISTERED before any timed 256-vs-512 comparison of the full-length runs. Only a correctness smoke test (scale 1, under 0.4 s per program) ran both widths for the first seven programs, and calibration ran the 256-bit build only. Not edited after measuring.",
+ "quantity": "512-bit speed / 256-bit speed (time ratio t256/t512; > 1 means 512-bit is faster), median of paired runs",
+ "basis": [
+  "Microbenchmark (research/simd-width): long loops x1.01-1.38, no clock penalty, 512-bit slower at about a third of trip counts 1-128 (worst -33 %).",
+  "Browser A/B (benchmark/w512): text decoding -3.8 %, everything else within noise.",
+  "Static census (census.py): every program except skcms gains hundreds to thousands of zmm instructions."
+ ],
+ "per_benchmark": {
+  "sqlite":      {"central": 0.99, "range": [0.97, 1.01], "why": "branchy B-tree and VDBE code; vector loops are short copies and compares"},
+  "lzma":        {"central": 1.00, "range": [0.99, 1.01], "why": "binary-tree match finder and range coder: serial, pointer-chasing"},
+  "zstd":        {"central": 1.00, "range": [0.97, 1.03], "why": "hash-chain matching and fixed 16/32-byte copies; histograms may vectorize"},
+  "brotli":      {"central": 1.00, "range": [0.97, 1.02], "why": "match search and entropy coding; few long uniform loops"},
+  "zlib":        {"central": 1.00, "range": [0.98, 1.02], "why": "serial deflate/inflate; core zlib has almost no vectorizable loops"},
+  "harfbuzz":    {"central": 0.98, "range": [0.95, 1.01], "why": "short per-glyph and per-cluster loops, like the browser's text decoding loss"},
+  "xslt":        {"central": 0.98, "range": [0.95, 1.01], "why": "string and tree code with short loops"},
+  "av1dec":      {"central": 1.00, "range": [0.95, 1.06], "why": "DSP on 4-64 pixel blocks: most rows are shorter than one 64-byte zmm iteration"},
+  "h264enc":     {"central": 0.99, "range": [0.95, 1.03], "why": "16-pixel macroblock rows (SAD, DCT) are below the 512-bit main-loop length"},
+  "jpeg":        {"central": 1.03, "range": [0.98, 1.10], "why": "colour conversion and upsampling run over 4096-pixel rows; DCT is 8-wide"},
+  "libyuv":      {"central": 1.10, "range": [1.00, 1.30], "why": "row functions over full 3840-pixel rows: long, uniform loops like the microbenchmark"},
+  "eigen_cg":    {"central": 1.01, "range": [0.98, 1.04], "why": "7-entry sparse rows (short); 2 MB vector updates are L2/L3-bound"},
+  "eigen_dense": {"central": 1.05, "range": [0.98, 1.20], "why": "blocked GEMM and LU inner loops are long and cache-resident"},
+  "fft2d":       {"central": 1.00, "range": [0.97, 1.05], "why": "strided butterfly index patterns limit vectorization"},
+  "pffft":       {"central": 1.02, "range": [0.97, 1.10], "why": "radix passes over n/4 elements vectorize, but sizes start at 256"},
+  "opus":        {"central": 1.00, "range": [0.96, 1.04], "why": "short filters (LPC order 16, 960-sample frames) mixed with longer correlations"},
+  "skcms":       {"central": 1.00, "range": [0.99, 1.01], "why": "portable one-pixel pipeline; the code barely changes (91 zmm instructions)"}
+ },
+ "suite": {
+  "int_geomean": {"central": 1.00, "range": [0.98, 1.02]},
+  "fp_geomean":  {"central": 1.01, "range": [0.99, 1.04]},
+  "rate_vs_speed": "Rate ratios (24 copies, power-limited) within +-2 % of the speed ratios: double pumping has no clock penalty on Zen 5.",
+  "energy": "Package energy per task follows time: within +-2 % where speed is unchanged, lower where 512-bit is faster."
+ }
+}
