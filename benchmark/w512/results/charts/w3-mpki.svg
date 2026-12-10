@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="324" viewBox="0 0 760 324" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="I-cache misses and branch mispredicts per 1,000 instructions">
+<rect width="760" height="324" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">I-cache misses and branch mispredicts per 1,000 instructions</text>
+<text x="16" y="42" font-size="12" fill="#666666">Lower is better. ICMiss is the Windows PMC source name.</text>
+<rect x="210" y="50" width="10" height="10" rx="2" fill="#f47230"/><text x="224" y="59" font-size="11" fill="#191919">arm B</text>
+<rect x="280" y="50" width="10" height="10" rx="2" fill="#7c5cd6"/><text x="294" y="59" font-size="11" fill="#191919">arm W</text>
+<line x1="210.0" y1="64" x2="210.0" y2="290" stroke="#e4e4e4" stroke-width="1"/><text x="210.0" y="304" font-size="10" fill="#666666" text-anchor="middle">0</text>
+<line x1="325.0" y1="64" x2="325.0" y2="290" stroke="#e4e4e4" stroke-width="1"/><text x="325.0" y="304" font-size="10" fill="#666666" text-anchor="middle">2</text>
+<line x1="440.0" y1="64" x2="440.0" y2="290" stroke="#e4e4e4" stroke-width="1"/><text x="440.0" y="304" font-size="10" fill="#666666" text-anchor="middle">4</text>
+<line x1="555.0" y1="64" x2="555.0" y2="290" stroke="#e4e4e4" stroke-width="1"/><text x="555.0" y="304" font-size="10" fill="#666666" text-anchor="middle">6</text>
+<line x1="670.0" y1="64" x2="670.0" y2="290" stroke="#e4e4e4" stroke-width="1"/><text x="670.0" y="304" font-size="10" fill="#666666" text-anchor="middle">8</text>
+<text x="440" y="318" font-size="11" fill="#666666" text-anchor="middle">events per 1,000 instructions</text>
+<text x="202" y="83" font-size="11" fill="#191919" text-anchor="end">ICMiss MPKI, B (Speedometer)</text>
+<rect x="210" y="64" width="336.3" height="14" rx="2" fill="#f47230"><title>arm B, ICMiss MPKI, B (Speedometer): 5.849 events per 1,000 instructions</title></rect><text x="550.3" y="75" font-size="10" fill="#191919">5.85</text>
+<rect x="210" y="80" width="321.1" height="14" rx="2" fill="#7c5cd6"><title>arm W, ICMiss MPKI, B (Speedometer): 5.584 events per 1,000 instructions</title></rect><text x="535.1" y="91" font-size="10" fill="#191919">5.58</text>
+<text x="202" y="127" font-size="11" fill="#191919" text-anchor="end">ICMiss MPKI, C</text>
+<rect x="210" y="108" width="197.3" height="14" rx="2" fill="#f47230"><title>arm B, ICMiss MPKI, C: 3.431 events per 1,000 instructions</title></rect><text x="411.3" y="119" font-size="10" fill="#191919">3.43</text>
+<rect x="210" y="124" width="203.6" height="14" rx="2" fill="#7c5cd6"><title>arm W, ICMiss MPKI, C: 3.54 events per 1,000 instructions</title></rect><text x="417.6" y="135" font-size="10" fill="#191919">3.54</text>
+<text x="202" y="171" font-size="11" fill="#191919" text-anchor="end">ICMiss MPKI, D</text>
+<rect x="210" y="152" width="42.0" height="14" rx="2" fill="#f47230"><title>arm B, ICMiss MPKI, D: 0.7312 events per 1,000 instructions</title></rect><text x="256.0" y="163" font-size="10" fill="#191919">0.731</text>
+<rect x="210" y="168" width="41.6" height="14" rx="2" fill="#7c5cd6"><title>arm W, ICMiss MPKI, D: 0.7243 events per 1,000 instructions</title></rect><text x="255.6" y="179" font-size="10" fill="#191919">0.724</text>
+<text x="202" y="215" font-size="11" fill="#191919" text-anchor="end">branch MPKI, C</text>
+<rect x="210" y="196" width="45.5" height="14" rx="2" fill="#f47230"><title>arm B, branch MPKI, C: 0.7915 events per 1,000 instructions</title></rect><text x="259.5" y="207" font-size="10" fill="#191919">0.791</text>
+<rect x="210" y="212" width="45.5" height="14" rx="2" fill="#7c5cd6"><title>arm W, branch MPKI, C: 0.7909 events per 1,000 instructions</title></rect><text x="259.5" y="223" font-size="10" fill="#191919">0.791</text>
+<text x="202" y="259" font-size="11" fill="#191919" text-anchor="end">branch MPKI, D</text>
+<rect x="210" y="240" width="106.7" height="14" rx="2" fill="#f47230"><title>arm B, branch MPKI, D: 1.855 events per 1,000 instructions</title></rect><text x="320.7" y="251" font-size="10" fill="#191919">1.86</text>
+<rect x="210" y="256" width="105.7" height="14" rx="2" fill="#7c5cd6"><title>arm W, branch MPKI, D: 1.839 events per 1,000 instructions</title></rect><text x="319.7" y="267" font-size="10" fill="#191919">1.84</text>
+</svg>

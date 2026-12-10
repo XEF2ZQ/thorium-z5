@@ -86,8 +86,28 @@
   "amendments": [
     {"id": 1, "date": "2026-12-09", "after_run": "20261209-144302", "approved_by": "owner",
      "change": "Add --proxy-server=127.0.0.1:9 to every arm (blocks the browsers' own internet traffic; loopback stays direct). Any non-loopback TCP connection of the browser tree then invalidates the arm. Next run: publication mode, --repeat 5. Metrics, units of work, noise rules and the primary endpoint are unchanged.",
-     "reason": "Run 20261209-144302 recorded ~9 background connections per arm (DECISIONS D28, D30)."}
+     "reason": "Run 20261209-144302 recorded ~9 background connections per arm (DECISIONS D28, D30)."},
+    {"id": 2, "date": "2026-12-10", "after_run": "20261209-154049 (no arm W data existed when this was written)", "approved_by": "owner",
+     "change": "Second, separate experiment (block w512_comparison below): arm W (512-bit auto-vectorization) vs arm B (256-bit), same custom PGO profile, commit, compiler and other flags. Run as --arms B,W --repeat 5 (publication mode, rotated order). Metrics, units of work, noise rules and statistics are unchanged; the A/B/C questions and their verdict are not affected. Results are published separately (w512/RESULTS.md).",
+     "reason": "Vector-width study (research/simd-width): 512-bit gave x1.01-1.38 on long loops with no clock penalty, but was slower at about a third of short trip counts and adds code size. This run decides whether the browser keeps 512-bit."}
   ],
+  "w512_comparison": {
+    "arms": ["B", "W"],
+    "question": "Does 512-bit auto-vectorization (W) do the same work at least as well as 256-bit (B) on this Zen 5 laptop, without I-cache or energy cost?",
+    "rules": {
+      "R1": "No plan metric (negative controls and 'info' excluded) is 'measured' worse for W under the publication rule (paired 95% CI excludes 0 AND |median| >= minimum effect).",
+      "R2": "icache_mpki_B, icache_mpki_C and icache_mpki_D each get no more than 2 % worse (median paired change, whatever its quality), and chrome.dll grows by no more than 2 % (static build comparison).",
+      "R3": "No energy metric (energy_j_per_task_B, energy_j_per_task_C, energy_j_per_s_E, idle_power_w) is 'measured' worse, and their median changes are not all worse."
+    },
+    "labels": {
+      "adopt 512-bit (measured gain)": "R1-R3 hold and at least one non-control metric is 'measured' better",
+      "adopt 512-bit (no measured difference)": "R1-R3 hold and no non-control metric is 'measured' better",
+      "keep 256-bit": "any of R1-R3 fails"
+    },
+    "controls": "probe_ctl_* stay negative controls: V8's JIT and BoringSSL's runtime-dispatched assembly are not built by clang's auto-vectorizer, so a 'measured' control difference marks drift and is reported next to the verdict.",
+    "known_before_registration": "Static build comparison, done before this amendment: chrome.dll +0.357 %, .text +0.133 %, instruction count -0.009 %, zmm-register instructions 81,088 -> 339,911. The size part of R2 therefore already holds; it is listed for completeness.",
+    "chrome_dll_size_change_pct": 0.357
+  },
   "statistics": {
     "screening": {
       "samples": "within-run per-task values (Speedometer iterations, render rounds, probe iterations, media seconds, idle seconds, launches)",

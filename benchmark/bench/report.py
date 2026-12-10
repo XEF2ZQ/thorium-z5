@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 ART = Path(r"C:\z5-artifacts\bench")
-ARM_COLORS = {"A": "#257de0", "B": "#f47230", "C": "#00b894"}  # dataviz reference palette, slots 1-3
+ARM_COLORS = {"A": "#257de0", "B": "#f47230", "C": "#00b894", "W": "#7c5cd6"}  # dataviz reference palette, slots 1-4
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e4e4e4"
 
 
@@ -79,7 +79,7 @@ def nice_step(raw):
 
 
 def hbar_svg(title, subtitle, cats, series, unit, ref_line=None, width=760):
-    arms = [a for a in ("A", "B", "C") if a in series]
+    arms = [a for a in ("A", "B", "C", "W") if a in series]
     bar_h, gap_in, gap_cat = 14, 2, 14
     left, right, top = 210, 90, 64
     group_h = len(arms) * (bar_h + gap_in) - gap_in
@@ -156,14 +156,14 @@ def _val(res, arm, mid):
     return _arm_metric(res, arm, mid)[0]
 
 
-def _index(res, mids, arms=("A", "B", "C")):
+def _index(res, mids, arms=("A", "B", "C"), base_arm="A"):
     series = {}
     for a in arms:
         if a not in res["arms"]:
             continue
         row = []
         for m in mids:
-            base, v = _val(res, "A", m), _val(res, a, m)
+            base, v = _val(res, base_arm, m), _val(res, a, m)
             row.append(100.0 * v / base if base and v is not None else None)
         series[a] = row
     return series
@@ -398,7 +398,7 @@ def export_raw_summaries(run_dir: Path, data: Path):
             m["args_gn_text"] = Path(gn).read_text(encoding="utf-8", errors="replace")
     (data / "build-manifest.json").write_text(scrub_text(json.dumps(manifest, indent=1)), encoding="utf-8")
     census = {a: json.loads((ART / "census" / f"{a}.json").read_text(encoding="utf-8"))
-              for a in ("A", "B", "C") if (ART / "census" / f"{a}.json").exists()}
+              for a in arms_cfg if (ART / "census" / f"{a}.json").exists()}
     if census:
         (data / "simd-census.json").write_text(json.dumps(census, indent=1), encoding="utf-8")
     if raw.get("calibration"):

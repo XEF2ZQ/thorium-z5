@@ -1,5 +1,5 @@
 {
-  "comment": "The three arms. %LOCALAPPDATA% is expanded at run time. sha256 values were recorded before the first real run; a mismatch marks the arm invalid.",
+  "comment": "The arms (W added 2026-12-10 by plan amendment 2). %LOCALAPPDATA% is expanded at run time. sha256 values were recorded before the first real run; a mismatch marks the arm invalid.",
   "arms": {
     "A": {
       "label": "fallback: Chromium 159.0.8154.74, znver5 + ThinLTO, Google's PGO profile",
@@ -60,6 +60,27 @@
         "pgo_profile": "unknown (official release)",
         "pgo_profile_sha256": null,
         "args_gn": null
+      }
+    },
+    "W": {
+      "label": "Z5-w512: same as B, 512-bit auto-vectorization (no -mprefer-vector-width)",
+      "exe": "C:\\z5-artifacts\\Thorium-Z5-w512\\thorium.exe",
+      "expected_version": "159.0.8154.74",
+      "files": {"thorium.exe": "thorium.exe", "chrome.dll": "chrome.dll", "chrome_elf.dll": "chrome_elf.dll"},
+      "sha256": {
+        "thorium.exe": "9e3faac5f1e7e976137a1cd62dcd7ea5401dce71fdb0caa4b68626ecbbf902d1",
+        "chrome.dll": "d72a864d99c9b3e9e421f17761c781a42d2178e67d7c10dae202d6ec8e21e0ba",
+        "chrome_elf.dll": "10b24efed784a8d49a5e2ff795209a29c8cc3f94113d2a23bbb13439bd430759"
+      },
+      "build": {
+        "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+        "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+        "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+        "flags": "-march=znver5 (LLVM's znver5 default: 512-bit vectors), ThinLTO, chrome_pgo_phase=2",
+        "pgo_profile": "custom training v2 (z5-custom.profdata), the same file as arm B, reused without retraining",
+        "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+        "args_gn": "C:\\src\\chromium\\src\\out\\z5_w512\\args.gn",
+        "args_gn_note": "Identical to arm B's args.gn plus thorium_znver5_prefer_vector_width = 0 (plan amendment 2)."
       }
     }
   }

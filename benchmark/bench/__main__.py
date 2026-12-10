@@ -4,6 +4,7 @@
   python -m bench smoke --arm B           short phases, no ETW, no elevation (validates the harness)
   python -m bench run --arms A,B,C        the real run (elevated: ETW PMC + calibration), then analysis
   python -m bench run --arms A,B,C --repeat 5     publication mode (rotated order)
+  python -m bench run --arms B,W --repeat 5       512- vs 256-bit vectors (plan amendment 2) -> w512/
   python -m bench analyze <run-dir>       (re)analyze raw.json + ETL files -> results + reports
   python -m bench census                  static SIMD census of each arm's chrome.dll
   python -m bench test                    unit tests
@@ -76,26 +77,41 @@ def cmd_smoke(args):
     print(json.dumps(analyze.smoke_summary(res), indent=1))
 
 
+def _publish(run_dir, res, no_publish):
+    """A run with arm W is the vector-width experiment (plan amendment 2): its report goes to w512/,
+    never over the A/B/C publication. Returns the published RESULTS.md path."""
+    from bench import report, report_w512
+    if "W" in res["arms"]:
+        dest = REPO / "w512"
+        report_w512.write_reports(run_dir, res, publish_dir=None if no_publish else dest)
+    else:
+        dest = REPO
+        report.write_reports(run_dir, res, publish_dir=None if no_publish else dest)
+    return dest / "RESULTS.md"
+
+
 def cmd_run(args):
     from bench.orchestrator import Run
     arms = [a.strip() for a in args.arms.split(",") if a.strip()]
     run = Run(arms, repeat=args.repeat, etw_on=not args.no_etw)
     raw_path = run.execute()
     print(f"raw: {raw_path}")
-    from bench import analyze, report
+    from bench import analyze
     res = analyze.analyze_run(raw_path.parent, write=True)
-    report.write_reports(raw_path.parent, res, publish_dir=None if args.no_publish else REPO)
+    out = _publish(raw_path.parent, res, args.no_publish)
     if res.get("aborted"):
         print(f"ABORTED: {res['aborted']}")
         sys.exit(2)
-    print(f"done: {REPO / 'RESULTS.md'}")
+    if (res.get("verdict") or {}).get("w512"):
+        print(f"w512 decision: {res['verdict']['w512']['decision']}")
+    print(f"done: {out}")
 
 
 def cmd_analyze(args):
-    from bench import analyze, report
+    from bench import analyze
     d = Path(args.run_dir)
     res = analyze.analyze_run(d, write=True, reparse=args.reparse)
-    report.write_reports(d, res, publish_dir=None if args.no_publish else REPO)
+    _publish(d, res, args.no_publish)
 
 
 def cmd_census(args):

@@ -8,7 +8,7 @@ A/B microarchitectural benchmark of three Thorium builds on one laptop:
 | B | same commit, compiler and flags, **custom PGO profile** (`C:\z5-artifacts\Thorium-Z5`) | B vs A = primary result |
 | C | installed Thorium 138.0.7204.303 AVX2 | B vs C = overall upgrade delta only |
 
-Results: [RESULTS.md](RESULTS.md) (after a run). How each number is defined: [METHODOLOGY.md](METHODOLOGY.md).
+Results: [RESULTS.md](RESULTS.md) (after a run). Second experiment, 512- vs 256-bit auto-vectorization (arm W vs B, plan amendment 2): [w512/RESULTS.md](w512/RESULTS.md). How each number is defined: [METHODOLOGY.md](METHODOLOGY.md).
 Deviations and their reasons: [DECISIONS.md](DECISIONS.md). Pre-registration: [configs/plan.json](configs/plan.json).
 
 ## Hardware and software
@@ -31,6 +31,7 @@ python -m bench test                # unit tests (add Z5_BROWSER_SMOKE=1 for a 2
 python -m bench smoke --arm B       # one arm, short work, no ETW, no elevation
 python -m bench run --arms A,B,C    # the real run: elevated PowerShell, ~25 minutes, unattended
 python -m bench run --arms A,B,C --repeat 5   # publication mode, rotated order, paired statistics (~80 minutes)
+python -m bench run --arms B,W --repeat 5     # 512- vs 256-bit vectors (plan amendment 2) -> w512/ (~55 minutes)
 python -m bench analyze <run dir>   # re-analyze a run (ETL files are re-read only with --reparse)
 python -m bench census              # static vector-instruction census of each arm's chrome.dll
 ```

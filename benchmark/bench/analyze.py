@@ -419,13 +419,14 @@ def analyze_run(run_dir: Path, write=True, reparse=False):
     if per_round_vals:
         if len(per_round_vals) == 1:
             v = per_round_vals[0]
-            if "A" in v and "B" in v:
-                out["comparisons"]["B_vs_A"] = compare(v["A"], v["B"], plan, "B vs A (custom PGO, primary)")
-            if "C" in v and "B" in v:
-                out["comparisons"]["B_vs_C"] = compare(v["C"], v["B"], plan, "B vs C (overall upgrade delta)")
+            for ref, new, label in PAIRS:
+                if ref in v and new in v:
+                    out["comparisons"][f"{new}_vs_{ref}"] = compare(v[ref], v[new], plan, label)
         else:
             out["comparisons"] = paired(per_round_vals, plan)
     out["verdict"] = verdict(out, plan)
+    if "W_vs_B" in out["comparisons"]:
+        out["verdict"]["w512"] = verdict_w512(out, plan)
     from bench import schema
     errs = schema.validate(clean(out)) + schema.check_plan_consistency(out, plan)
     out["schema_errors"] = errs
@@ -437,9 +438,16 @@ def analyze_run(run_dir: Path, write=True, reparse=False):
     return out
 
 
+# (reference arm, new arm, label). W vs B is plan amendment 2 (configs/plan.json -> w512_comparison).
+PAIRS = (("A", "B", "B vs A (custom PGO, primary)"), ("C", "B", "B vs C (overall upgrade delta)"),
+         ("B", "W", "W vs B (512-bit vs 256-bit auto-vectorization, plan amendment 2)"))
+
+
 def paired(rounds, plan):
     res = {}
-    for ref, new, label in (("A", "B", "B vs A (custom PGO, primary)"), ("C", "B", "B vs C (overall upgrade delta)")):
+    for ref, new, label in PAIRS:
+        if not any(ref in v and new in v for v in rounds):
+            continue
         mets = {}
         for m in plan["metrics"]:
             absolute = "min_effect_abs" in m   # metrics whose minimum effect is in percentage points
@@ -488,6 +496,41 @@ def verdict(out, plan):
     else:
         text = "no measurable difference on held-out work (within noise)"
     return {"pgo": text, "primary_endpoint": pe, "primary": p, "controls_measured": ctl_measured}
+
+
+ENERGY = ("energy_j_per_task_B", "energy_j_per_task_C", "energy_j_per_s_E", "idle_power_w")
+ICACHE = ("icache_mpki_B", "icache_mpki_C", "icache_mpki_D")
+
+
+def verdict_w512(out, plan):
+    """Pre-registered rule of plan amendment 2 (w512_comparison.rules R1-R3). Positive delta = W better."""
+    wc = plan.get("w512_comparison") or {}
+    mets = out["comparisons"]["W_vs_B"]["metrics"]
+    ctl_ids = {m["id"] for m in plan["metrics"] if m.get("control")}
+    judged = [m for m in plan["metrics"] if m["id"] not in ctl_ids and m["better"] != "info"]
+    q = lambda mid: (mets.get(mid) or {}).get("quality", "N/A")
+    d = lambda mid: (mets.get(mid) or {}).get("delta_pct")
+    worse = [m["id"] for m in judged if q(m["id"]) == "measured" and (d(m["id"]) or 0) < 0]
+    better = [m["id"] for m in judged if q(m["id"]) == "measured" and (d(m["id"]) or 0) > 0]
+    missing = [m["id"] for m in judged if q(m["id"]).startswith("N/A")]
+    ic = {k: d(k) for k in ICACHE}
+    size = wc.get("chrome_dll_size_change_pct")
+    r2_fail = [k for k, v in ic.items() if v is None or v < -2.0] + (["chrome.dll size"] if size is None or size > 2.0 else [])
+    en = {k: d(k) for k in ENERGY}
+    en_worse = [k for k in ENERGY if q(k) == "measured" and (d(k) or 0) < 0]
+    en_known = [v for v in en.values() if v is not None]
+    all_worse = bool(en_known) and all(v < 0 for v in en_known)
+    rules = {"R1": {"ok": not worse, "measured_worse": worse},
+             "R2": {"ok": not r2_fail, "icache_change_pct": ic, "chrome_dll_size_change_pct": size, "failed": r2_fail},
+             "R3": {"ok": not en_worse and not all_worse and bool(en_known), "energy_change_pct": en,
+                    "measured_worse": en_worse, "all_medians_worse": all_worse}}
+    ctl = {k: d(k) for k in ctl_ids if q(k) == "measured"}
+    if all(r["ok"] for r in rules.values()):
+        text = "adopt 512-bit (measured gain)" if better else "adopt 512-bit (no measured difference)"
+    else:
+        text = "keep 256-bit"
+    return {"decision": text, "rules": rules, "measured_better": better, "metrics_missing": missing,
+            "controls_measured": ctl}
 
 
 def _version(rec):
