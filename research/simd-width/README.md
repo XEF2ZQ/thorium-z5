@@ -7,6 +7,8 @@
 - It uses 0–34 % less core energy per element, at an identical clock.
 - On short loops it is mixed (×0.79 to ×1.31).
 - The estimated browser-level effect is ≤ 1.5 %.
+- **Measured in the browser (5-round A/B): keep 256-bit.** 512-bit was 3.8 % slower at text decoding and within noise elsewhere ([`benchmark/w512/RESULTS.md`](../../benchmark/w512/RESULTS.md)).
+- Short-loop compiler options and the masked-epilogue ceiling: [`var/`](var).
 
 ## Method
 

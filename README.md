@@ -27,7 +27,7 @@
 | **Did custom PGO help?** | **Yes, but only a little.** **2.2 % fewer instructions** and **1.6 % fewer cycles** per held-out rendering task, better in **5 of 5** rounds, but below the **2 %** threshold set in advance, so the pre-registered verdict is **"within noise"** |
 | **Biggest wins** | **structuredClone +20 %** · **WebP decode +14 %** · **Canvas blur +4.6 %** · **CPU time −2 to 3 %** per task |
 | **Measured losses** | **gzip −4.9 %** · **branch mispredicts +3 %** on native probes |
-| **256- or 512-bit vectors?** | **Measured on this CPU:** 512-bit is **never more than 0.5 % slower, and up to 38 % faster** on long loops, and uses **up to 34 % less core energy**. The browser-level effect is estimated at **≤ 1.5 %**, so it is the change for the next build |
+| **256- or 512-bit vectors?** | **Keep 256-bit.** In isolated long loops 512-bit is up to **38 % faster** and uses up to **34 % less core energy**. In the whole browser (5-round A/B, same PGO profile) it was **3.8 % slower at text decoding** and **within noise everywhere else**, so the pre-registered rule keeps 256-bit |
 | **vs the official Thorium 138** | **+30 % rendering throughput** · **+7.5 % Speedometer** · **P95 input latency 674 vs 898 ms**, but **slower startup** (≈ 500 ms vs 300–380 ms) |
 | **Honesty clause** | The Thorium 138 comparison mixes **21 Chromium versions** and a different compiler, ISA target and profile: it shows **what you gain by switching**, never **what PGO did** |
 
@@ -133,7 +133,7 @@ symbol_level = 0                       v8_enable_wasm_simd256_revec = true
 | **Core energy per element** | −9 to −20 % | **0 to −34 %**, at the same clock (**5.12 / 3.28 GHz** at both widths) |
 | **AVX-512 clock penalty** | none on AMD | **none** |
 | **L2 / DRAM-bound loops** | ×1.00 | ×1.00 – 1.02; **byte count ×1.22 – 1.35**, because it stays compute-bound even when streaming from DRAM |
-| **Short loops (n ≤ 128)** | sawtooth 0.67 – 1.38 | **0.79 – 1.31**; 512-bit is **slower at 29 %** of lengths and faster at 45 % |
+| **Short loops (n ≤ 128)** | sawtooth 0.67 – 1.38 | **0.67 – 1.40**; 512-bit is **more than 2 % slower at 37 %** of lengths (worst **−33 %**) and faster at 52 %, with rotating L1 buffers ([`var/`](research/simd-width/var)). Chart 11 shows the first sweep (fixed buffer): 0.79 – 1.31, slower at 29 % |
 | **Code size** | larger EVEX encodings | **+10 %** for these kernels |
 
 <details>
@@ -159,7 +159,37 @@ Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-
 **What this means for the browser:**
 - Only **compiler-vectorized** loops follow this flag. The hand-written SIMD in Skia, libyuv, dav1d and BoringSSL does not.
 - **Estimate (Amdahl's law):** if 1–5 % of browser cycles run in such loops, switching to 512-bit would give **+0.1 to +1.5 % speed** and **−0.3 to −1.5 % core energy**. That is below this benchmark's 1–2 % detection floor.
-- **Verdict:** 512-bit is the better default on this chip, but the gain stays small. The 256-bit cap is an Intel-era precaution against AVX-512 clock penalties, which AMD does not have. **Next build: drop the flag (LLVM's default is 512) and confirm with the 5-round A/B benchmark.**
+- **Microbenchmark verdict:** 512-bit looked like the better default on this chip, with a small gain. The 256-bit cap is an Intel-era precaution against AVX-512 clock penalties, which AMD does not have. So the browser was rebuilt at 512-bit and benchmarked.
+
+### 📏 Browser A/B: 512-bit loses, keep 256-bit
+
+- **Build:** identical to this one except for the vector width. The `-mprefer-vector-width=256` flag was dropped, and the same PGO profile was reused (no out-of-date warnings).
+  - chrome.dll: **+0.36 %** size (`.text` +0.13 %).
+  - 512-bit (zmm) instructions: **81,088 → 339,911**.
+  - 256-bit (ymm) instructions: **685,060 → 418,615**.
+- **Test:** the [benchmark](benchmark) harness, 5 rounds, rotated order, run on AC power with no internet traffic. All 10 arm-rounds and the counter calibration were valid.
+- **Decision rule:** registered before any 512-bit data existed ([plan amendment 2](benchmark/configs/plan.json)):
+  - **R1:** no metric measurably worse.
+  - **R2:** I-cache misses no more than 2 % worse.
+  - **R3:** energy not measurably worse.
+
+| W (512-bit) vs B (256-bit), positive = 512-bit better | Δ (median of 5 paired rounds) | 95 % CI | Quality |
+|---|---|---|---|
+| **Text decoding** (`TextDecoder`, UTF-8) | **−3.8 %** | −9.6 to −3.0 | **measured: slower in all 5 rounds** |
+| JSON parse + stringify | −2.3 % | −3.3 to +2.6 | within noise (slower in 4 of 5) |
+| Page rendering throughput | +2.7 % | −0.5 to +2.9 | within noise (faster in 4 of 5) |
+| Speedometer 3.1 | −0.1 % | −1.2 to +1.9 | within noise |
+| Image decode (PNG, JPEG, WebP, AVIF), canvas blur, gzip | −0.4 to +1.3 % | | within noise |
+| Cycles per task (rendering, probes, Speedometer) | −0.4 to +0.1 % | | within noise |
+| Energy (rendering, Speedometer, video), idle power | −0.3 to +2.2 % | | within noise |
+| I-cache misses per 1,000 instructions, Speedometer | **+4.5 %** (fewer misses) | +3.4 to +5.6 | measured |
+| Negative controls (JS JIT, Wasm SIMD, SHA-256 asm) | −0.2 to 0 % | | flat |
+
+- **Result: keep 256-bit.** R1 fails on text decoding; R2 and R3 hold.
+- **Why:** text decoding and JSON work on many short strings. That is where 512-bit's later main-loop start costs most, the weak spot the microbenchmark predicted. The browser spends too little time in long auto-vectorized loops for the gains to show above noise.
+- **The I-cache did not get worse:** code size grew by only 0.36 %, and Speedometer had fewer I-cache misses at 512-bit.
+- **No compiler option fixed the short loops** without losing the long-loop gains. A masked epilogue would ([`research/simd-width/var`](research/simd-width/var)), but this clang cannot generate one yet.
+- Full results: [`benchmark/w512/RESULTS.md`](benchmark/w512/RESULTS.md).
 
 ### 🔁 Loop unrolling
 
@@ -174,7 +204,7 @@ Method, raw data and reproduction steps: [`research/simd-width/`](research/simd-
   - AVX-512 provides 32 vector registers, so even 8 chains fit.
 - **Cache size limits blocking, not unrolling.** One 4× iteration uses **256 B, 0.5 % of the 48 KB L1D**. Blocking means keeping a multi-pass working set within about **32 KB of L1D** or about **0.75 MB of the 1 MB L2**.
 - **The instruction cache is the real constraint.** The browser already runs at **3–6 I-cache misses per 1,000 instructions**, so unrolling more everywhere would cost more than it gains.
-- **Ideal for HX 370: 512-bit × 4× interleave**, which is LLVM's `znver5` default, with no global unroll increase.
+- **In isolated loops, the ideal for the HX 370 is 512-bit × 4× interleave**, which is LLVM's `znver5` default, with no global unroll increase. **For the browser as a whole, 256-bit measured better** (see the browser A/B above), and LLVM's default 4× interleave stays.
 
 ---
 
@@ -239,9 +269,11 @@ build/
   scripts/     pipeline, training driver (CDP), orchestrator, compile-flag audit, guards
   z5_final-commands-audit.json
 training/      profile manifest + hashes, 21 gates (and the original thresholds), coverage, scenario mix
-benchmark/     the A/B harness (git history kept): bench/, collectors/, workloads/, tests/, results/
+benchmark/     the A/B harness (git history kept): bench/, collectors/, workloads/, tests/, results/;
+               w512/: the 512- vs 256-bit browser run
 docs/          TRAINING_REPORT.md · BUILD_REPORT.md · BUILD_DECISIONS.md (D1–D19) · charts/
-research/      simd-width/: 256- vs 512-bit study (kernels, pre-registered model, microbenchmark, RAPL energy)
+research/      simd-width/: 256- vs 512-bit study (kernels, pre-registered model, microbenchmark, RAPL energy);
+               simd-width/var/: short-loop compiler options and the masked-epilogue ceiling
 tools/         make_charts.py: regenerates every chart from benchmark/results/results.json
 ```
 

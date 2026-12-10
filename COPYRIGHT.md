@@ -7,7 +7,7 @@ This repository is **source-available for non-commercial use**. You may read, ru
 | What | Licence | File |
 |---|---|---|
 | **Code and build configuration**: `build/` (scripts, GN args, patches), `tools/`, `benchmark/` (harness), `research/` source files, and everything else not listed below | **PolyForm Noncommercial 1.0.0** | [`LICENSE.md`](LICENSE.md) |
-| **Documentation, charts and data**: every `*.md` file (except the licence files), `docs/` (including `docs/charts/*.svg`), `training/`, `benchmark/results/`, and `research/**/*.json` | **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** | [`LICENSE-DOCS.txt`](LICENSE-DOCS.txt) |
+| **Documentation, charts and data**: every `*.md` file (except the licence files), `docs/` (including `docs/charts/*.svg`), `training/`, `benchmark/results/`, `benchmark/w512/results/`, and `research/**/*.json` / `*.jsonl` | **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)** | [`LICENSE-DOCS.txt`](LICENSE-DOCS.txt) |
 
 **Attribution** for documents, charts and data: *"Peter Gabor Kosanyi, thorium-z5, https://github.com/XEF2ZQ/thorium-z5, CC BY-NC 4.0"*, and indicate whether you made changes.
 
