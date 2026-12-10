@@ -167,3 +167,19 @@ zero non-loopback connections. The next run is publication mode, `--repeat 5`, r
 of work, noise rules and the primary endpoint are unchanged. Also fixed for publication mode before it was
 ever used: metrics with a minimum effect in percentage points are compared in points (not percent of a
 zero baseline), IPC is labelled informational, and the report shows each arm's median over rounds.
+
+**D31. Amendment 2: arm W, 512-bit auto-vectorization (approved by the owner on 2026-12-10, before any arm-W
+data existed).** Arm W is arm B rebuilt with LLVM's znver5 default vector width (512-bit; B passes
+`-mprefer-vector-width=256`), reusing B's custom PGO profile unchanged (no out-of-date-profile warnings in the
+sampled objects). The run is `python -m bench run --arms B,W --repeat 5` and is published to `w512/`, never
+over the A/B/C publication. The decision rule (`configs/plan.json` → `w512_comparison`, rules R1–R3: no
+measured regression, I-cache MPKI no more than 2 % worse, energy not measured worse) is applied in code by
+`analyze.verdict_w512`. The static build comparison (chrome.dll +0.357 %, `.text` +0.133 %, zmm-register
+instructions 81,088 → 339,911) was known before the rule was written; the rule says so. A short B+W smoke
+(`20261210-055007-smoke`, no ETW) passed every phase of W.
+
+**D32. Energy Meter liveness check before real runs.** On 2026-12-10, with the display off, the 'Apu Power'
+channel (and the other SMU-reported channels) stopped updating, both its energy and its own clock, for minutes,
+while the RAPL channels kept counting. It updated normally while a browser was running. A real run (not a
+smoke run) now aborts at preflight if 'Apu Power' does not advance within 10 s under a one-core load, instead
+of recording energy metrics from a stalled counter. The harness already keeps the display on during a run.

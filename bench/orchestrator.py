@@ -62,6 +62,33 @@ class Log:
         self.f.flush()
 
 
+def emi_live_check(max_seconds: float = 10.0) -> dict:
+    """Energy metrics use the 'Apu Power' channel (reported through the AMD graphics stack). It stops updating
+    while the iGPU sleeps (seen with the display off) and catches up later, since the counter is cumulative.
+    Keep one core busy and pass as soon as both its energy and its own clock advance; fail after max_seconds."""
+    s = emimod.EmiSampler(wp.qpc, period_s=0.5)
+    ch = next((c for c in s.channels if c.lower() == "apu power"), None)
+    if not s.ok or ch is None:
+        return {"ok": False, "why": "channel not available"}
+    s.start()
+    t0 = time.perf_counter()
+    first = res = None
+    x = 0
+    try:
+        while time.perf_counter() - t0 < max_seconds:
+            x += sum(i * i for i in range(5000))
+            if s.samples:
+                cur = s.samples[-1][1][ch]
+                first = first or cur
+                if cur[0] > first[0] and cur[1] > first[1]:
+                    res = {"ok": True, "energy_delta_pwh": cur[0] - first[0], "device_ms_delta": cur[1] - first[1],
+                           "waited_s": round(time.perf_counter() - t0, 1)}
+                    break
+    finally:
+        s.stop()
+    return res or {"ok": False, "why": f"no update in {max_seconds:.0f} s (display off or meter stuck)"}
+
+
 def ccx_map() -> list[str]:
     """CPU index -> 'ccx0' / 'ccx1' from GetLogicalProcessorInformationEx L3 cache masks."""
     import ctypes
@@ -220,6 +247,10 @@ class Run:
             if not exe.exists():
                 pf["problems"].append(f"arm {a}: {exe.name} missing")
         pf["ccx"] = ccx_map()[1]
+        pf["energy_meter"] = emi_live_check()
+        if not pf["energy_meter"]["ok"] and not self.short:
+            pf["problems"].append(f"Energy Meter channel 'Apu Power' is not advancing ({pf['energy_meter']}); "
+                                  "energy metrics would be lost. A reboot usually clears this.")
         from bench.browser import launch_selftest
         pf["launch_selftest"] = launch_selftest()
         if not pf["launch_selftest"]["ok"]:
