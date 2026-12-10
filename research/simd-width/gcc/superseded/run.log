@@ -1,0 +1,2 @@
+Zen 5: cpu 2 -> RAPL_Package0_Core1_CORE, 320 long runs, AC=True
+Zen 5c: cpu 12 -> RAPL_Package0_Core10_CORE, 320 long runs, AC=True

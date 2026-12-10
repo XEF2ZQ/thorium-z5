@@ -12,4 +12,8 @@ __pycache__/
 # research build outputs
 research/**/*.obj
 research/**/*.exe
+research/**/*.o
+research/simd-width/gcc/short_curve.json
+research/simd-width/gcc/trace.jsonl
+research/simd-width/gcc/time.jsonl
 research/**/loops.json

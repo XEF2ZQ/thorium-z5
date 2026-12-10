@@ -1,0 +1,3 @@
+clang: clang version 24.0.0git (https://chromium.googlesource.com/a/external/github.com/llvm/llvm-project c3223914b50811fb3be915840f06456acb83d096)
+gcc: gcc.exe (Rev13, Built by MSYS2 project) 15.2.0
+gcc16: gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0

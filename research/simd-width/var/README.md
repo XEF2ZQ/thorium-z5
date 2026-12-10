@@ -45,5 +45,6 @@ All numbers are 512-bit speed ÷ 256-bit speed for the same kernels as [`../kern
 - **PR #241065** (any width, behind an option) and **PR #241372** (reductions) are open.
 - **Issue #193357:** an AMD engineer notes that x86 lane masks are generated inefficiently and plans an RFC.
 - **GCC** has `avx512_masked_epilogues` tuned for znver4/5. On SPEC it saved 3 % code size with performance within noise.
+  **Measured here with GCC 16.2** ([`../gcc/`](../gcc)): ×1.9 – 2.9 on short loops of unpredictable length (×1.2 – 1.4 for float and integer loops of repeated length, ×0.7 – 0.8 for byte loops), but 6 – 32 % slower than this clang in 3 of 4 long loops (one vector per main-loop iteration, no interleaving).
 
 **Worth re-testing** once Chromium's clang includes cost-model epilogue tail folding: add `-mllvm -epilogue-tail-folding-policy=prefer-fold-tail` as an extra arm of the browser benchmark.

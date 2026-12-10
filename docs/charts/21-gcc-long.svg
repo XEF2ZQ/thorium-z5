@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="916" viewBox="0 0 960 916">
+<rect width="960" height="916" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="959" height="915" fill="none" stroke="#c8c8c8"/>
+<text x="480.0" y="36.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="21" fill="#262626" text-anchor="middle" font-weight="normal" >GCC 16 masked epilogues vs Clang: long loops</text>
+<text x="480.0" y="60.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Same four loops, 14 builds, outputs identical · Zen 5 core · speed relative to the shipping build</text>
+<line x1="250.0" y1="84" x2="250.0" y2="748" stroke="#dcdcdc"/>
+<text x="250.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.00</text>
+<line x1="330.0" y1="84" x2="330.0" y2="748" stroke="#dcdcdc"/>
+<text x="330.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.25</text>
+<line x1="410.0" y1="84" x2="410.0" y2="748" stroke="#dcdcdc"/>
+<text x="410.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.50</text>
+<line x1="490.0" y1="84" x2="490.0" y2="748" stroke="#dcdcdc"/>
+<text x="490.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >0.75</text>
+<line x1="570.0" y1="84" x2="570.0" y2="748" stroke="#dcdcdc"/>
+<text x="570.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.00</text>
+<line x1="650.0" y1="84" x2="650.0" y2="748" stroke="#dcdcdc"/>
+<text x="650.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.25</text>
+<line x1="730.0" y1="84" x2="730.0" y2="748" stroke="#dcdcdc"/>
+<text x="730.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.50</text>
+<line x1="810.0" y1="84" x2="810.0" y2="748" stroke="#dcdcdc"/>
+<text x="810.0" y="764.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >1.75</text>
+<text x="238.0" y="125.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Float multiply-add</text>
+<text x="238.0" y="139.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >saxpy · L1 · median of 32 layouts</text>
+<rect x="250" y="92" width="376.3" height="15" fill="#31859C"/>
+<text x="631.3" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >1.18</text>
+<text x="668.1" y="103.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#1e7b34" text-anchor="start" font-weight="600" >▲ measured</text>
+<rect x="250" y="109" width="255.2" height="15" fill="#93CDDD"/>
+<text x="510.2" y="120.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.80</text>
+<rect x="250" y="126" width="377.9" height="15" fill="#8064A2"/>
+<text x="632.9" y="137.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.18</text>
+<rect x="250" y="143" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="154.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="207.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Float multiply-add</text>
+<text x="238.0" y="221.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >saxpy · L2</text>
+<rect x="250" y="174" width="302.9" height="15" fill="#31859C"/>
+<text x="557.9" y="185.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.95</text>
+<text x="594.7" y="185.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="191" width="320.1" height="15" fill="#93CDDD"/>
+<text x="575.1" y="202.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<rect x="250" y="208" width="312.6" height="15" fill="#8064A2"/>
+<text x="567.6" y="219.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.98</text>
+<rect x="250" y="225" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="236.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="289.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Integer sum</text>
+<text x="238.0" y="303.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >sum_u32 · L1</text>
+<rect x="250" y="256" width="258.3" height="15" fill="#31859C"/>
+<text x="513.3" y="267.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.81</text>
+<text x="550.1" y="267.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="273" width="146.5" height="15" fill="#93CDDD"/>
+<text x="401.5" y="284.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.46</text>
+<rect x="250" y="290" width="323.2" height="15" fill="#8064A2"/>
+<text x="578.2" y="301.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.01</text>
+<rect x="250" y="307" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="318.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="371.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Integer sum</text>
+<text x="238.0" y="385.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >sum_u32 · L2</text>
+<rect x="250" y="338" width="246.0" height="15" fill="#31859C"/>
+<text x="501.0" y="349.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.77</text>
+<text x="537.8" y="349.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="355" width="132.3" height="15" fill="#93CDDD"/>
+<text x="387.3" y="366.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.41</text>
+<rect x="250" y="372" width="325.3" height="15" fill="#8064A2"/>
+<text x="580.3" y="383.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.02</text>
+<rect x="250" y="389" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="400.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="453.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Byte count</text>
+<text x="238.0" y="467.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >count_u8 · L1</text>
+<rect x="250" y="420" width="218.6" height="15" fill="#31859C"/>
+<text x="473.6" y="431.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.68</text>
+<text x="510.4" y="431.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="437" width="203.7" height="15" fill="#93CDDD"/>
+<text x="458.7" y="448.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.64</text>
+<rect x="250" y="454" width="441.8" height="15" fill="#8064A2"/>
+<text x="696.8" y="465.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.38</text>
+<rect x="250" y="471" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="482.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="535.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Byte count</text>
+<text x="238.0" y="549.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >count_u8 · L2</text>
+<rect x="250" y="502" width="217.7" height="15" fill="#31859C"/>
+<text x="472.7" y="513.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.68</text>
+<text x="509.5" y="513.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="519" width="202.3" height="15" fill="#93CDDD"/>
+<text x="457.3" y="530.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.63</text>
+<rect x="250" y="536" width="442.9" height="15" fill="#8064A2"/>
+<text x="697.9" y="547.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.38</text>
+<rect x="250" y="553" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="564.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="617.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Byte blend</text>
+<text x="238.0" y="631.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >blend_u8 · L1</text>
+<rect x="250" y="584" width="301.0" height="15" fill="#31859C"/>
+<text x="556.0" y="595.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.94</text>
+<text x="592.8" y="595.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="601" width="290.6" height="15" fill="#93CDDD"/>
+<text x="545.6" y="612.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.91</text>
+<rect x="250" y="618" width="328.8" height="15" fill="#8064A2"/>
+<text x="583.8" y="629.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.03</text>
+<rect x="250" y="635" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="646.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<text x="238.0" y="699.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#262626" text-anchor="end" font-weight="600" >Byte blend</text>
+<text x="238.0" y="713.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="end" font-weight="normal" >blend_u8 · L2</text>
+<rect x="250" y="666" width="298.2" height="15" fill="#31859C"/>
+<text x="553.2" y="677.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="600" >0.93</text>
+<text x="590.0" y="677.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b3261e" text-anchor="start" font-weight="600" >▼ measured</text>
+<rect x="250" y="683" width="289.7" height="15" fill="#93CDDD"/>
+<text x="544.7" y="694.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >0.91</text>
+<rect x="250" y="700" width="325.9" height="15" fill="#8064A2"/>
+<text x="580.9" y="711.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.02</text>
+<rect x="250" y="717" width="320.0" height="15" fill="#C0504D"/>
+<text x="575.0" y="728.5" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#262626" text-anchor="start" font-weight="normal" >1.00</text>
+<line x1="250" y1="84" x2="250" y2="748" stroke="#8a8a8a"/>
+<line x1="570.0" y1="84" x2="570.0" y2="748" stroke="#4d4d4d" stroke-dasharray="4 3"/>
+<rect x="250" y="778" width="12" height="12" fill="#31859C"/>
+<text x="270.0" y="788.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >GCC 16.2 · 512-bit · masked epilogue (-O3, its znver5 default)</text>
+<rect x="250" y="800" width="12" height="12" fill="#93CDDD"/>
+<text x="270.0" y="810.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >GCC 16.2 · 256-bit · masked epilogue (-O3)</text>
+<rect x="250" y="822" width="12" height="12" fill="#8064A2"/>
+<text x="270.0" y="832.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Clang 24 (Chromium's) · 512-bit</text>
+<rect x="250" y="844" width="12" height="12" fill="#C0504D"/>
+<text x="270.0" y="854.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#262626" text-anchor="start" font-weight="normal" >Clang 24 (Chromium's) · 256-bit = 1.00 (Thorium Z5 as shipped)</text>
+<text x="480.0" y="902.0" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#6b6b6b" text-anchor="middle" font-weight="normal" >Median of 5 rotated repetitions (saxpy L1: of 32 memory layouts) · Clang 256 = 1.00 · longer = faster</text>
+</svg>

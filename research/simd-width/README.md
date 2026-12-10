@@ -23,6 +23,7 @@
 | 7. Paired medians, charts | `analyze.py` → `summary.json`, `docs/charts/9–11` |
 | 8. Loop anatomy: loop bounds parsed from the listings, iterations per call vs the measured short-loop sweep (r = 0.69) | `epilogue.py` → `epilogue.json`, `docs/charts/18–19` |
 | 9. Battery discharge: measured SoC energy changes of the browser A/B and the CPU suite applied to this laptop's battery | `battery.py` → `battery.json` |
+| 10. GCC 15/16 vs Clang: the same kernels in 14 builds, masked epilogues on and off, exact instruction counts, short and long loops, energy | [`gcc/`](gcc) → `docs/charts/21–22` |
 
 Cores used: logical CPU 2 (Zen 5, RAPL Core1) and CPU 12 (Zen 5c, RAPL Core10). The core-to-channel mapping is detected from the data. Machine: AC power, Windows 11 26300, Balanced power scheme.
 

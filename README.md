@@ -28,6 +28,7 @@
 | **Biggest wins** | **structuredClone +20 %** · **WebP decode +14 %** · **Canvas blur +4.6 %** · **CPU time −2 to 3 %** per task |
 | **Measured losses** | **gzip −4.9 %** · **branch mispredicts +3 %** on native probes |
 | **256- or 512-bit vectors?** | **Keep 256-bit.** In isolated long loops 512-bit is up to **38 % faster** and uses up to **34 % less core energy**, but it doubles every loop-edge threshold. In the whole browser (5-round A/B, same PGO profile) it was **3.8 % slower at text decoding** and **within noise everywhere else**. In a **17-program SPEC CPU 2017-style suite** the geomean is **×1.000** (speed) and **×0.999** (rate). **Battery life: no measurable change** |
+| **GCC 16's masked epilogues?** | **They fix short loops but slow down long ones.** In 4 loops, 14 builds: GCC 16's default 512-bit code with masked tails is **×1.9 – 2.9** faster on short loops of unpredictable length (×1.2 – 1.4 on float and integer loops of repeated length, ×0.7 – 0.8 on byte loops), but its one-vector main loops are **6 – 32 % slower** in 3 of 4 long loops. Chromium for Windows cannot be built with GCC anyway. [Details](#-gcc-16s-masked-epilogues-measured) |
 | **vs the official Thorium 138** | **+30 % rendering throughput** · **+7.5 % Speedometer** · **P95 input latency 674 vs 898 ms**, but **slower startup** (≈ 500 ms vs 300–380 ms) |
 | **Honesty clause** | The Thorium 138 comparison mixes **21 Chromium versions** and a different compiler, ISA target and profile: it shows **what you gain by switching**, never **what PGO did** |
 
@@ -200,7 +201,81 @@ k_saxpy_w512:                         ; n in r9                       │ 256-bi
 **The fix exists, but not in this compiler:**
 - **Masked epilogue:** AVX-512 can finish any remainder in **one** iteration with a lane mask (`k` register). The 512-bit remainder then takes at most 4 iterations (up to 3 zmm + 1 masked) instead of up to 14 (7 ymm + 7 scalar). Hand-written ([`var/masked.c`](research/simd-width/var/masked.c), bit-identical output), it lifts short loops from ×1.02 to **×1.31** (geomean, n = 1–128), slower at only 3 % of lengths.
 - **The catch: store-to-load forwarding.** A masked load does not receive forwarded data from a store that is still in flight. When a loop reads what the previous call just wrote (common in browser code: copy then transform), the masked version waits for the store to reach L1. In that setting it is **×0.78**, slower at 83 % of lengths. A compiler must weigh this, and LLVM's cost model does not model it yet.
-- **Status:** LLVM's tail-folded epilogue landed 2026-11-06 (PR #208764, forced widths only); a general version and reductions are open (PRs #241065, #241372). Chromium's clang (`c3223914`, 2026-10-29) predates all of them. GCC has `avx512_masked_epilogues` tuned for znver4/5. Every compiler option available in this clang was measured: none removes the short-loop loss without losing the long-loop gain ([`var/`](research/simd-width/var)).
+- **Status:** LLVM's tail-folded epilogue landed 2026-11-06 (PR #208764, forced widths only); a general version and reductions are open (PRs #241065, #241372). Chromium's clang (`c3223914`, 2026-10-29) predates all of them. GCC 16 masks epilogues by default for znver4/5 at `-O3` ([measured below](#-gcc-16s-masked-epilogues-measured)). Every compiler option available in this clang was measured: none removes the short-loop loss without losing the long-loop gain ([`var/`](research/simd-width/var)).
+
+### 🧪 GCC 16's masked epilogues, measured
+
+> **The question:** GCC 16 already does what Chromium's clang cannot. It finishes the remainder of a 512-bit loop in **one masked iteration**, and enables this **by default for `znver5` at `-O3`**. Does that keep 512-bit's long-loop gains, remove its short-loop losses, and match Clang's efficiency?
+
+**Answer: it fixes the edges of the loop but makes the middle slower.**
+- **Short loops: mostly fixed.** When the length changes on every call, GCC 16's masked 512-bit code is **×1.9 – 2.9** the speed of the shipping build on all four loops, because one masked pass replaces a chain of tail branches that mispredict. With repeated lengths it is **×1.43** (saxpy) and **×1.22** (integer sum), but **×0.72** and **×0.80** on the two byte loops.
+- **Long loops: the gain survives only in saxpy, and only in L1** (**×1.18**, the same as Clang 512; ×0.95 from L2, where Clang 512 is ×0.98). The integer sum is **×0.81**, byte count **×0.68** and blend **×0.94**, where Clang 512 reaches ×1.01, ×1.38 and ×1.03. Switching masking off does not change these numbers: **the loss comes from GCC's main loops, not from the mask.**
+- **Not an option for Thorium:** Chromium on Windows builds only with clang-cl, the PGO profile is in LLVM's format, and at Chromium's `-O2` GCC does no masking at all.
+
+**How it was tested.**
+- The same four loops ([`kernels.c`](research/simd-width/kernels.c)) were built **14 ways** and linked into one driver:
+  - Chromium's clang 24 at 256 and 512 bits (the shipping build and the 512-bit rebuild);
+  - **GCC 16.2.0** at `-O2` and `-O3`, 256 and 512 bits, masking on (its default) and off;
+  - GCC 15.2 for comparison.
+- **Outputs are identical in 17,528 checks.**
+- **Every instruction of every call was counted exactly** by single-stepping, and classified as scalar, branch, xmm, ymm, zmm or mask register.
+- Timing rotated the build order over 5 repetitions on one Zen 5 and one Zen 5c core (which agree within 3 %), with per-core RAPL energy.
+- Details, listings and data: [`research/simd-width/gcc/`](research/simd-width/gcc).
+
+```asm
+k_saxpy_h3_512:                        ; GCC 16.2 -O3 -march=znver5, 512-bit (its default)
+.L4:                                   ; main loop: ONE zmm = 16 floats / iter      │ Clang: 4 zmm = 64 floats
+  vmovups      zmm0, [rdx+rax]
+  vfmadd213ps  zmm0, zmm2, [rcx+rax]
+  vmovups      [rcx+rax], zmm0
+  add rax, 64 ; cmp rax, r8 ; jne .L4
+.L3:                                   ; the whole remainder (1-15 floats) in one pass │ Clang: up to 7 ymm + 7 scalar
+  vpbroadcastb xmm0, r9d               ;   r9 = min(n - i, 16)
+  vpcmpub      k1, xmm0, [.LC0], 6     ;   k1 = lanes below r9 (.LC0 = 0, 1, ..., 15)
+  vmovups      zmm1{k1}{z}, [rcx+rax*4]
+  vmovups      zmm0{k1}{z}, [rdx+rax*4]
+  vfmadd132ps  zmm0{k1}{z}, zmm1, zmm2
+  vmovups      [rcx+rax*4]{k1}, zmm0   ;   masked store: lanes past n are not touched
+```
+
+<p align="center"><img src="docs/charts/21-gcc-long.svg" width="100%" alt="GCC 16 masked epilogues vs Clang, long loops: speed relative to the shipping Clang 256 build"></p>
+
+**Efficiency in long loops** (L1, Zen 5): elements per cycle · IPC · instructions per element.
+
+| Loop | Clang 256 (shipped) | Clang 512 | **GCC 16 512, masked** | GCC 16 256, masked |
+|---|---|---|---|---|
+| **saxpy** (float FMA) | 6.7 · 3.23 · 0.48 | **8.0** · 1.95 · 0.24 | **7.9** · 3.07 · 0.38 | 5.4 · 4.10 · 0.76 |
+| **Integer sum** | 9.6 · 5.78 · 0.60 | **9.7** · 2.97 · 0.30 | 7.8 · 3.46 · 0.45 | 4.4 · 3.88 · 0.88 |
+| **Byte count** | 9.0 · 5.38 · 0.60 | **12.5** · 2.95 · 0.24 | 6.2 · 1.75 · 0.28 | 5.8 · 3.25 · 0.56 |
+| **Byte blend** | 6.9 · 4.34 · 0.63 | **7.1** · 1.97 · 0.28 | 6.5 · 2.36 · 0.36 | 6.3 · 4.54 · 0.72 |
+| **Core energy per element** (4 loops, vs shipped) | 1.00 | **0.66 – 0.84** | 0.85 – 1.01 | 1.00 – 1.63 |
+
+- **Higher IPC is not more work.** GCC's 256-bit saxpy has the highest IPC (4.10) and is still 20 % slower, because it needs 0.76 instructions per element instead of 0.48. On a double-pumped core a zmm instruction is one instruction but two passes through a 256-bit pipe, so **elements per cycle** is the measure that counts.
+- **No interleaving, so less instruction-level parallelism.** Clang's main loop handles **4 vectors per iteration** with **4 independent accumulators**. GCC handles **1 vector** with **1 accumulator**: one dependency chain and one counter, compare and branch per vector. Its integer sum runs at about 2 cycles per vector at either width (1.8 at 256-bit, 2.05 at 512-bit).
+- **Byte loops widen through cross-lane shuffles.** For `count += (p[i] == c)`, GCC compares 64 bytes at once, then widens them bytes → words → dwords with **6 `vpmovzx` and 3 `vextracti64x4`**, which move data between the two 256-bit halves (18 instructions per 64 bytes). Clang loads 8 bytes per compare, compares into mask registers and expands each mask with `vpmovm2d`, so nothing crosses halves. Instructions per element are close (0.28 vs Clang 512's 0.24), but GCC's loop runs at IPC 1.75 against Clang 512's 2.95, so the shuffles are the likely bottleneck (not confirmed with counters).
+
+<p align="center"><img src="docs/charts/22-gcc-short.svg" width="100%" alt="GCC 16 masked epilogues vs Clang, short loops n = 1-128: predictable and random lengths, and reads of data just written"></p>
+
+**Short loops, per call** (n = 1–128; Zen 5; exact counts by single-stepping):
+
+| Loop | Clang 256: instructions · branches · IPC | **GCC 16 512 masked** | Cycles per call, Clang 256: repeated → random length | **GCC 16 512 masked** |
+|---|---|---|---|---|
+| **saxpy** | 74 · 13.1 · 4.85 | **49 · 7.6 · 5.00** | 17.8 → 81 | **12.8 → 40** |
+| **Integer sum** | 101 · 13.1 · 6.91 | **63 · 7.6 · 5.70** | 15.9 → 79 | **13.2 → 41** |
+| **Byte count** | 101 · 13.0 · 6.16 | **64 · 4.5 · 3.10** (+3 mask ops) | 18.2 → 81 | **24.9 → 29** |
+| **Byte blend** | 111 · 13.0 · 7.36 | **62 · 4.5 · 3.67** | 16.6 → 84 | **20.5 → 29** |
+
+- **Per call, the masked 512-bit code executes 34–44 % fewer instructions and 42–65 % fewer branches than the shipping build.** That is what pays off when lengths are unpredictable: a changing length adds **63 – 67 cycles per call** to the shipping build (mispredicted loop exits), but only **27 – 28** to GCC's masked code in the float and integer loops (it still mispredicts its main-loop exit) and **4 – 9** in the byte loops.
+- **Two costs remain.**
+  - With repeated lengths, the byte loops are slower (**×0.72**, **×0.80**): building and widening the mask costs more than branches that predict well.
+  - When a call reads what the previous call just wrote, the masked load gets **no store-to-load forwarding** (**×0.78** saxpy, **×0.59** blend), the same effect as the hand-written ceiling above.
+- **At `-O2`** (Chromium's level) GCC 16 emits no masked or vector epilogues. Its byte loops then fall to **×0.70** and **×0.50** with repeated lengths, because their tails are scalar.
+- **GCC 15.2** with `--param vect-partial-vector-usage=1` generates the same main loops and gives the same results within 1–2 %.
+
+**Verdict.**
+- **Masked epilogues work.** On real compiler output they remove 512-bit's short-loop penalty in the float and integer loops, and with unpredictable lengths they cut the time per call by **half to two-thirds** in all four.
+- **GCC 16 is not the better compiler for this chip.** Its one-vector main loops give back 6–32 % in three of four long loops, and it cannot build Chromium for Windows.
+- **What is needed:** Clang's interleaved, mask-register main loops plus one masked tail, chosen by a cost model that knows about store forwarding. That is the open LLVM work. **Until Chromium's clang has it, keep 256-bit.**
 
 ### 📏 Browser A/B: 512-bit loses, keep 256-bit
 
@@ -321,6 +396,7 @@ The meter used here reads the **SoC, not the whole laptop**, so *s* is not measu
 
 **What would change the decision.**
 - **Masked (tail-folded) epilogues chosen by the cost model.** They cut the 512-bit tail to at most 4 iterations and, hand-written, lifted short loops from ×1.02 to ×1.31. The cost model must also account for the missing store-to-load forwarding (×0.78 when data was just written). This is the open LLVM work (PRs #241065, #241372); re-test when Chromium's clang includes it.
+  - **GCC 16 already masks by default** ([measured](#-gcc-16s-masked-epilogues-measured)): ×1.9 – 2.9 on unpredictable short loops, but its one-vector main loops lose 6 – 32 % in 3 of 4 long loops. **The masked tail has to come together with Clang's interleaved main loop.**
 - **A full-width 512-bit datapath** (desktop Zen 5, or a future mobile core). Then long loops also halve their *execution* cycles, and the balance moves toward 512. The suite in [`research/cpu-suite/`](research/cpu-suite) is portable and answers that question in about 85 minutes of measurement.
 - **Per-component width.** The flag can be set per build target (GN `cflags`): LLVM records it as a per-function attribute (`prefer-vector-width`), which survives ThinLTO. Long-row C code (libyuv's C fallbacks, JPEG colour conversion) gains 2–3 %, but in Chromium these paths are already hand-vectorized, so the browser-level gain would be below what can be measured.
 
@@ -393,6 +469,7 @@ The meter used here reads the **SoC, not the whole laptop**, so *s* is not measu
 - **The PGO training thresholds were revised after seeing data** (see above). The benchmark was not.
 - **The CPU suite is SPEC-style, not SPEC.** Its programs are Chromium's own libraries built without their hand-written SIMD, which is right for judging the compiler flag but not how Chromium ships them. Before its predictions were written, a correctness check had run 7 of its 17 programs once at both widths (disclosed in [`research/cpu-suite/`](research/cpu-suite)).
 - **Battery numbers are derived, not measured on battery.** They apply SoC energy changes measured on AC power to this laptop's capacity and Windows' runtime estimate, with the SoC's share of laptop power bounded rather than measured.
+- **The GCC comparison covers four loops, not the browser.** Chromium for Windows cannot be built with GCC, so GCC's effect on the whole browser is not measured. Cycles in that study are time × measured clock; instruction counts are exact.
 - **No binaries are distributed:** Widevine CDM and codec licensing. Build it yourself from the scripts.
 
 ---
@@ -412,6 +489,8 @@ docs/          TRAINING_REPORT.md · BUILD_REPORT.md · BUILD_DECISIONS.md (D1�
 research/      simd-width/: 256- vs 512-bit study (kernels, pre-registered model, microbenchmark, RAPL energy),
                  epilogue.py (loop anatomy from the listings), battery.py (battery-discharge model);
                simd-width/var/: short-loop compiler options and the masked-epilogue ceiling;
+               simd-width/gcc/: GCC 15/16 vs Clang, masked epilogues, 14 builds of the same loops,
+                 exact instruction counts (single-stepping), RAPL energy, charts 21-22 (charts.py);
                cpu-suite/: SPEC CPU 2017-style suite of 17 programs from Chromium's third_party tree,
                  256- vs 512-bit, speed + rate + RAPL energy, predictions committed before measuring
 tools/         make_charts.py: charts 0-8 from benchmark/results/results.json;
@@ -427,6 +506,7 @@ python -m bench run --arms A,B,C --repeat 5                   # full publication
 cd ..; python tools/make_w512_charts.py                       # 512- vs 256-bit browser charts (12-15)
 python research/simd-width/epilogue.py                        # loop anatomy and model (18-19)
 python research/simd-width/battery.py                         # battery-discharge numbers
+python research/simd-width/gcc/charts.py                      # GCC 16 vs Clang charts (21-22)
 ```
 
 The CPU suite (charts 16–17) has its own steps in [`research/cpu-suite/`](research/cpu-suite).
