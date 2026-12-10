@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="632" viewBox="0 0 760 632" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Native probe throughput, W vs B (index, B = 100)">
+<rect width="760" height="632" fill="#ffffff"/>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#191919">Native probe throughput, W vs B (index, B = 100)</text>
+<text x="16" y="42" font-size="12" fill="#666666">Higher is better. ctl_* are negative controls (expected ~100).</text>
+<rect x="210" y="50" width="10" height="10" rx="2" fill="#f47230"/><text x="224" y="59" font-size="11" fill="#191919">arm B</text>
+<rect x="280" y="50" width="10" height="10" rx="2" fill="#7c5cd6"/><text x="294" y="59" font-size="11" fill="#191919">arm W</text>
+<line x1="210.0" y1="64" x2="210.0" y2="598" stroke="#e4e4e4" stroke-width="1"/><text x="210.0" y="612" font-size="10" fill="#666666" text-anchor="middle">0</text>
+<line x1="363.3" y1="64" x2="363.3" y2="598" stroke="#e4e4e4" stroke-width="1"/><text x="363.3" y="612" font-size="10" fill="#666666" text-anchor="middle">50</text>
+<line x1="516.7" y1="64" x2="516.7" y2="598" stroke="#e4e4e4" stroke-width="1"/><text x="516.7" y="612" font-size="10" fill="#666666" text-anchor="middle">100</text>
+<line x1="670.0" y1="64" x2="670.0" y2="598" stroke="#e4e4e4" stroke-width="1"/><text x="670.0" y="612" font-size="10" fill="#666666" text-anchor="middle">150</text>
+<text x="440" y="626" font-size="11" fill="#666666" text-anchor="middle">index (B = 100)</text>
+<line x1="516.7" y1="60" x2="516.7" y2="598" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="202" y="83" font-size="11" fill="#191919" text-anchor="end">json</text>
+<rect x="210" y="64" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, json: 100 index (B = 100)</title></rect><text x="520.7" y="75" font-size="10" fill="#191919">100</text>
+<rect x="210" y="80" width="298.5" height="14" rx="2" fill="#7c5cd6"><title>arm W, json: 97.34 index (B = 100)</title></rect><text x="512.5" y="91" font-size="10" fill="#191919">97.3</text>
+<text x="202" y="127" font-size="11" fill="#191919" text-anchor="end">clone</text>
+<rect x="210" y="108" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, clone: 100 index (B = 100)</title></rect><text x="520.7" y="119" font-size="10" fill="#191919">100</text>
+<rect x="210" y="124" width="309.7" height="14" rx="2" fill="#7c5cd6"><title>arm W, clone: 101 index (B = 100)</title></rect><text x="523.7" y="135" font-size="10" fill="#191919">101</text>
+<text x="202" y="171" font-size="11" fill="#191919" text-anchor="end">textdecoder</text>
+<rect x="210" y="152" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, textdecoder: 100 index (B = 100)</title></rect><text x="520.7" y="163" font-size="10" fill="#191919">100</text>
+<rect x="210" y="168" width="295.0" height="14" rx="2" fill="#7c5cd6"><title>arm W, textdecoder: 96.2 index (B = 100)</title></rect><text x="509.0" y="179" font-size="10" fill="#191919">96.2</text>
+<text x="202" y="215" font-size="11" fill="#191919" text-anchor="end">decode_png</text>
+<rect x="210" y="196" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, decode_png: 100 index (B = 100)</title></rect><text x="520.7" y="207" font-size="10" fill="#191919">100</text>
+<rect x="210" y="212" width="308.8" height="14" rx="2" fill="#7c5cd6"><title>arm W, decode_png: 100.7 index (B = 100)</title></rect><text x="522.8" y="223" font-size="10" fill="#191919">101</text>
+<text x="202" y="259" font-size="11" fill="#191919" text-anchor="end">decode_jpg</text>
+<rect x="210" y="240" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, decode_jpg: 100 index (B = 100)</title></rect><text x="520.7" y="251" font-size="10" fill="#191919">100</text>
+<rect x="210" y="256" width="310.5" height="14" rx="2" fill="#7c5cd6"><title>arm W, decode_jpg: 101.2 index (B = 100)</title></rect><text x="524.5" y="267" font-size="10" fill="#191919">101</text>
+<text x="202" y="303" font-size="11" fill="#191919" text-anchor="end">decode_webp</text>
+<rect x="210" y="284" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, decode_webp: 100 index (B = 100)</title></rect><text x="520.7" y="295" font-size="10" fill="#191919">100</text>
+<rect x="210" y="300" width="305.5" height="14" rx="2" fill="#7c5cd6"><title>arm W, decode_webp: 99.63 index (B = 100)</title></rect><text x="519.5" y="311" font-size="10" fill="#191919">99.6</text>
+<text x="202" y="347" font-size="11" fill="#191919" text-anchor="end">decode_avif</text>
+<rect x="210" y="328" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, decode_avif: 100 index (B = 100)</title></rect><text x="520.7" y="339" font-size="10" fill="#191919">100</text>
+<rect x="210" y="344" width="309.2" height="14" rx="2" fill="#7c5cd6"><title>arm W, decode_avif: 100.8 index (B = 100)</title></rect><text x="523.2" y="355" font-size="10" fill="#191919">101</text>
+<text x="202" y="391" font-size="11" fill="#191919" text-anchor="end">canvas_blur</text>
+<rect x="210" y="372" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, canvas_blur: 100 index (B = 100)</title></rect><text x="520.7" y="383" font-size="10" fill="#191919">100</text>
+<rect x="210" y="388" width="302.1" height="14" rx="2" fill="#7c5cd6"><title>arm W, canvas_blur: 98.52 index (B = 100)</title></rect><text x="516.1" y="399" font-size="10" fill="#191919">98.5</text>
+<text x="202" y="435" font-size="11" fill="#191919" text-anchor="end">gzip</text>
+<rect x="210" y="416" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, gzip: 100 index (B = 100)</title></rect><text x="520.7" y="427" font-size="10" fill="#191919">100</text>
+<rect x="210" y="432" width="306.7" height="14" rx="2" fill="#7c5cd6"><title>arm W, gzip: 100 index (B = 100)</title></rect><text x="520.7" y="443" font-size="10" fill="#191919">100</text>
+<text x="202" y="479" font-size="11" fill="#191919" text-anchor="end">ctl_js_int</text>
+<rect x="210" y="460" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, ctl_js_int: 100 index (B = 100)</title></rect><text x="520.7" y="471" font-size="10" fill="#191919">100</text>
+<rect x="210" y="476" width="306.1" height="14" rx="2" fill="#7c5cd6"><title>arm W, ctl_js_int: 99.81 index (B = 100)</title></rect><text x="520.1" y="487" font-size="10" fill="#191919">99.8</text>
+<text x="202" y="523" font-size="11" fill="#191919" text-anchor="end">ctl_wasm_simd</text>
+<rect x="210" y="504" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, ctl_wasm_simd: 100 index (B = 100)</title></rect><text x="520.7" y="515" font-size="10" fill="#191919">100</text>
+<rect x="210" y="520" width="306.7" height="14" rx="2" fill="#7c5cd6"><title>arm W, ctl_wasm_simd: 100 index (B = 100)</title></rect><text x="520.7" y="531" font-size="10" fill="#191919">100</text>
+<text x="202" y="567" font-size="11" fill="#191919" text-anchor="end">ctl_sha256</text>
+<rect x="210" y="548" width="306.7" height="14" rx="2" fill="#f47230"><title>arm B, ctl_sha256: 100 index (B = 100)</title></rect><text x="520.7" y="559" font-size="10" fill="#191919">100</text>
+<rect x="210" y="564" width="306.7" height="14" rx="2" fill="#7c5cd6"><title>arm W, ctl_sha256: 100 index (B = 100)</title></rect><text x="520.7" y="575" font-size="10" fill="#191919">100</text>
+</svg>

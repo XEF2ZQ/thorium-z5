@@ -1,0 +1,6674 @@
+{
+ "schema_version": 1,
+ "run_id": "20261210-124315",
+ "mode": "publication",
+ "short": false,
+ "etw": true,
+ "plan_sha256": "085f6070bd1c4b92c36d13e14a50f35141a0d532a43ab76ba670db7dfed2ec89",
+ "aborted": null,
+ "host": {
+  "cpu": {
+   "Name": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M           ",
+   "NumberOfCores": 12,
+   "NumberOfLogicalProcessors": 24,
+   "MaxClockSpeed": 2000
+  },
+  "gpu": {
+   "Name": "AMD Radeon(TM) 890M Graphics",
+   "DriverVersion": "32.0.13022.1001"
+  },
+  "os": {
+   "Caption": "Microsoft Windows 11 Home",
+   "Version": "10.0.26300",
+   "BuildNumber": "26300"
+  },
+  "ram_bytes": 33412722688,
+  "model": "ASUSTeK COMPUTER INC. ROG Zephyrus G16 GA605WI_GA605WI",
+  "power_scheme": "Balanced",
+  "python": "3.12.10"
+ },
+ "calibration": {
+  "ok": true,
+  "failures": [],
+  "summary": {
+   "loop": {
+    "instr_err_pct": 0.223,
+    "branch_err_pct": 0.093,
+    "mispredict_per_iter": 2.9918333333333335e-05,
+    "ipc": 1.99,
+    "reps_instr_err_pct": [
+     0.223,
+     0.212,
+     0.386
+    ],
+    "reps_branch_err_pct": [
+     0.093,
+     0.089,
+     0.157
+    ]
+   },
+   "random": {
+    "instr_err_pct": 0.354,
+    "branch_err_pct": 0.496,
+    "mispredict_per_iter": 0.5003,
+    "reps_instr_err_pct": [
+     0.362,
+     0.337,
+     0.354
+    ],
+    "reps_branch_err_pct": [
+     0.506,
+     0.474,
+     0.496
+    ]
+   },
+   "icache": {
+    "icmiss_mpki_icache_mode": 9.548,
+    "icmiss_mpki_loop_mode": 0.0226,
+    "icfetch_per_kins_icache_mode": 108.15
+   },
+   "no_pmc_fraction": 0.0,
+   "lost": 0,
+   "aux": {
+    "calib1": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 6012524404.0,
+     "IcacheMisses": 129841.0,
+     "ICMiss": 129843.0,
+     "InstructionRetired": 6012524473.0,
+     "TotalCycles": 3020270123.0
+    },
+    "calib2": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 4064134156.0,
+     "IcacheMisses": 145078.0,
+     "ICMiss": 145079.0,
+     "InstructionRetired": 4064134257.0,
+     "TotalCycles": 5028930601.0
+    },
+    "calib3": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 2224598124.0,
+     "IcacheMisses": 21170310.0,
+     "ICMiss": 21170311.0,
+     "InstructionRetired": 2224598052.0,
+     "TotalCycles": 1607943191.0
+    },
+    "calib4": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 6012521512.0,
+     "IcacheMisses": 123281.0,
+     "ICMiss": 123280.0,
+     "InstructionRetired": 6012521474.0,
+     "TotalCycles": 3017465136.0
+    },
+    "calib5": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 4064223494.0,
+     "IcacheMisses": 140492.0,
+     "ICMiss": 140493.0,
+     "InstructionRetired": 4064223493.0,
+     "TotalCycles": 5026384528.0
+    },
+    "calib6": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 2224666334.0,
+     "IcacheMisses": 21196925.0,
+     "ICMiss": 21196927.0,
+     "InstructionRetired": 2224666222.0,
+     "TotalCycles": 1609483294.0
+    },
+    "calib7": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 6013064803.0,
+     "IcacheMisses": 125117.0,
+     "ICMiss": 125120.0,
+     "InstructionRetired": 6013064808.0,
+     "TotalCycles": 3018386570.0
+    },
+    "calib8": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 4077689073.0,
+     "IcacheMisses": 176876.0,
+     "ICMiss": 176880.0,
+     "InstructionRetired": 4077689060.0,
+     "TotalCycles": 5032877129.0
+    },
+    "calib9": {
+     "DcacheMisses": 0.0,
+     "FRRetiredx86Instructions": 2224838503.0,
+     "IcacheMisses": 21257062.0,
+     "ICMiss": 21257063.0,
+     "InstructionRetired": 2224838490.0,
+     "TotalCycles": 1607652335.0
+    }
+   }
+  },
+  "error": null
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "order": [
+    "B",
+    "W"
+   ],
+   "waits": {
+    "B": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0091
+    },
+    "W": {
+     "waited_s": 125,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0093
+    }
+   }
+  },
+  {
+   "round": 1,
+   "order": [
+    "W",
+    "B"
+   ],
+   "waits": {
+    "W": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0092
+    },
+    "B": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0094
+    }
+   }
+  },
+  {
+   "round": 2,
+   "order": [
+    "B",
+    "W"
+   ],
+   "waits": {
+    "B": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0094
+    },
+    "W": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0093
+    }
+   }
+  },
+  {
+   "round": 3,
+   "order": [
+    "W",
+    "B"
+   ],
+   "waits": {
+    "W": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0097
+    },
+    "B": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0092
+    }
+   }
+  },
+  {
+   "round": 4,
+   "order": [
+    "B",
+    "W"
+   ],
+   "waits": {
+    "B": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0088
+    },
+    "W": {
+     "waited_s": 120,
+     "idle_reached": true,
+     "last_30s_busy_mean": 0.0109
+    }
+   }
+  }
+ ],
+ "arms": {
+  "B": {
+   "label": "Z5: same as A, custom-trained PGO profile",
+   "rounds": [
+    {
+     "round": 0,
+     "position": 0,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 35.95366972369478,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.3245839829481414,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 562.91,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 512.475,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.3,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 689.5999999999999,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 4039.702325,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6387.34422,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 20.31828104956268,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 223.7015458333333,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 37.14980894061349,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 116.02058710632846,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 9.067087490292524,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.7297663011122495,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 90.0,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21752578239.1545,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 55291275585.225464,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 210543402.70743853,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17999448561.373936,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 28848632518.653522,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 95444278.26219527,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9165995320393137,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7892910866234301,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.8570465212215175,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.4347584634428556,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 2.9466575626866933,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.9583106128233285,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.82512750661278,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 64.51612903225806,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 44.64285713097803,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 33.00330031704851,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 73.52941179693158,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 121.95121924626125,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 71.94244616656414,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 82.64462813988433,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 75.18796985742027,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.831258645106782,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.377551021135456,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.25125626635574,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 29.069767436823568,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 19587384989.0,
+         "instructions": 24896280417.0,
+         "run_ms": 4120.495,
+         "effective_ghz": 4.75364852742207,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3826707225.0,
+         "instructions": 2806214758.0,
+         "run_ms": 1287.7101,
+         "effective_ghz": 2.971714848707019,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 205394784744.88507,
+         "instructions": 270433599846.68164,
+         "run_ms": 43161.8593,
+         "effective_ghz": 4.758710307572062,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 21362032336.0,
+         "instructions": 13236539376.0,
+         "run_ms": 7594.5644,
+         "effective_ghz": 2.8128054765063286,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 131686986374.0,
+         "instructions": 267742441209.0,
+         "run_ms": 27589.3655,
+         "effective_ghz": 4.7731067383191546,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 12568509819.0,
+         "instructions": 8723933079.0,
+         "run_ms": 4351.62,
+         "effective_ghz": 2.8882369827788272,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 88842499008.0,
+         "instructions": 192328794816.0,
+         "run_ms": 18376.4953,
+         "effective_ghz": 4.834572510025891,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1881544181.0,
+         "instructions": 1453693642.0,
+         "run_ms": 645.7196,
+         "effective_ghz": 2.913871874107585,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 30193592539.0,
+         "instructions": 19587572358.0,
+         "run_ms": 9973.8153,
+         "effective_ghz": 3.0272861117650733,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5489333109.0,
+         "instructions": 3110741164.0,
+         "run_ms": 2358.8737,
+         "effective_ghz": 2.327099203742871,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5590299583.0,
+         "instructions": 2494224190.0,
+         "run_ms": 1764.7383,
+         "effective_ghz": 3.1677782382804294,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1178515900.0,
+         "instructions": 451087407.0,
+         "run_ms": 455.3431,
+         "effective_ghz": 2.5881931668669185,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 316,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 3263169,
+       "no_pmc": 0,
+       "no_pmc_startup": 147,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 16138,
+       "tid_mismatch": 0,
+       "target_intervals": 934428
+      },
+      "tree_processes_seen": 50,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 129403.694,
+       "job_cpu_ms": 125625.0,
+       "rel_diff": 0.030079156218905497
+      },
+      "memory_peak": {
+       "private_bytes": 4444991488,
+       "working_set": 4648337408
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16115
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T12:45:32+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16118
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T12:48:40+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 31.30000001192093
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.30000001192093
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 34
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 13.599999994039536
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.300000011920929
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 14.400000005960464
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 12.700000017881393
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 46.70000001788139
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 134.09999999403954
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 157.2999999821186
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 55.20000001788139
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 34.80000001192093
+       }
+      },
+      "phase_seconds": {
+       "A": 9.05,
+       "B": 22.57,
+       "C": 37.91,
+       "D": 15.75,
+       "E": 50.77,
+       "F": 43.23
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+       "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+       "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata)",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+      }
+     }
+    },
+    {
+     "round": 1,
+     "position": 1,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 36.82812109717933,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.33506732857833116,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 468.78,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 514.235,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.3,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 674.4,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 4115.64485,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6185.20768,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.49902973760933,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 225.49868958333332,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 37.87846553461471,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 95.66048403941095,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.953253608110984,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.431073360564188,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 122.43333333333334,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 23519996573.561504,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54925653144.50362,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 208469624.70550203,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 18757858332.899384,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27569617977.605457,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 90785547.01547861,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9922529644451077,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7928601065511099,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.864791871955714,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.43609873478736766,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.710566027962198,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7311774497960234,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.755775276388371,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 68.25938563775716,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 48.309178771782136,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 39.52569168098091,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 66.66666666666667,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 123.45679021430368,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 74.62686563844696,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 81.96721309473104,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 73.5294116358031,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.937282229965156,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.402048654836891,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505047464308,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.818443813934945,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18577301741.0,
+         "instructions": 22756622991.0,
+         "run_ms": 3917.2328,
+         "effective_ghz": 4.742455373344162,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 4061347827.0,
+         "instructions": 3225963805.0,
+         "run_ms": 1362.1656,
+         "effective_ghz": 2.981537506893435,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 206554636388.6447,
+         "instructions": 271357864227.4844,
+         "run_ms": 42661.0603,
+         "effective_ghz": 4.841760493905134,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 21119565287.8552,
+         "instructions": 13437962919.574108,
+         "run_ms": 7314.1959,
+         "effective_ghz": 2.8874760228742575,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 127769841404.0,
+         "instructions": 267347435176.0,
+         "run_ms": 27124.3601,
+         "effective_ghz": 4.710520024544284,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 10079188545.0,
+         "instructions": 7281244491.0,
+         "run_ms": 3802.1279,
+         "effective_ghz": 2.6509335851116425,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 86240759986.0,
+         "instructions": 190946987549.0,
+         "run_ms": 17964.9602,
+         "effective_ghz": 4.800498249141682,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1725725065.0,
+         "instructions": 1726640595.0,
+         "run_ms": 630.4165,
+         "effective_ghz": 2.7374363853103465,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 30131520557.0,
+         "instructions": 19930247466.0,
+         "run_ms": 9984.0283,
+         "effective_ghz": 3.0179722704712284,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5450454015.0,
+         "instructions": 3163826164.0,
+         "run_ms": 2408.9311,
+         "effective_ghz": 2.2626027016712933,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5321407025.0,
+         "instructions": 2547842246.0,
+         "run_ms": 1765.768,
+         "effective_ghz": 3.0136501652538725,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1000838180.0,
+         "instructions": 552671463.0,
+         "run_ms": 480.0577,
+         "effective_ghz": 2.084828927855964,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 266,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2707984,
+       "no_pmc": 0,
+       "no_pmc_startup": 220,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 27245,
+       "tid_mismatch": 0,
+       "target_intervals": 938675
+      },
+      "tree_processes_seen": 51,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 127017.1153,
+       "job_cpu_ms": 125734.375,
+       "rel_diff": 0.010201985733813883
+      },
+      "memory_peak": {
+       "private_bytes": 4232318976,
+       "working_set": 4592898048
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16117
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:01:00+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:04:06+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.30000001192093
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 24.5
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.599999994039536
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 16.100000023841858
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 9.199999988079071
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 13.800000011920929
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 15.199999988079071
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 42.69999998807907
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 143.09999999403954
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 156.59999999403954
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.70000001788139
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.29999998211861
+       }
+      },
+      "phase_seconds": {
+       "A": 9.03,
+       "B": 22.23,
+       "C": 37.33,
+       "D": 15.43,
+       "E": 50.72,
+       "F": 43.19
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+       "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+       "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata)",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+      }
+     }
+    },
+    {
+     "round": 2,
+     "position": 0,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 37.47814670833503,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.333390309216256,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 546.72,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 507.29,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.3,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 682.4,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 3870.126075,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6274.93828,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.798342274052477,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 225.3740958333333,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 34.32206768827746,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 94.25493652666918,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.973483258095566,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.555096076801419,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 96.66666666666667,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21585153987.337147,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54820544388.325035,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 209170524.07856607,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17633119154.861767,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27794733578.73122,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 92024992.55649845,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9723356668643952,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7914754853423324,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.8552760225841471,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.4354013884527612,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.7146593882305807,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7343506653288253,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.93295499518102,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 68.49315057308192,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 48.30917870223017,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 39.52569168098091,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 68.02721093952024,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 123.45679021430368,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 73.52941179693158,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 81.30081312632291,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 71.9424460123158,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.917884485599856,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.402048654836891,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505047464308,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.901734109025078,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 19276672492.0,
+         "instructions": 23973088908.0,
+         "run_ms": 4076.8984,
+         "effective_ghz": 4.7282690419756355,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3590164799.0,
+         "instructions": 2639419458.0,
+         "run_ms": 1215.974,
+         "effective_ghz": 2.952501286211712,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 201260647872.3183,
+         "instructions": 266806458822.88416,
+         "run_ms": 41388.0099,
+         "effective_ghz": 4.862776643733196,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 20671347252.0,
+         "instructions": 13778956930.0,
+         "run_ms": 7212.7079,
+         "effective_ghz": 2.8659620684209326,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 127852854138.0,
+         "instructions": 266054177213.0,
+         "run_ms": 27182.2393,
+         "effective_ghz": 4.7035438370966,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 11121192462.0,
+         "instructions": 8048743800.0,
+         "run_ms": 4192.6585,
+         "effective_ghz": 2.652539543108508,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 86393484444.0,
+         "instructions": 190931352567.0,
+         "run_ms": 17993.9381,
+         "effective_ghz": 4.8012549539669696,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 2057632131.0,
+         "instructions": 1733959753.0,
+         "run_ms": 732.1619,
+         "effective_ghz": 2.8103512774975044,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 30254070045.0,
+         "instructions": 20104814241.0,
+         "run_ms": 10051.7094,
+         "effective_ghz": 3.009843285461476,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5259095433.0,
+         "instructions": 3041784065.0,
+         "run_ms": 2323.5378,
+         "effective_ghz": 2.263399989877505,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5151569293.0,
+         "instructions": 2547171313.0,
+         "run_ms": 1709.0525,
+         "effective_ghz": 3.0142838169102473,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 935109476.0,
+         "instructions": 510107949.0,
+         "run_ms": 455.2576,
+         "effective_ghz": 2.054022768647904,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 240,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2464762,
+       "no_pmc": 0,
+       "no_pmc_startup": 218,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 9198,
+       "tid_mismatch": 0,
+       "target_intervals": 939829
+      },
+      "tree_processes_seen": 50,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 126300.743,
+       "job_cpu_ms": 122109.375,
+       "rel_diff": 0.03432470275111966
+      },
+      "memory_peak": {
+       "private_bytes": 4438773760,
+       "working_set": 4627726336
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16116
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:06:07+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16117
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:09:12+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.30000001192093
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 24.30000001192093
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 15.699999988079071
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.900000005960464
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 14
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 12.599999994039536
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 44.5
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 137.19999998807907
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 158.69999998807907
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.79999998211861
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.10000002384186
+       }
+      },
+      "phase_seconds": {
+       "A": 9.08,
+       "B": 21.52,
+       "C": 37.44,
+       "D": 15.42,
+       "E": 50.7,
+       "F": 43.21
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+       "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+       "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata)",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+      }
+     }
+    },
+    {
+     "round": 3,
+     "position": 1,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 37.52842922329355,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.3351359326391027,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 489.87,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 516.2750000000001,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.4,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 674.4,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 3882.8469666666665,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6278.50486,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 18.998962973760932,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 224.84055625,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 35.04357757008014,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 94.14681443884038,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.983205901312255,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.721942206472159,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 107.43333333333334,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21628002118.707756,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54808863761.0,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 207976985.60032308,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17716031313.071056,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27645707597.2,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 89282974.32718216,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9825451588929894,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.8050893189907448,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.7672287336924006,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.4427731691389231,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.431344959459321,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7017129731295116,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.8486590211653,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 68.02721087056212,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 49.5049505242646,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 39.21568627450981,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 67.56756751314404,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 128.2051280091892,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 78.12500010913936,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 83.33333333333333,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 79.36507940262324,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 14.06469761018048,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.402048654836891,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505047464308,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.901734109025078,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18879631735.0,
+         "instructions": 23228496668.0,
+         "run_ms": 4001.8711,
+         "effective_ghz": 4.717701111112749,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3587362255.0,
+         "instructions": 2654541856.0,
+         "run_ms": 1213.1579,
+         "effective_ghz": 2.957044796064882,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 203130456794.56177,
+         "instructions": 268602112446.26657,
+         "run_ms": 41777.4073,
+         "effective_ghz": 4.862208306415457,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 19899667196.0,
+         "instructions": 12623683819.0,
+         "run_ms": 7011.3972,
+         "effective_ghz": 2.838188541935693,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 127134677285.0,
+         "instructions": 266031333031.0,
+         "run_ms": 27171.0852,
+         "effective_ghz": 4.679043047018232,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 11093860701.0,
+         "instructions": 8012985774.0,
+         "run_ms": 4221.4391,
+         "effective_ghz": 2.6279807521089196,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 85482912395.0,
+         "instructions": 191533675489.0,
+         "run_ms": 17700.1553,
+         "effective_ghz": 4.829500699070137,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1159097601.0,
+         "instructions": 1102820472.0,
+         "run_ms": 440.817,
+         "effective_ghz": 2.6294303554536236,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 31346332288.0,
+         "instructions": 20891182136.0,
+         "run_ms": 10179.5369,
+         "effective_ghz": 3.0793475770002856,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 6169714184.0,
+         "instructions": 3474374156.0,
+         "run_ms": 2656.3926,
+         "effective_ghz": 2.322591240466488,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 4967979470.0,
+         "instructions": 2498662216.0,
+         "run_ms": 1680.3748,
+         "effective_ghz": 2.9564710622891988,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 955071169.0,
+         "instructions": 536258522.0,
+         "run_ms": 468.3828,
+         "effective_ghz": 2.0390824961975547,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 243,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2472891,
+       "no_pmc": 0,
+       "no_pmc_startup": 215,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 17227,
+       "tid_mismatch": 0,
+       "target_intervals": 948918
+      },
+      "tree_processes_seen": 52,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 126328.2934,
+       "job_cpu_ms": 121031.25,
+       "rel_diff": 0.04376591500129095
+      },
+      "memory_peak": {
+       "private_bytes": 4325683200,
+       "working_set": 4668944384
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:21:25+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:24:30+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.30000001192093
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.19999998807907
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.099999994039536
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 14.699999988079071
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.599999994039536
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 14
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 13.199999988079071
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 43
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 139.09999999403954
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 157.59999999403954
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.69999998807907
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.19999998807907
+       }
+      },
+      "phase_seconds": {
+       "A": 9.0,
+       "B": 21.48,
+       "C": 37.27,
+       "D": 15.12,
+       "E": 50.76,
+       "F": 43.18
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+       "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+       "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata)",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+      }
+     }
+    },
+    {
+     "round": 4,
+     "position": 0,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 36.96140724531127,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.3367734045971035,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 549.27,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 502.435,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.5,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 668.8,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 3916.864558333333,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6140.98082,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.366625801749272,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 225.680125,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 35.08264679549029,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 93.72600561850705,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.931032922409921,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.67816211024765,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 102.5,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21512431216.62871,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54746778252.4,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 208666010.1503928,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17796288192.20369,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27294797526.8,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 90319858.10819295,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 2.0057587237511347,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7474279894855032,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.7454967889473312,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.41123632864377513,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.39921241651954,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7002246322146711,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.86726657081494,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 68.49315064298791,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 49.26108371491439,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 39.52569168098091,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 69.93006987177402,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 129.8701295685378,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 77.51937980914329,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 81.63265306122449,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 78.74015755422487,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.908205840293473,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.393861892339448,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505047464308,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.818443789184037,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18685809931.0,
+         "instructions": 23652919116.0,
+         "run_ms": 3953.4813,
+         "effective_ghz": 4.72641920198282,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3830163309.0,
+         "instructions": 2959794205.0,
+         "run_ms": 1291.1118,
+         "effective_ghz": 2.966562081610593,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 203450720443.08398,
+         "instructions": 267297717570.07022,
+         "run_ms": 42018.6281,
+         "effective_ghz": 4.841917255339519,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 20627712065.0,
+         "instructions": 12880524089.0,
+         "run_ms": 7193.7174,
+         "effective_ghz": 2.8674621086727705,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 125586745557.0,
+         "instructions": 265647688107.0,
+         "run_ms": 26666.4646,
+         "effective_ghz": 4.709538644916582,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 10887242077.0,
+         "instructions": 8086203155.0,
+         "run_ms": 4038.4395,
+         "effective_ghz": 2.6959032262337965,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 85302186154.0,
+         "instructions": 191099337498.0,
+         "run_ms": 17698.5501,
+         "effective_ghz": 4.819727360265517,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1705073388.0,
+         "instructions": 1456321651.0,
+         "run_ms": 632.8969,
+         "effective_ghz": 2.694077642029847,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 31441069741.0,
+         "instructions": 20918511212.0,
+         "run_ms": 10254.3853,
+         "effective_ghz": 3.0661096517408994,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 6058492768.0,
+         "instructions": 3454030466.0,
+         "run_ms": 2605.4915,
+         "effective_ghz": 2.325278270145959,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5061792613.0,
+         "instructions": 2514243263.0,
+         "run_ms": 1682.79,
+         "effective_ghz": 3.007976404067055,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 908200081.0,
+         "instructions": 508506715.0,
+         "run_ms": 480.2769,
+         "effective_ghz": 1.89099263570661,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 240,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2466191,
+       "no_pmc": 0,
+       "no_pmc_startup": 231,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 8401,
+       "tid_mismatch": 0,
+       "target_intervals": 938526
+      },
+      "tree_processes_seen": 51,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 126362.0991,
+       "job_cpu_ms": 122109.375,
+       "rel_diff": 0.034827171132437676
+      },
+      "memory_peak": {
+       "private_bytes": 4242055168,
+       "working_set": 4594147328
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:26:31+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:29:36+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.5
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 24
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.599999994039536
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 15.900000005960464
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 10.199999988079071
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 14.099999994039536
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 12.899999976158142
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 42.5
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 115.40000000596046
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 158.89999997615814
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.80000001192093
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.20000001788139
+       }
+      },
+      "phase_seconds": {
+       "A": 8.98,
+       "B": 21.52,
+       "C": 37.23,
+       "D": 15.15,
+       "E": 50.72,
+       "F": 43.2
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "224df45cbe0abb9509e68545f99dfe59ad6ca6ccc3d44485fbb25669bd394e4e",
+       "chrome.dll": "c5de75c1e236a14e6ff90fd49c0c8235387a7fb6db1d836892764aa165ca460b",
+       "chrome_elf.dll": "9e21ed0b540e3cc7f4e81936d0b3d67ec57484f6c027172d759280db1b94c2d3"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 -mprefer-vector-width=256, ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata)",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_final\\args.gn"
+      }
+     }
+    }
+   ]
+  },
+  "W": {
+   "label": "Z5-w512: same as B, 512-bit auto-vectorization (no -mprefer-vector-width)",
+   "rounds": [
+    {
+     "round": 0,
+     "position": 1,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 36.62797942584178,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.32308868236785826,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 535.97,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 511.65999999999997,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.3,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 700.8,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 3937.8639000000003,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6474.3576,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 20.72563921282799,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 223.79089166666665,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 35.43125543487258,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 97.32624104721472,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.924133620568844,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.558015658240765,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 82.3,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21398340255.808395,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54908285888.71434,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 213119100.82284403,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17817869998.484547,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 28517671835.17921,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 95797977.12870343,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9254126425909652,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.8038635082748185,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.8387115914290983,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.44098288317005463,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.5881913609125116,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7432828912282778,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.621354174503598,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 66.22516558905515,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 45.871559670653554,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 29.850746268656717,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 64.51612903225806,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 125.0,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 72.99270071404852,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 84.74576284028579,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 73.52941179693158,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.812154697838263,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.397952654662383,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505047464308,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.818443813934945,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18847549486.0,
+         "instructions": 23321552870.0,
+         "run_ms": 3994.4423,
+         "effective_ghz": 4.7184432945745645,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3767046236.0,
+         "instructions": 2825506927.0,
+         "run_ms": 1270.7689,
+         "effective_ghz": 2.9643834028358738,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 203524266255.77417,
+         "instructions": 265775082947.9945,
+         "run_ms": 42109.0307,
+         "effective_ghz": 4.833268846907326,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 21226284269.0,
+         "instructions": 13151613809.0,
+         "run_ms": 7489.5646,
+         "effective_ghz": 2.8341145851121974,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 130385302515.0,
+         "instructions": 265683108823.0,
+         "run_ms": 27894.1633,
+         "effective_ghz": 4.67428619789431,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 12203115315.0,
+         "instructions": 8858363927.0,
+         "run_ms": 4477.6544,
+         "effective_ghz": 2.725336576891687,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 89199439214.0,
+         "instructions": 193971532445.0,
+         "run_ms": 18682.9436,
+         "effective_ghz": 4.774378230954998,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1605028722.0,
+         "instructions": 1402639600.0,
+         "run_ms": 596.1472,
+         "effective_ghz": 2.6923362585616437,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 29656466393.0,
+         "instructions": 19534776831.0,
+         "run_ms": 9774.5613,
+         "effective_ghz": 3.0340457727755004,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5486556525.0,
+         "instructions": 3052368229.0,
+         "run_ms": 2481.5313,
+         "effective_ghz": 2.2109560032549256,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5219133818.0,
+         "instructions": 2447382070.0,
+         "run_ms": 1795.8116,
+         "effective_ghz": 2.9062813816326836,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 921305975.0,
+         "instructions": 468111304.0,
+         "run_ms": 434.9489,
+         "effective_ghz": 2.1181935969949572,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 251,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2558595,
+       "no_pmc": 0,
+       "no_pmc_startup": 218,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 5455,
+       "tid_mismatch": 0,
+       "target_intervals": 940998
+      },
+      "tree_processes_seen": 50,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 128681.5866,
+       "job_cpu_ms": 123781.25,
+       "rel_diff": 0.03958868245392574
+      },
+      "memory_peak": {
+       "private_bytes": 4596944896,
+       "working_set": 4937166848
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16115
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T12:50:45+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T12:53:53+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.30000001192093
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 23.700000017881393
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 32.5
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 16.600000023841858
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.800000011920929
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 15.900000005960464
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 12.599999994039536
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 47.70000001788139
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 126.80000001192093
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 156.7999999821186
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 62
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.19999998807907
+       }
+      },
+      "phase_seconds": {
+       "A": 9.12,
+       "B": 22.56,
+       "C": 37.88,
+       "D": 16.02,
+       "E": 50.73,
+       "F": 43.2
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "9e3faac5f1e7e976137a1cd62dcd7ea5401dce71fdb0caa4b68626ecbbf902d1",
+       "chrome.dll": "d72a864d99c9b3e9e421f17761c781a42d2178e67d7c10dae202d6ec8e21e0ba",
+       "chrome_elf.dll": "10b24efed784a8d49a5e2ff795209a29c8cc3f94113d2a23bbb13439bd430759"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 (LLVM's znver5 default: 512-bit vectors), ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata), the same file as arm B, reused without retraining",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_w512\\args.gn",
+       "args_gn_note": "Identical to arm B's args.gn plus thorium_znver5_prefer_vector_width = 0 (plan amendment 2)."
+      }
+     }
+    },
+    {
+     "round": 1,
+     "position": 0,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 36.38010650067021,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.3397061296515294,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 558.4,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 508.41999999999996,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.3,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 668.8,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 4017.871275,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6246.86868,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.494430174927114,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 223.41152083333336,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 35.67421438259771,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 95.40026079099626,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.97960741890486,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.553352159401402,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 102.5,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 22424956627.87042,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54411064847.6,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 208977164.4249377,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 18263867040.05338,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27535505336.8,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 91426502.37109274,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.976032913944092,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7908610485850116,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.8785192326219513,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.4331918254981389,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.551318092031848,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7149508960476259,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.557788434187636,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 66.66666666666667,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 49.26108378723433,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 38.167938948664016,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 69.93006987177402,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 125.0,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 74.3494423627079,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 80.9716599581076,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 78.74015755422487,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.927576599358918,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.397952654662383,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505047464308,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.818443813934945,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18638321041.0,
+         "instructions": 23733049706.0,
+         "run_ms": 3951.0513,
+         "effective_ghz": 4.717306768707356,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3834516369.0,
+         "instructions": 2950955967.0,
+         "run_ms": 1286.4251,
+         "effective_ghz": 2.980753694093811,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 205729991741.41214,
+         "instructions": 268330689582.37018,
+         "run_ms": 42563.3098,
+         "effective_ghz": 4.83350549353688,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 20218400576.0,
+         "instructions": 13157541434.0,
+         "run_ms": 7077.848,
+         "effective_ghz": 2.856574565602426,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 126475396155.0,
+         "instructions": 264014651557.0,
+         "run_ms": 27025.7112,
+         "effective_ghz": 4.679817497457754,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 11202130529.0,
+         "instructions": 8040672681.0,
+         "run_ms": 4208.6322,
+         "effective_ghz": 2.661703374554802,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 86251168682.0,
+         "instructions": 191132172983.0,
+         "run_ms": 17884.5142,
+         "effective_ghz": 4.822673275743772,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1193615332.0,
+         "instructions": 1130444332.0,
+         "run_ms": 461.1654,
+         "effective_ghz": 2.588258642127098,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 30046777055.0,
+         "instructions": 19971211631.0,
+         "run_ms": 9945.2887,
+         "effective_ghz": 3.021207122423706,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5298310362.0,
+         "instructions": 3011179550.0,
+         "run_ms": 2357.6258,
+         "effective_ghz": 2.247307593087928,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5191270852.0,
+         "instructions": 2498451175.0,
+         "run_ms": 1720.2878,
+         "effective_ghz": 3.0176757935503584,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 875158326.0,
+         "instructions": 503775665.0,
+         "run_ms": 428.2409,
+         "effective_ghz": 2.0436121958458426,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 241,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2461415,
+       "no_pmc": 0,
+       "no_pmc_startup": 179,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 8698,
+       "tid_mismatch": 0,
+       "target_intervals": 930370
+      },
+      "tree_processes_seen": 50,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 126564.8445,
+       "job_cpu_ms": 121250.0,
+       "rel_diff": 0.043833769072165005
+      },
+      "memory_peak": {
+       "private_bytes": 4676038656,
+       "working_set": 5020647424
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16115
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T12:55:54+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T12:58:59+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.400000005960464
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 23.5
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.5
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 15.200000017881393
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.5
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 13.900000005960464
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 12.700000017881393
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 43.80000001192093
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 111.09999999403954
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 156.69999998807907
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.900000005960464
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.19999998807907
+       }
+      },
+      "phase_seconds": {
+       "A": 9.08,
+       "B": 21.95,
+       "C": 37.22,
+       "D": 15.29,
+       "E": 50.74,
+       "F": 43.17
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "9e3faac5f1e7e976137a1cd62dcd7ea5401dce71fdb0caa4b68626ecbbf902d1",
+       "chrome.dll": "d72a864d99c9b3e9e421f17761c781a42d2178e67d7c10dae202d6ec8e21e0ba",
+       "chrome_elf.dll": "10b24efed784a8d49a5e2ff795209a29c8cc3f94113d2a23bbb13439bd430759"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 (LLVM's znver5 default: 512-bit vectors), ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata), the same file as arm B, reused without retraining",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_w512\\args.gn",
+       "args_gn_note": "Identical to arm B's args.gn plus thorium_znver5_prefer_vector_width = 0 (plan amendment 2)."
+      }
+     }
+    },
+    {
+     "round": 2,
+     "position": 1,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 37.139657566188944,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.3431756431827717,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 500.17,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 505.66999999999996,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.5,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 666.4,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 3874.882291666667,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6201.96522,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.04836530612245,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 223.6945916666667,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 34.41943819685063,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 93.38333680527285,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.875164017921279,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.584613014012575,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 106.1,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21392928678.53561,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54390207519.175934,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 205495950.9581019,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17640925662.748043,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27315326944.584232,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 88842948.15187113,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9911973826826115,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7995417779323556,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.8236533363999725,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.438219622522701,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.540221162712928,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7217836247227613,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.599279855400842,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 66.22516558905515,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 48.54368933443412,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 38.022813714064675,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 68.49315071289391,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 128.2051280091892,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 74.07407407407408,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 82.64462813988433,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 73.80073802361206,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.879250521045988,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.381620932202137,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.50505055066165,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.901734084130894,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18798317752.0,
+         "instructions": 23150456157.0,
+         "run_ms": 3976.1296,
+         "effective_ghz": 4.727793015599894,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3686420035.0,
+         "instructions": 2773431712.0,
+         "run_ms": 1243.4465,
+         "effective_ghz": 2.964679248363319,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 202947138515.60123,
+         "instructions": 267089032636.60037,
+         "run_ms": 41912.9035,
+         "effective_ghz": 4.84211594922316,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 19609180982.0,
+         "instructions": 12164901886.0,
+         "run_ms": 6861.0424,
+         "effective_ghz": 2.8580469029021014,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 125192758776.0,
+         "instructions": 263805005942.0,
+         "run_ms": 26726.2225,
+         "effective_ghz": 4.684266875949267,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 11384107001.0,
+         "instructions": 8146103510.0,
+         "run_ms": 4283.7179,
+         "effective_ghz": 2.657529572850724,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 86249646255.0,
+         "instructions": 190766258384.0,
+         "run_ms": 17961.1162,
+         "effective_ghz": 4.80202039197319,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1451436775.0,
+         "instructions": 1391959751.0,
+         "run_ms": 535.9157,
+         "effective_ghz": 2.708330386663425,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 29972536454.00595,
+         "instructions": 20022009250.50595,
+         "run_ms": 9916.6685,
+         "effective_ghz": 3.0224400920536922,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5325797386.0,
+         "instructions": 2993555770.0,
+         "run_ms": 2395.0927,
+         "effective_ghz": 2.223628916742972,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5306444905.671728,
+         "instructions": 2543682777.3658953,
+         "run_ms": 1784.0809,
+         "effective_ghz": 2.9743297547054777,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1019366756.0,
+         "instructions": 516212563.0,
+         "run_ms": 531.1117,
+         "effective_ghz": 1.9193076635291595,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 242,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2449594,
+       "no_pmc": 0,
+       "no_pmc_startup": 217,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 6622,
+       "tid_mismatch": 0,
+       "target_intervals": 935125
+      },
+      "tree_processes_seen": 52,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 125861.4859,
+       "job_cpu_ms": 122593.75,
+       "rel_diff": 0.02665499587050726
+      },
+      "memory_peak": {
+       "private_bytes": 4270551040,
+       "working_set": 4621008896
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16115
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:11:13+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16115
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:14:18+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.099999994039536
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.69999998807907
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.399999976158142
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 15.099999994039536
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.100000023841858
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 13.5
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 12.800000011920929
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 53.30000001192093
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 141.80000001192093
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 156.7999999821186
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 62
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.5
+       }
+      },
+      "phase_seconds": {
+       "A": 9.03,
+       "B": 21.59,
+       "C": 36.94,
+       "D": 15.39,
+       "E": 50.77,
+       "F": 43.21
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "9e3faac5f1e7e976137a1cd62dcd7ea5401dce71fdb0caa4b68626ecbbf902d1",
+       "chrome.dll": "d72a864d99c9b3e9e421f17761c781a42d2178e67d7c10dae202d6ec8e21e0ba",
+       "chrome_elf.dll": "10b24efed784a8d49a5e2ff795209a29c8cc3f94113d2a23bbb13439bd430759"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 (LLVM's znver5 default: 512-bit vectors), ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata), the same file as arm B, reused without retraining",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_w512\\args.gn",
+       "args_gn_note": "Identical to arm B's args.gn plus thorium_znver5_prefer_vector_width = 0 (plan amendment 2)."
+      }
+     }
+    },
+    {
+     "round": 3,
+     "position": 0,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 37.48653849464679,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.34454701522211206,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 538.6,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 507.845,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.3,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 658.4,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 3873.04945,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6282.9639799999995,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.124527696793002,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 220.30435,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 35.257166384273056,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 94.27395192431285,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 8.910525103890139,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.516452016704716,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 105.6,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 21507914855.429214,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 55084672381.6,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 206277283.84202096,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 17699222711.29544,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27792178500.6,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 89332230.36320388,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.982020674644515,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7895965305682489,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.7871682563030156,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.4323565280270649,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.423990261635856,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7243393353046094,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.584138958911508,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 66.44518273741011,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 48.78048780487805,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 38.022813714064675,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 67.56756751314404,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 125.0,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 74.62686563844696,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 83.33333333333333,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 79.36507940262324,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.927576605139896,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.389776357827476,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.251256341612226,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.901734109025078,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18782208878.0,
+         "instructions": 23675550217.0,
+         "run_ms": 3978.5537,
+         "effective_ghz": 4.72086348312956,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3753206064.0,
+         "instructions": 2928788387.0,
+         "run_ms": 1270.6115,
+         "effective_ghz": 2.953858094311282,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 202270675723.02518,
+         "instructions": 267181053948.20007,
+         "run_ms": 41440.0478,
+         "effective_ghz": 4.8810434944292025,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 20806900861.0,
+         "instructions": 13049562848.0,
+         "run_ms": 7273.9179,
+         "effective_ghz": 2.860480575536878,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 126805809604.0,
+         "instructions": 265723013279.0,
+         "run_ms": 26890.3921,
+         "effective_ghz": 4.715654912447334,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 12155082899.0,
+         "instructions": 9700348629.0,
+         "run_ms": 4524.4278,
+         "effective_ghz": 2.6865458874158628,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 85820380561.0,
+         "instructions": 190729173132.0,
+         "run_ms": 17858.5795,
+         "effective_ghz": 4.8055546949296835,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1259129513.0,
+         "instructions": 1244284998.0,
+         "run_ms": 478.5675,
+         "effective_ghz": 2.631038490912985,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 29525327568.0,
+         "instructions": 19460990379.0,
+         "run_ms": 9862.6942,
+         "effective_ghz": 2.9936371309170267,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5199786871.0,
+         "instructions": 2916919228.0,
+         "run_ms": 2303.2688,
+         "effective_ghz": 2.2575684049556006,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5122570632.0,
+         "instructions": 2522611085.0,
+         "run_ms": 1710.5337,
+         "effective_ghz": 2.9947206722673747,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 963425436.0,
+         "instructions": 531840269.0,
+         "run_ms": 461.8759,
+         "effective_ghz": 2.0858967441254244,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 247,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2501601,
+       "no_pmc": 0,
+       "no_pmc_startup": 238,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 13798,
+       "tid_mismatch": 0,
+       "target_intervals": 938519
+      },
+      "tree_processes_seen": 49,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 125311.7676,
+       "job_cpu_ms": 121968.75,
+       "rel_diff": 0.0274088043043813
+      },
+      "memory_peak": {
+       "private_bytes": 3814891520,
+       "working_set": 4155678720
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16117
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:16:19+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16115
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:19:24+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.69999998807907
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.399999976158142
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.299999982118607
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 15.299999982118607
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 9.599999994039536
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 13.599999994039536
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 13.299999982118607
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 53.099999994039536
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 137.90000000596046
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 156.69999998807907
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.79999998211861
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.099999994039536
+       }
+      },
+      "phase_seconds": {
+       "A": 9.06,
+       "B": 21.65,
+       "C": 37.02,
+       "D": 15.33,
+       "E": 50.77,
+       "F": 43.19
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "9e3faac5f1e7e976137a1cd62dcd7ea5401dce71fdb0caa4b68626ecbbf902d1",
+       "chrome.dll": "d72a864d99c9b3e9e421f17761c781a42d2178e67d7c10dae202d6ec8e21e0ba",
+       "chrome_elf.dll": "10b24efed784a8d49a5e2ff795209a29c8cc3f94113d2a23bbb13439bd430759"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 (LLVM's znver5 default: 512-bit vectors), ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata), the same file as arm B, reused without retraining",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_w512\\args.gn",
+       "args_gn_note": "Identical to arm B's args.gn plus thorium_znver5_prefer_vector_width = 0 (plan amendment 2)."
+      }
+     }
+    },
+    {
+     "round": 4,
+     "position": 1,
+     "valid": true,
+     "invalid_reasons": [],
+     "phase_status": {
+      "A": "ok",
+      "B": "ok",
+      "C": "ok",
+      "D": "ok",
+      "E": "ok",
+      "F": "ok"
+     },
+     "metrics": {
+      "speedometer_score": {
+       "value": 36.978556083033105,
+       "n": 12,
+       "why": null
+      },
+      "render_throughput": {
+       "value": 0.34584538789137426,
+       "n": 5,
+       "why": null
+      },
+      "startup_fresh_ms": {
+       "value": 563.02,
+       "n": 1,
+       "why": null
+      },
+      "startup_warm_ms": {
+       "value": 504.28499999999997,
+       "n": 2,
+       "why": null
+      },
+      "scroll_p95_frame_ms": {
+       "value": 4.5,
+       "n": 5,
+       "why": null
+      },
+      "scroll_missed_frames_pct": {
+       "value": 0.0,
+       "n": 5,
+       "why": null
+      },
+      "inp_p95_ms": {
+       "value": 644.8,
+       "n": 5,
+       "why": null
+      },
+      "video_dropped_pct_1080p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "video_dropped_pct_2160p": {
+       "value": 0.0,
+       "n": 24,
+       "why": null
+      },
+      "cpu_ms_per_task_B": {
+       "value": 4011.507908333333,
+       "n": 12,
+       "why": null
+      },
+      "cpu_ms_per_task_C": {
+       "value": 6182.399439999999,
+       "n": 5,
+       "why": null
+      },
+      "cpu_ms_per_task_D": {
+       "value": 19.649278134110787,
+       "n": 686,
+       "why": null
+      },
+      "cpu_ms_per_task_E": {
+       "value": 233.3053625,
+       "n": 48,
+       "why": null
+      },
+      "energy_j_per_task_B": {
+       "value": 35.42534670831325,
+       "n": 12,
+       "why": null
+      },
+      "energy_j_per_task_C": {
+       "value": 94.2629347698763,
+       "n": 5,
+       "why": null
+      },
+      "energy_j_per_s_E": {
+       "value": 9.070676549274792,
+       "n": 48,
+       "why": null
+      },
+      "idle_power_w": {
+       "value": 7.414176091575063,
+       "n": 6,
+       "why": null
+      },
+      "idle_wakeups_per_s": {
+       "value": 117.53333333333333,
+       "n": 30,
+       "why": null
+      },
+      "instructions_per_task_B": {
+       "value": 22391012405.54221,
+       "n": 12,
+       "why": null
+      },
+      "instructions_per_task_C": {
+       "value": 54326571080.2,
+       "n": 5,
+       "why": null
+      },
+      "instructions_per_task_D": {
+       "value": 208752380.80192763,
+       "n": 686,
+       "why": null
+      },
+      "cycles_per_task_B": {
+       "value": 18238395177.39224,
+       "n": 12,
+       "why": null
+      },
+      "cycles_per_task_C": {
+       "value": 27352285080.4,
+       "n": 5,
+       "why": null
+      },
+      "cycles_per_task_D": {
+       "value": 91627709.03440322,
+       "n": 686,
+       "why": null
+      },
+      "ipc_C": {
+       "value": 1.9861803472913178,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_C": {
+       "value": 0.7780832686384297,
+       "n": 5,
+       "why": null
+      },
+      "branch_mpki_D": {
+       "value": 1.8767211998036684,
+       "n": 686,
+       "why": null
+      },
+      "mispredict_pct_C": {
+       "value": 0.42656253623832024,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_C": {
+       "value": 3.482510724277125,
+       "n": 5,
+       "why": null
+      },
+      "icache_mpki_D": {
+       "value": 0.7334160347492548,
+       "n": 686,
+       "why": null
+      },
+      "icache_mpki_B": {
+       "value": 5.562068382018533,
+       "n": 12,
+       "why": null
+      },
+      "probe_json": {
+       "value": 66.66666666666667,
+       "n": 60,
+       "why": null
+      },
+      "probe_clone": {
+       "value": 48.78048780487805,
+       "n": 55,
+       "why": null
+      },
+      "probe_textdecoder": {
+       "value": 38.02281367097843,
+       "n": 45,
+       "why": null
+      },
+      "probe_decode_png": {
+       "value": 68.96551724137932,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_jpg": {
+       "value": 126.5822783855077,
+       "n": 140,
+       "why": null
+      },
+      "probe_decode_webp": {
+       "value": 74.90636699103257,
+       "n": 90,
+       "why": null
+      },
+      "probe_decode_avif": {
+       "value": 80.9716599581076,
+       "n": 100,
+       "why": null
+      },
+      "probe_canvas_blur": {
+       "value": 74.07407407407408,
+       "n": 90,
+       "why": null
+      },
+      "probe_gzip": {
+       "value": 13.917884479826922,
+       "n": 16,
+       "why": null
+      },
+      "probe_ctl_js_int": {
+       "value": 6.381620932202137,
+       "n": 7,
+       "why": null
+      },
+      "probe_ctl_wasm_simd": {
+       "value": 50.251256341612226,
+       "n": 55,
+       "why": null
+      },
+      "probe_ctl_sha256": {
+       "value": 28.901734109025078,
+       "n": 33,
+       "why": null
+      }
+     },
+     "supplementary": {
+      "ccx": {
+       "A": {
+        "ccx0": {
+         "cycles": 18884982422.0,
+         "instructions": 23857788953.0,
+         "run_ms": 4005.5564,
+         "effective_ghz": 4.714696420702003,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 3750600251.0,
+         "instructions": 2900769593.0,
+         "run_ms": 1260.1473,
+         "effective_ghz": 2.9763189200183184,
+         "switch_ins": 0
+        }
+       },
+       "B": {
+        "ccx0": {
+         "cycles": 205256702019.72275,
+         "instructions": 267840780400.20126,
+         "run_ms": 42478.8774,
+         "effective_ghz": 4.831970960224169,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 19910632344.0,
+         "instructions": 12524548819.0,
+         "run_ms": 6990.9377,
+         "effective_ghz": 2.848063192438405,
+         "switch_ins": 0
+        }
+       },
+       "C": {
+        "ccx0": {
+         "cycles": 125708001100.0,
+         "instructions": 263608716847.0,
+         "run_ms": 26859.7678,
+         "effective_ghz": 4.680159636376305,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 11053424302.0,
+         "instructions": 8024138554.0,
+         "run_ms": 4052.2294,
+         "effective_ghz": 2.727739032247286,
+         "switch_ins": 0
+        }
+       },
+       "D": {
+        "ccx0": {
+         "cycles": 86215694563.0,
+         "instructions": 190637838615.0,
+         "run_ms": 17919.451,
+         "effective_ghz": 4.81129106929671,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1623397866.0,
+         "instructions": 1721812046.0,
+         "run_ms": 614.4316,
+         "effective_ghz": 2.6421132409205517,
+         "switch_ins": 0
+        }
+       },
+       "E": {
+        "ccx0": {
+         "cycles": 30355819358.0,
+         "instructions": 19986122768.0,
+         "run_ms": 10151.9488,
+         "effective_ghz": 2.9901470107887067,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 5680452641.0,
+         "instructions": 2909123224.0,
+         "run_ms": 2625.8891,
+         "effective_ghz": 2.163249255652114,
+         "switch_ins": 0
+        }
+       },
+       "F": {
+        "ccx0": {
+         "cycles": 5342743115.606499,
+         "instructions": 2583033401.153219,
+         "run_ms": 1763.2205,
+         "effective_ghz": 3.030104921991605,
+         "switch_ins": 0
+        },
+        "ccx1": {
+         "cycles": 1155848349.0,
+         "instructions": 445307928.0,
+         "run_ms": 583.3394,
+         "effective_ghz": 1.9814337056608897,
+         "switch_ins": 0
+        }
+       }
+      },
+      "etw_header": {
+       "clock_type": "QPC",
+       "events_lost": 0,
+       "buffers_lost": 0,
+       "buffers_written": 242,
+       "processors": 24
+      },
+      "etw_stats": {
+       "cswitch": 2439124,
+       "no_pmc": 0,
+       "no_pmc_startup": 210,
+       "negative_delta": 0,
+       "unknown_tid_ticks": 12488,
+       "tid_mismatch": 0,
+       "target_intervals": 926630
+      },
+      "tree_processes_seen": 51,
+      "tree_cpu_check": {
+       "etw_cpu_ms": 126777.3721,
+       "job_cpu_ms": 123890.625,
+       "rel_diff": 0.023300771143902076
+      },
+      "memory_peak": {
+       "private_bytes": 4643557376,
+       "working_set": 4851957760
+      },
+      "non_loopback_tcp": [],
+      "conditions": {
+       "start": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16114
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:31:37+01:00"
+       },
+       "end": {
+        "power": {
+         "ac_online": true,
+         "battery_percent": 75,
+         "energy_saver": false
+        },
+        "battery": {
+         "PowerOnline": true,
+         "Discharging": false,
+         "DischargeRate": 0,
+         "RemainingCapacity": 55946,
+         "Voltage": 16117
+        },
+        "thermal": [
+         {
+          "zone": "THRM_0",
+          "celsius": 29.1
+         },
+         {
+          "zone": "TZ01_0",
+          "celsius": 20.1
+         }
+        ],
+        "time": "2026-12-10T13:34:42+01:00"
+       }
+      },
+      "visibility_failures": [],
+      "focus_lost": 2,
+      "gpu": [
+       {
+        "where": "A/warm2",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       },
+       {
+        "where": "main",
+        "devices": [
+         {
+          "vendorId": 4098,
+          "deviceId": 5390,
+          "vendor": "",
+          "device": "AMD Radeon(TM) 890M Graphics",
+          "driver": "32.0.13022.1001"
+         },
+         {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "vendor": "",
+          "device": "Microsoft Basic Render Driver",
+          "driver": "10.0.26100.9818"
+         }
+        ],
+        "featureStatus": {
+         "gpu_compositing": "enabled",
+         "rasterization": "enabled",
+         "video_decode": "enabled",
+         "webgl": "enabled",
+         "webgpu": "enabled"
+        },
+        "driverBugWorkarounds_count": 13
+       }
+      ],
+      "foreground": [
+       {
+        "ok": true,
+        "method": "SetForegroundWindow",
+        "windows": 1
+       }
+      ],
+      "decoders": {
+       "h264_1080p60.mp4": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1435
+       },
+       "av1_2160p60.webm": {
+        "decoder": "D3D11VideoDecoder",
+        "platform": true,
+        "frames": 1436
+       }
+      },
+      "probe_detail": {
+       "json": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 25.200000017881393
+       },
+       "clone": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 24.900000005960464
+       },
+       "textdecoder": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 26.700000017881393
+       },
+       "decode_png": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 15.900000005960464
+       },
+       "decode_jpg": {
+        "psnr": 43.55339015994521,
+        "gz_bytes": null,
+        "warmup_ms": 8.299999982118607
+       },
+       "decode_webp": {
+        "psnr": 44.77966251556837,
+        "gz_bytes": null,
+        "warmup_ms": 13.800000011920929
+       },
+       "decode_avif": {
+        "psnr": 44.76794396628445,
+        "gz_bytes": null,
+        "warmup_ms": 13.5
+       },
+       "canvas_blur": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 47.20000001788139
+       },
+       "gzip": {
+        "psnr": null,
+        "gz_bytes": 799260,
+        "warmup_ms": 147.30000001192093
+       },
+       "ctl_js_int": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 157.30000001192093
+       },
+       "ctl_wasm_simd": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 54.79999998211861
+       },
+       "ctl_sha256": {
+        "psnr": null,
+        "gz_bytes": null,
+        "warmup_ms": 35.099999994039536
+       }
+      },
+      "phase_seconds": {
+       "A": 9.1,
+       "B": 21.88,
+       "C": 37.02,
+       "D": 15.38,
+       "E": 50.77,
+       "F": 43.07
+      }
+     },
+     "manifest": {
+      "exe_name": "thorium.exe",
+      "hashes": {
+       "thorium.exe": "9e3faac5f1e7e976137a1cd62dcd7ea5401dce71fdb0caa4b68626ecbbf902d1",
+       "chrome.dll": "d72a864d99c9b3e9e421f17761c781a42d2178e67d7c10dae202d6ec8e21e0ba",
+       "chrome_elf.dll": "10b24efed784a8d49a5e2ff795209a29c8cc3f94113d2a23bbb13439bd430759"
+      },
+      "version": {
+       "product": "Chrome/159.0.8154.74",
+       "revision": "@56b8dfb1212020fb234dd3e7f006197e4f520d06",
+       "jsVersion": "15.9.128.52"
+      },
+      "flags": [
+       "--user-data-dir=<udd>",
+       "--remote-debugging-port=0",
+       "--no-first-run",
+       "--no-default-browser-check",
+       "--disable-background-networking",
+       "--proxy-server=127.0.0.1:9",
+       "--window-size=1600,1000",
+       "--window-position=0,0"
+      ],
+      "build": {
+       "chromium": "159.0.8154.74 (56b8dfb1212020fb234dd3e7f006197e4f520d06)",
+       "thorium": "6ccaf073b2d8f7a5d8265355651e1c0ac429124a",
+       "compiler": "clang llvmorg-24-init-17044-gc3223914-1 (Chromium-bundled)",
+       "flags": "-march=znver5 (LLVM's znver5 default: 512-bit vectors), ThinLTO, chrome_pgo_phase=2",
+       "pgo_profile": "custom training v2 (z5-custom.profdata), the same file as arm B, reused without retraining",
+       "pgo_profile_sha256": "ae49c3b8ab948f0b572983e0cad357aeaab2a6d89e2cab57f08663a096755a57",
+       "args_gn": "C:\\src\\chromium\\src\\out\\z5_w512\\args.gn",
+       "args_gn_note": "Identical to arm B's args.gn plus thorium_znver5_prefer_vector_width = 0 (plan amendment 2)."
+      }
+     }
+    }
+   ]
+  }
+ },
+ "comparisons": {
+  "W_vs_B": {
+   "label": "W vs B (512-bit vs 256-bit auto-vectorization, plan amendment 2)",
+   "metrics": {
+    "speedometer_score": {
+     "delta_pct": -0.11162398617195979,
+     "delta": null,
+     "ci95": [
+      -1.216501366786892,
+      1.875496179747695
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "render_throughput": {
+     "delta_pct": 2.6937944536101313,
+     "delta": null,
+     "ci95": [
+      -0.4606821836067109,
+      2.935098500469125
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "startup_fresh_ms": {
+     "delta_pct": -2.503322591803667,
+     "delta": null,
+     "ci95": [
+      -19.11770979990614,
+      8.514413227977759
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "startup_warm_ms": {
+     "delta_pct": 0.3193439649904515,
+     "delta": null,
+     "ci95": [
+      -0.36820683272462423,
+      1.6328507094087574
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "scroll_p95_frame_ms": {
+     "delta_pct": 0.0,
+     "delta": null,
+     "ci95": [
+      -4.651162790697679,
+      2.2727272727272845
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "scroll_missed_frames_pct": {
+     "delta_pct": 0.0,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci_unit": "abs",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "inp_p95_ms": {
+     "delta_pct": 2.3446658851113718,
+     "delta": null,
+     "ci95": [
+      -1.6241299303944383,
+      3.5885167464114835
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "video_dropped_pct_1080p": {
+     "delta_pct": 0.0,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci_unit": "abs",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "video_dropped_pct_2160p": {
+     "delta_pct": 0.0,
+     "delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "ci_unit": "abs",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cpu_ms_per_task_B": {
+     "delta_pct": 0.2523281692731111,
+     "delta": null,
+     "ci95": [
+      -2.4163038724083825,
+      2.5209388417004193
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cpu_ms_per_task_C": {
+     "delta_pct": -0.6744626178461093,
+     "delta": null,
+     "ci95": [
+      -1.3622779202590138,
+      1.1629287292368438
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cpu_ms_per_task_D": {
+     "delta_pct": -0.6609030356313934,
+     "delta": null,
+     "ci95": [
+      -2.0048849716746835,
+      3.7880796157006578
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cpu_ms_per_task_E": {
+     "delta_pct": 0.745207278794201,
+     "delta": null,
+     "ci95": [
+      -3.3787811398987824,
+      2.0175213607620632
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "energy_j_per_task_B": {
+     "delta_pct": -0.2836965111120835,
+     "delta": null,
+     "ci95": [
+      -0.9768359691350615,
+      5.819272562671992
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "energy_j_per_task_C": {
+     "delta_pct": 0.2720279444827822,
+     "delta": null,
+     "ci95": [
+      -0.5728710487831018,
+      16.112955920470462
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "energy_j_per_s_E": {
+     "delta_pct": 0.809074157050089,
+     "delta": null,
+     "ci95": [
+      -1.5635775623945372,
+      1.5766239145340823
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "idle_power_w": {
+     "delta_pct": 2.2219383637351475,
+     "delta": null,
+     "ci95": [
+      -1.6455065493786227,
+      3.4381407279778267
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "idle_wakeups_per_s": {
+     "delta_pct": 1.706484641638234,
+     "delta": null,
+     "ci95": [
+      -14.666666666666664,
+      16.2809692349578
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "instructions_per_task_B": {
+     "delta_pct": 0.8905440698468255,
+     "delta": null,
+     "ci95": [
+      -4.084062745238999,
+      4.655782760283242
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "instructions_per_task_C": {
+     "delta_pct": 0.767546850451576,
+     "delta": null,
+     "ci95": [
+      -0.5032190081565856,
+      0.93688152519514
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "instructions_per_task_D": {
+     "delta_pct": -0.0413918162678125,
+     "delta": null,
+     "ci95": [
+      -1.2233573136388283,
+      1.7567356283354616
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cycles_per_task_B": {
+     "delta_pct": 0.09487791864092127,
+     "delta": null,
+     "ci95": [
+      -2.4842651479550106,
+      2.633516492549652
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cycles_per_task_C": {
+     "delta_pct": 0.12373272938771748,
+     "delta": null,
+     "ci95": [
+      -0.5298142682187397,
+      1.724811043030951
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "cycles_per_task_D": {
+     "delta_pct": -0.3705815298183814,
+     "delta": null,
+     "ci95": [
+      -1.4480214579651047,
+      3.4578045770269603
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "ipc_C": {
+     "delta_pct": -0.02645509718261652,
+     "delta": null,
+     "ci95": [
+      -0.9761082540975734,
+      0.9563136810379995
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "informational"
+    },
+    "branch_mpki_C": {
+     "delta_pct": -1.019146232499464,
+     "delta": null,
+     "ci95": [
+      -4.1014358017323245,
+      1.9243564728839746
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "branch_mpki_D": {
+     "delta_pct": -0.7361336604197387,
+     "delta": null,
+     "ci95": [
+      -7.517883257492303,
+      1.7044733936747876
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "mispredict_pct_C": {
+     "delta_pct": -0.6472726419074271,
+     "delta": null,
+     "ci95": [
+      -3.726861302621229,
+      2.3525908609403343
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "icache_mpki_C": {
+     "delta_pct": 0.21433863136348666,
+     "delta": null,
+     "ci95": [
+      -21.771576254720376,
+      4.695941330996265
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "icache_mpki_D": {
+     "delta_pct": 1.7113133002251493,
+     "delta": null,
+     "ci95": [
+      -4.74010781791635,
+      22.438207269931652
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "icache_mpki_B": {
+     "delta_pct": 4.522747202333721,
+     "delta": null,
+     "ci95": [
+      3.4397945140931174,
+      5.624096930639153
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "measured"
+    },
+    "probe_json": {
+     "delta_pct": -2.333333293596904,
+     "delta": null,
+     "ci95": [
+      -3.3112580820863786,
+      2.649006663035486
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_clone": {
+     "delta_pct": 0.4854370090815139,
+     "delta": null,
+     "ci95": [
+      -1.4634146922972067,
+      2.7522936896055374
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_textdecoder": {
+     "delta_pct": -3.802281258089651,
+     "delta": null,
+     "ci95": [
+      -9.552238770385278,
+      -3.0418250291350852
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "measured"
+    },
+    "probe_decode_png": {
+     "delta_pct": 0.0,
+     "delta": null,
+     "ci95": [
+      -12.258064554583651,
+      4.895104807661028
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_decode_jpg": {
+     "delta_pct": 1.2499999254941943,
+     "delta": null,
+     "ci95": [
+      -2.531645416812313,
+      3.846153611027037
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_decode_webp": {
+     "delta_pct": -0.3717471896556889,
+     "delta": null,
+     "ci95": [
+      -4.477612116231128,
+      1.4598538184992942
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_decode_avif": {
+     "delta_pct": 0.0,
+     "delta": null,
+     "ci95": [
+      -1.2145748269772978,
+      2.542372986233392
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_canvas_blur": {
+     "delta_pct": 0.0,
+     "delta": null,
+     "ci95": [
+      -5.9259260142290975,
+      7.086614461476986
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_gzip": {
+     "delta_pct": -0.13812153874569932,
+     "delta": null,
+     "ci95": [
+      -0.9749303457568186,
+      0.06958941825126999
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_ctl_js_int": {
+     "delta_pct": -0.191448616554844,
+     "delta": null,
+     "ci95": [
+      -0.3190810275913922,
+      0.3198976136657419
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_ctl_wasm_simd": {
+     "delta_pct": 0.0,
+     "delta": null,
+     "ci95": [
+      -0.5025123837036317,
+      0.5050504746430768
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    },
+    "probe_ctl_sha256": {
+     "delta_pct": 0.0,
+     "delta": null,
+     "ci95": [
+      -0.8645532628866655,
+      0.28901740999734565
+     ],
+     "ci_unit": "pct",
+     "rounds": 5,
+     "quality": "within noise"
+    }
+   }
+  }
+ },
+ "verdict": {
+  "pgo": "N/A: comparison B vs A not available",
+  "w512": {
+   "decision": "keep 256-bit",
+   "rules": {
+    "R1": {
+     "ok": false,
+     "measured_worse": [
+      "probe_textdecoder"
+     ]
+    },
+    "R2": {
+     "ok": true,
+     "icache_change_pct": {
+      "icache_mpki_B": 4.522747202333721,
+      "icache_mpki_C": 0.21433863136348666,
+      "icache_mpki_D": 1.7113133002251493
+     },
+     "chrome_dll_size_change_pct": 0.357,
+     "failed": []
+    },
+    "R3": {
+     "ok": true,
+     "energy_change_pct": {
+      "energy_j_per_task_B": -0.2836965111120835,
+      "energy_j_per_task_C": 0.2720279444827822,
+      "energy_j_per_s_E": 0.809074157050089,
+      "idle_power_w": 2.2219383637351475
+     },
+     "measured_worse": [],
+     "all_medians_worse": false
+    }
+   },
+   "measured_better": [
+    "icache_mpki_B"
+   ],
+   "metrics_missing": [],
+   "controls_measured": {}
+  }
+ },
+ "schema_errors": []
+}

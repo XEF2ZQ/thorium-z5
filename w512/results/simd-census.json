@@ -1,0 +1,102 @@
+{
+ "A": {
+  "dll": "chrome.dll",
+  "objdump_rc": 0,
+  "seconds": 257.7,
+  "counts": {
+   "total": 71441070,
+   "zmm": 76513,
+   "ymm": 679982,
+   "xmm_vector": 2022177,
+   "xmm_scalar_fp": 372376,
+   "evex": 559889,
+   "vex": 2634590,
+   "opmask": 78373
+  },
+  "per_million": {
+   "zmm": 1071.0,
+   "ymm": 9518.1,
+   "xmm_vector": 28305.5,
+   "xmm_scalar_fp": 5212.4,
+   "evex": 7837.1,
+   "vex": 36877.8,
+   "opmask": 1097.0
+  },
+  "arm": "A"
+ },
+ "B": {
+  "dll": "chrome.dll",
+  "objdump_rc": 0,
+  "seconds": 257.4,
+  "counts": {
+   "total": 70953259,
+   "zmm": 81088,
+   "ymm": 685134,
+   "xmm_vector": 2061742,
+   "xmm_scalar_fp": 404346,
+   "evex": 599606,
+   "vex": 2670156,
+   "opmask": 81179
+  },
+  "per_million": {
+   "zmm": 1142.8,
+   "ymm": 9656.1,
+   "xmm_vector": 29057.7,
+   "xmm_scalar_fp": 5698.8,
+   "evex": 8450.7,
+   "vex": 37632.6,
+   "opmask": 1144.1
+  },
+  "arm": "B"
+ },
+ "C": {
+  "dll": "chrome.dll",
+  "objdump_rc": 0,
+  "seconds": 222.4,
+  "counts": {
+   "total": 61582901,
+   "zmm": 48994,
+   "ymm": 698609,
+   "xmm_vector": 1611625,
+   "xmm_scalar_fp": 458264,
+   "evex": 62775,
+   "vex": 2939543,
+   "opmask": 3735
+  },
+  "per_million": {
+   "zmm": 795.6,
+   "ymm": 11344.2,
+   "xmm_vector": 26170.0,
+   "xmm_scalar_fp": 7441.4,
+   "evex": 1019.4,
+   "vex": 47733.1,
+   "opmask": 60.6
+  },
+  "arm": "C"
+ },
+ "W": {
+  "dll": "chrome.dll",
+  "objdump_rc": 0,
+  "seconds": 99.9,
+  "counts": {
+   "total": 70945965,
+   "zmm": 339942,
+   "ymm": 418608,
+   "xmm_vector": 2069055,
+   "xmm_scalar_fp": 402737,
+   "evex": 779550,
+   "vex": 2499918,
+   "opmask": 83054
+  },
+  "per_million": {
+   "zmm": 4791.6,
+   "ymm": 5900.4,
+   "xmm_vector": 29163.8,
+   "xmm_scalar_fp": 5676.7,
+   "evex": 10987.9,
+   "vex": 35236.9,
+   "opmask": 1170.7
+  },
+  "arm": "W"
+ }
+}
